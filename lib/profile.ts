@@ -12,19 +12,23 @@ export const profile = {
     startLabel: "Jan 2024",
     endLabel: "Present",
     summary:
-      "End-to-end feature delivery across interfaces, APIs, data flows, and deployment for production applications.",
+      "I lead my team at Weloin and work across frontend and backend development for web and mobile applications.",
     responsibilities: [
       [
-        "Build",
-        "Reusable interfaces, API integrations, server-side rendering, authentication, and SEO.",
+        "Team leadership",
+        "I assign work across the team, track progress against deadlines, and support teammates through code reviews, mentoring, and technical guidance.",
       ],
       [
-        "Refine",
-        "Query performance, configuration caching, request deduplication, and data fetching.",
+        "Frontend & UX",
+        "I think through what users need at each step, then design flows and build reusable interfaces that make the next action clear.",
       ],
       [
-        "Deliver",
-        "Web and mobile releases, CI/CD automation, code reviews, mentoring, and architecture guidance.",
+        "Backend & APIs",
+        "I build backend APIs that power application features and improve performance by tuning database queries and refining caching and data fetching.",
+      ],
+      [
+        "Releases",
+        "I support web and mobile releases and automate build and deployment steps through CI/CD.",
       ],
     ],
   },

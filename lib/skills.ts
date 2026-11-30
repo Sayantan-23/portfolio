@@ -1,4 +1,4 @@
-// Resume-backed tools, grouped by the work they support rather than proficiency scores.
+// Resume-backed tools, grouped by the work they support; per-tool levels live in skill-details.
 export const skillAreas = [
   {
     id: "interface",

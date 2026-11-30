@@ -90,7 +90,7 @@ export function SkillPopover({
           aria-hidden="true"
         />
         <strong>{name}</strong>
-        <span className="mono micro">IN PRACTICE</span>
+        <span className="mono micro">{detail.level}</span>
       </div>
       <span className="skill-context mono">{detail.context}</span>
       <p>{detail.detail}</p>

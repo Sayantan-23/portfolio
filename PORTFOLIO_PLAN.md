@@ -2,7 +2,7 @@
 
 Updated: 1 November 2026.
 
-Status: Signal Bench is the selected direction and implementation is authorised in this session. The local application uses Next.js 16.4.3 with PostgreSQL. Hosting/publication, final website copy, and final visual approval remain open. Build Log records actual progress and checks; this document records the intended product.
+Status: Signal Bench is the selected direction and implementation is authorised in this session. The local application uses Next.js 16.4.6 with PostgreSQL. Hosting/publication, final website copy, and final visual approval remain open. Build Log records actual progress and checks; this document records the intended product.
 
 ## Start here
 
@@ -239,10 +239,12 @@ Open decisions: final introduction/About copy; exact capabilities; project scree
 
 User-requested scope: add a resume-backed employment section and compact education record below the personal introduction, preserving the separate Work collection. The user subsequently authorised the dedicated skills redesign; the six-circuit workbench now replaces the earlier three-column capabilities list. Use a light translucent floating header that contracts smoothly after scrolling; it must remain visible, accessible, and functional with reduced motion. Anchor targets must clear the header. Refine the display toward smoked indigo with a restrained lavender highlight and mint signal, keeping the light instrument casing. No new dependency or hosting choice is needed.
 
+The Weloin entry keeps the Software Engineer title and describes team leadership, including work allocation and deadline management, alongside frontend and user experience design, API development and performance work, and release support.
+
 ## Skills and local quality refinement — 2 November 2026
 
 The skills workbench is implemented with a small client component and one resume-backed data source in `lib/skills.ts`. Use six connected circuits, a focused explanation, and a full visible tool list; do not add self-rated proficiency percentages. Mobile selection explains the area in its row so visitors do not need to scroll back to the diagram. The opening remains candidate-first. JobVault story paragraphs were checked against local implementation and decision records; images, demo availability and runtime feature verification remain separate from source inspection.
 
 ## Individual tool details and cursor refinement — 2 November 2026
 
-Each tool has a local icon and a hover/focus glow. Its accessible, dismissible detail popover shows verified practical context rather than an invented proficiency score. React Native brings the total to 29 tools. Group-selection buttons and individual tool buttons remain separate. Popovers must be readable with reduced motion, keyboard focus and click/tap, stay hoverable, and fit small screens. The cursor frame tracks the real pointer; the centre dot trails gently. A white duplicate clipped to primary-button geometry preserves the base colour outside the overlap. Keep custom cursor and scroll-easing effects disabled for touch/coarse pointers, reduced motion and admin pages; skill details remain available through ordinary focus and click/tap.
+Each tool has a local icon and a hover/focus glow. Its accessible, dismissible detail popover shows verified practical context and a user-approved, consistent proficiency level (Expert, Advanced, Intermediate, or Beginner). React Native brings the total to 29 tools. Group-selection buttons and individual tool buttons remain separate. Popovers must be readable with reduced motion, keyboard focus and click/tap, stay hoverable, and fit small screens. The cursor frame tracks the real pointer; the centre dot trails gently. A white duplicate clipped to primary-button geometry preserves the base colour outside the overlap. Keep custom cursor and scroll-easing effects disabled for touch/coarse pointers, reduced motion and admin pages; skill details remain available through ordinary focus and click/tap.

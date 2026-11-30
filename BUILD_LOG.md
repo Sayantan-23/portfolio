@@ -5,7 +5,7 @@ Lightweight tracking for Sayantan’s Signal Bench portfolio. Created 1 November
 ## Current handoff
 
 - Phase: first local implementation built; content review and release work remain.
-- Application: Next.js 16.4.3 / React 19.3.1 / TypeScript 6.0.3, developed on Node 24.19.0. Historical HTML studies are preserved.
+- Application: Next.js 16.4.6 / React 19.3.1 / TypeScript 6.0.3, developed on Node 24.19.0. Historical HTML studies are preserved.
 - Selected direction: Signal Bench. The richer motion layer, floating navigation, and recruiter-information refinement are implemented; the design specification is in [the portfolio plan](PORTFOLIO_PLAN.md).
 - Next work: manual review of skills, personal copy and project story; select approved resume, project visuals and learning entries (T05), finish physical-device/zoom/performance checks (T03/T12), then choose hosting (T13).
 - PostgreSQL is selected. Hosting and image hosting remain undecided; local development is authorised.
@@ -21,10 +21,10 @@ Update this file for meaningful task progress, decisions, and session handoff. A
 | ID  | Milestone                          | Status      | Tasks   |
 | --- | ---------------------------------- | ----------- | ------- |
 | M01 | Foundation | done | T01 |
-| M02 | Public portfolio                   | in progress | T02–T05, T16–T17 |
+| M02 | Public portfolio                   | in progress | T02–T05, T16–T17, T20 |
 | M03 | Project storage and admin | done | T06–T09 |
-| M04 | Motion and polish | done | T10–T11, T14–T15, T18 |
-| M05 | Validation and release preparation | in progress | T12–T13 |
+| M04 | Motion and polish | done | T10–T11, T14–T15, T18–T19 |
+| M05 | Validation and release preparation | in progress | T12–T13, T21 |
 
 ## Tasks
 
@@ -51,6 +51,9 @@ Statuses below record current implementation progress. Research and mockups pred
 | T16 | M02 | Add resume-backed professional experience and compact education; verified against the supplied resume and inspected at desktop/mobile widths. | done |
 | T17 | M02 | Build the six-circuit skills workbench with all 28 resume-backed tools; six-selection assertions, mobile inline feedback and keyboard/motion-off checks passed. | done |
 | T18 | M04 | Add individual tool icons/popovers, React Native, clipped white cursor contrast and a lightly trailing dot; unit, browser, accessibility and integration checks passed. | done |
+| T19 | M04 | Replace generic popover level text with the user-approved per-tool proficiency levels; typecheck, lint, focused test, production build, and live JavaScript popover verification passed. | done |
+| T20 | M02 | Revise the Weloin experience copy to reflect team leadership, user experience design, and backend API development. Typecheck and lint passed. | done |
+| T21 | M05 | Run and verify the Next.js security upgrade, then verify the combined changes on `master`. | done |
 
 ## Decision record
 
@@ -67,6 +70,7 @@ Recorded at tracker creation as a summary of the existing plan and user instruct
 | D07 | Use PostgreSQL; leave hosting undecided.                    | The user selected PostgreSQL and authorised implementation in this session. Use an isolated local database; no hosting provider or image service is selected. |
 | D08 | Image uploads are deferred; images are optional.            | Initial forms can accept image URLs with alt text; bundled static assets can also be used.                                                                    |
 | D09 | Use Build Log for tracking.                                 | A small local document is sufficient; no additional tracking installation is required.                                                                        |
+| D10 | Use four consistent proficiency labels in skill popovers.   | The user explicitly supplied the level for each tool; retain practical context alongside Expert, Advanced, Intermediate, or Beginner.                         |
 
 ## Open decisions and dependencies
 
@@ -186,3 +190,21 @@ Manual review order: skills on desktop/mobile; personal facts and copy; JobVault
 - With per-site reduced motion: 29 skill buttons remained usable, the tooltip had no animation and the custom cursor was hidden. Motion and normal viewport sizing were restored. Physical touch hardware and OS reduced-motion emulation remain outside the tested matrix.
 - Rendered axe-core scan with a skill detail open: zero violations, 40 passing rules; existing gradient contrast remains a manual-review item. Temporary audit HTML/JS were removed before final lint and handoff.
 - Production build, TypeScript, lint, 11 unit tests and the PostgreSQL/HTTP integration suite passed. Added focused checks for frame-rate-independent dot easing, button-edge clipping coordinates, viewport placement and icon/context coverage. No admin, database, hosting or deployment changes.
+
+## Skill proficiency labels — 30 November 2026
+
+- The user replaced the generic “IN PRACTICE” heading with explicit, consistent proficiency labels. The four approved labels are Expert, Advanced, Intermediate, and Beginner; practical-context text remains below the label.
+- Mapping: all Interfaces tools are Expert; Services & communication and Data & persistence are Advanced; AWS is Beginner, Docker Advanced, Git Expert, and the remaining Build & delivery tools Intermediate; Testing & feedback tools are Intermediate; React Native, Flutter, and Capacitor are Intermediate; Claude Code and Codex are Expert.
+- T19 completed. `npm run typecheck`, `npm run lint`, and the focused skill-details test passed. The production build passed on retry after Next.js showed its one-time security-upgrade reminder. Live local-browser verification opened JavaScript’s popover and confirmed “Expert” plus its practical context. The local preview is running at `http://127.0.0.1:3000/#skills`.
+- Handoff: all material product decisions are recorded in `PORTFOLIO_PLAN.md` (requirements/specification) and `BUILD_LOG.md` (tasks, decision record, checks, and session notes). Existing open work remains content approval, project visuals/demo confirmation, the broader device/zoom/performance review, and hosting.
+
+## Weloin experience revision
+
+- Updated the shared profile copy with the user's account of their responsibilities. The Experience section leads with team leadership and gives frontend UX, backend API development, and release work separate entries.
+- Verified the home page reads the shared profile and reviewed the responsive responsibility styles. Typecheck, lint, and `git diff --check` passed on Node 24.19.0 with Next.js 16.4.3. Browser verification was outside this copy pass. Final personal copy review remains under T05.
+
+## Next.js security upgrade
+
+- The security CLI selected 16.4.6. Updated Next.js and its matching environment and lint packages and enabled `experimental.agentUpgrade: "security"` in commit `d80fb51`, now merged into `master`.
+- On Node 24.19.0, dependency installation, exact CLI version, production build, typecheck, lint, 11 unit tests, public Home and Work requests, and the local PostgreSQL admin integration suite passed. The production dependency audit reported zero vulnerabilities. Installation reported seven moderate findings with development dependencies included. The CLI completion report exited successfully.
+- After the merge, `npm ci`, production build, typecheck, lint, all 11 unit tests, and the Git whitespace check passed with the skills and experience changes included. The admin integration result above is from the upgrade worktree.

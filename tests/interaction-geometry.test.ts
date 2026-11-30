@@ -51,12 +51,12 @@ test("skill details fit narrow screens and flip above a low anchor", () => {
     { left: 16, top: 150 },
   );
 });
-test("every listed tool has practical context and an existing local icon, including React Native", () => {
+test("every listed tool has a chosen level, practical context, and a local icon", () => {
   const tools = skillAreas.flatMap((area) => area.tools);
   assert.ok(tools.includes("React Native"));
   for (const name of tools) {
     const detail = skillDetails[name];
-    assert.ok(detail?.context && detail.detail, name);
+    assert.ok(detail?.level && detail.context && detail.detail, name);
     assert.ok(existsSync(`public/icons/${detail.icon}.svg`), name);
   }
 });
