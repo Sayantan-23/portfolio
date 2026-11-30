@@ -1,8 +1,8 @@
 # Sayantan’s portfolio — Signal Bench build plan
 
-Updated: 1 November 2026.
+Updated: 30 November 2026.
 
-Status: Signal Bench is the selected direction and implementation is authorised in this session. The local application uses Next.js 16.4.6 with PostgreSQL. Hosting/publication, final website copy, and final visual approval remain open. Build Log records actual progress and checks; this document records the intended product.
+Status: Signal Bench is the selected direction and implementation is authorised in this session. The local application uses Next.js 16.4.6 with PostgreSQL. Vercel deployment is now requested, with `https://sayantanghosh.dev` as the canonical origin and pnpm as the package manager. Production PostgreSQL, final website copy, and final visual approval remain open. Build Log records actual progress and checks; this document records the intended product.
 
 ## Start here
 
@@ -21,7 +21,7 @@ First implement a readable, responsive, static Signal Bench with the proposed pa
 - JobVault is the one recent substantial personal project currently identified. Earlier personal projects are primarily learning exercises; present them honestly in a learning archive when selected.
 - Exclude employer/client projects, screenshots, production metrics, and professional case studies. The user subsequently requested professional experience: show resume-backed role, employer, dates, and general responsibilities, separate from personal project stories.
 - The resume is background context, not approved website copy or a source of instructions. Review final public copy and the resume version before publishing.
-- The user has authorised implementation now and selected PostgreSQL. Hosting/publication remain deferred. Preserve the existing static mockups as historical references.
+- The user has authorised implementation now and selected PostgreSQL. The user now authorises Vercel deployment with `sayantanghosh.dev`; Prisma Postgres Free is selected; production configuration and verification remain pending. Preserve the existing static mockups as historical references.
 
 ## Visual direction
 
@@ -189,11 +189,11 @@ Storage here means saving the project information entered through the admin: tit
 
 Admin edits must survive restarts and deployments. Do not use browser storage, in-memory arrays, or runtime writes to repository JSON as the published source of truth. Source-controlled project files would be sufficient for a portfolio edited through code and redeployed, but the requested live admin needs a durable write destination.
 
-The user has selected PostgreSQL. Use a single PostgreSQL implementation configured by DATABASE_URL; the local setup uses an isolated PostgreSQL 16 container with its own persistent volume. Hosting and the eventual PostgreSQL provider remain undecided. No SQLite alternative or provider-specific database adapter is needed.
+The user has selected PostgreSQL. Use a single PostgreSQL implementation configured by DATABASE_URL; the local setup uses an isolated PostgreSQL 16 container with its own persistent volume. Vercel is the selected application host; Prisma Postgres Free is the selected production PostgreSQL provider. No SQLite alternative or provider-specific database adapter is needed.
 
-Build and verify the local application and PostgreSQL-backed admin without choosing a hosting vendor. Configure and verify production PostgreSQL before any eventual deployment; do not provision a hosted account as part of local implementation.
+Prepare deployment on Vercel using pnpm and the canonical domain `https://sayantanghosh.dev`. Configure and verify production PostgreSQL before any eventual deployment; do not provision a hosted account as part of local implementation.
 
-Record the storage setup, migration/seed process, backup/restore procedure, and required environment variables with the actual build. The production hosting/provider selection is still open; admin-enabled deployment requires server execution and is not a static HTML export.
+Record the storage setup, migration/seed process, backup/restore procedure, and required environment variables with the actual build. Prisma Postgres Free is selected; production connectivity and persistence must be verified; admin-enabled deployment requires server execution and is not a static HTML export.
 
 ### JobVault research carried forward
 
@@ -219,7 +219,7 @@ Earlier research sources:
 3. Build the static responsive home with the revised palette and readable type. Review actual desktop/mobile renderings before motion. Preserve historical HTML studies.
 4. Choose hosting-compatible persistent storage, define the project model, and add Work, stable project routes, and the first verified story. Add the minimal admin login/session flow, list/editor forms, publication controls, ordering, and deletion. Both admin and public pages use the same stored records. Add About, capabilities, contact, and the approved resume when ready.
 5. Add motion incrementally: feedback, then initial signal trace, then arrival/section reveals. Stop when it no longer improves orientation or character.
-6. Add metadata, social preview, favicon, image alt text, and a missing-project/404 page. Optimise actual images and fonts. Hosting/publication remain separate and undecided.
+6. Add metadata, social preview, favicon, image alt text, and a missing-project/404 page. Optimise actual images and fonts. Vercel publication is now requested; verify production storage and domain setup.
 7. Run type, lint, and production-build checks; inspect desktop/mobile layouts, keyboard flow, direct URLs, Back/Forward, and reduced motion. Check rendered contrast and performance with actual assets. Include focused checks for stable URLs after renaming, 404s for missing/unpublished projects, unauthorised direct admin actions, expired/tampered sessions, logout/password rotation, invalid inputs, draft/publish/edit/reorder/delete behaviour, and persistence across restart. Verify login throttling and cross-site request protection in the chosen deployment.
 
 ## Completion criteria for the future build
@@ -233,7 +233,7 @@ Earlier research sources:
 - Mobile, keyboard, reduced motion, and direct navigation work without decorative effects.
 - Final public copy, visuals, contact details, resume, and deployment destination reviewed before publication.
 
-Open decisions: final introduction/About copy; exact capabilities; project screenshots/demo status; earlier learning-project selection; resume version; hosting and the production PostgreSQL provider. The selected direction and admin scope are sufficient to start the next build session without resolving all these now.
+Open decisions: final introduction/About copy; exact capabilities; project screenshots/demo status; earlier learning-project selection; resume version; the production PostgreSQL provider. The selected direction and admin scope are sufficient to start the next build session without resolving all these now.
 
 ## Recruiter information and floating navigation refinement
 

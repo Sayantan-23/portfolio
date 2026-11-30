@@ -39,5 +39,6 @@
     "tsx": "4.23.15",
     "typescript": "6.0.3"
   },
-  "type": "module"
+  "type": "module",
+  "packageManager": "pnpm@11.25.0"
 }

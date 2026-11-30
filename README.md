@@ -2,15 +2,15 @@
 
 Sayantan Ghosh’s personal portfolio: Next.js App Router, TypeScript, and PostgreSQL. The home introduces the person; `/work` contains published personal projects. `/admin` is a simple project editor protected by one environment-configured password.
 
-Hosting has not been selected. This is a local implementation, not a published site. Final copy, project visuals, and resume remain open; no resume download is shown until an approved file exists. JobVault’s initial story is based on repository documentation, not verified production usage.
+Vercel is the selected application host, with `https://sayantanghosh.dev` as the intended canonical origin. Deployment and production PostgreSQL setup are pending. Final copy, project visuals, and resume remain open; no resume download is shown until an approved file exists. JobVault’s initial story is based on repository documentation, not verified production usage.
 
 ## Run locally
 
-Node 20.9+ is supported by the installed Next.js; developed with Node 24.19.0. Exact dependencies are locked. Current versions: Next.js 16.4.3, React 19.3.1, TypeScript 6.0.3.
+Node 20.9+ is supported by the installed Next.js; developed with Node 24.19.0. Exact dependencies are locked. Current versions: Next.js 16.4.6, React 19.3.1, TypeScript 6.0.3.
 
 ```sh
-npm ci
-npm run setup:local
+pnpm install --frozen-lockfile
+pnpm setup:local
 ```
 
 Setup generates separate random database/admin credentials in ignored `.env.local` and `.env.database` files and never overwrites existing configuration. Open `.env.local` locally to obtain or change `ADMIN_PASSWORD`; credentials are not printed in logs. The session secret must be at least 32 characters. Rotate the password/secret and restart the app when changing them; old sessions become invalid.
@@ -19,16 +19,16 @@ For the current workstation, the dedicated database container already exists:
 
 ```sh
 docker start portfolio-postgres
-npm run db:setup
-npm run dev
+pnpm db:setup
+pnpm dev
 ```
 
 For a fresh machine with Docker, create it once instead:
 
 ```sh
 docker run -d --name portfolio-postgres --restart unless-stopped --env-file .env.database -p 127.0.0.1:5434:5432 -v portfolio_pgdata:/var/lib/postgresql/data postgres:16-alpine
-npm run db:setup -- --seed
-npm run dev
+pnpm db:setup --seed
+pnpm dev
 ```
 
 The optional seed adds JobVault as a **draft** only when its ID is absent. It never resets edits or existing publication state. Publish through the admin to show it locally. This workstation’s seed was published while verifying the admin, so the current Work page contains JobVault.
@@ -64,20 +64,20 @@ Keep `.env` files out of Git. `.env.example` documents the required names. Local
 ## Checks
 
 ```sh
-npm run typecheck
-npm run lint
-npm test
-npm run build
+pnpm typecheck
+pnpm lint
+pnpm test
+pnpm build
 ```
 
 For production integration tests, start the built app separately and then run:
 
 ```sh
-npm run start -- --port 3001
+pnpm start --port 3001
 ```
 
 ```sh
-npm run test:integration
+pnpm test:integration
 ```
 
 Integration tests are opt-in, localhost-only, and require the same local PostgreSQL configuration as the app. They create uniquely named temporary records and clean up only their fixtures. They verify authorised CRUD, ordering, stable IDs, optimistic concurrency, draft privacy/404s, sitemap visibility, invalid inputs, login throttling, logout, and rejection of unauthorised and cross-origin actions. Unit tests cover input validation and session tampering/expiry/password rotation. These do not replace visual/keyboard review or a security audit.
@@ -109,7 +109,41 @@ The dump contains project content, including drafts. `backups/` is ignored. No a
 - `AGENTS.md`: instructions for future work.
 - `mockups/` and `sample.html`: preserved design studies; they are not the Next.js app.
 
-Deployment is intentionally deferred. A production host must support Next.js server execution and reach PostgreSQL; a static HTML-only host cannot run this admin.
+## Deploy to Vercel
+
+Commit and push the pnpm conversion before importing the GitHub repository. The project pins pnpm 11.25.0 in `package.json`; use Corepack locally if pnpm is not installed. Do not keep an npm or Yarn lockfile alongside `pnpm-lock.yaml`.
+
+Use these settings on Vercel's New Project screen:
+
+| Setting | Value |
+| --- | --- |
+| Team | Your personal team |
+| Project name | `portfolio` |
+| Root directory | `./` |
+| Application preset | Next.js |
+| Build command | `pnpm build` |
+| Output directory | Next.js default (no override) |
+| Install command | `pnpm install --frozen-lockfile` |
+
+Set Node.js to 24.x under Build and Deployment to match the locally checked runtime. Add these environment variables:
+
+| Name | Production value |
+| --- | --- |
+| `ENABLE_EXPERIMENTAL_COREPACK` | `1`, to use the pinned pnpm version |
+| `DATABASE_URL` | Hosted PostgreSQL connection URL with the provider's required TLS settings; use its pooled endpoint when supplied for serverless workloads |
+| `ADMIN_PASSWORD` | A new strong production password |
+| `ADMIN_SESSION_SECRET` | A separate random secret of at least 32 characters |
+| `SITE_URL` | `https://sayantanghosh.dev` |
+
+Use Production for the production database and credentials. Configure Preview separately with its own database and secrets before using previews; do not let preview writes modify production data. Enable Corepack for both environments. Do not import `.env.local`: it contains development credentials and a loopback database URL unreachable from Vercel.
+
+Before deploying, create the schema in the hosted database. With its connection URL supplied privately as `DATABASE_URL` in the shell, run `pnpm db:setup`. A shell environment value takes precedence over `.env.local`; verify the target privately before running. This setup does not run during `pnpm build`. Add `--seed` only if you want the original JobVault seed as a draft; it will not copy the current locally edited story. Transfer reviewed local project data separately if needed, then verify publication through `/admin`.
+
+After deployment, open Settings → Domains and add `sayantanghosh.dev`. Add `www.sayantanghosh.dev` if desired and redirect it to the apex domain. Copy the exact DNS records Vercel shows into your registrar/DNS provider; do not assume a generic A or CNAME target. Verify DNS and HTTPS before treating the domain as live.
+
+Verify production Home, Work, direct project URLs, draft 404s, login/logout, and a project save surviving a fresh request. Production persistence and domain configuration have not yet been tested.
+
+References: [Vercel package managers](https://vercel.com/docs/package-managers), [Corepack configuration](https://vercel.com/docs/builds/configure-a-build#corepack), [custom domains](https://vercel.com/docs/domains/set-up-custom-domain).
 
 ## Personal content and skills
 
