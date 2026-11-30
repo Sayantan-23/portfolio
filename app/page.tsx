@@ -114,35 +114,41 @@ export default function Home() {
             </h2>
             <div className="about-copy">
               <p>
-                I’m Sayantan, a software engineer based in Hooghly, West Bengal,
-                working across interfaces, application logic, and the systems
-                that bring them together.
+                I’m Sayantan, a software engineer based in {profile.location}.
+                I lead a team at Weloin and build web and mobile applications,
+                from user experience and interfaces to the APIs behind them.
               </p>
               <p>
-                My professional work spans feature delivery, performance
-                improvements, and releases. Outside that work, I build personal
-                projects to explore problems of my own and keep learning. This
-                portfolio brings those two sides of my practice together.
+                I enjoy thinking through what people need at each step and
+                turning that into clear, useful experiences. Alongside hands-on
+                development, I distribute work across the team, manage deadlines,
+                and help teammates move features through to release. My personal
+                projects give me room to explore problems of my own and keep
+                learning.
               </p>
-              <a
-                className="text-link"
-                href={profile.github}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Find me on GitHub <Arrow />
-              </a>
               <div className="about-details">
-                <span className="mono micro">BASED IN</span>
-                <span>{profile.location}</span>
-                <a
-                  className="text-link"
-                  href={profile.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  LinkedIn <Arrow />
-                </a>
+                <div className="about-location">
+                  <span className="mono micro">BASED IN</span>
+                  <span>{profile.location}</span>
+                </div>
+                <div className="about-socials">
+                  <a
+                    className="text-link"
+                    href={profile.github}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    GitHub <Arrow />
+                  </a>
+                  <a
+                    className="text-link"
+                    href={profile.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    LinkedIn <Arrow />
+                  </a>
+                </div>
               </div>
             </div>
           </div>

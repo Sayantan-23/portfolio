@@ -54,6 +54,8 @@ Statuses below record current implementation progress. Research and mockups pred
 | T19 | M04 | Replace generic popover level text with the user-approved per-tool proficiency levels; typecheck, lint, focused test, production build, and live JavaScript popover verification passed. | done |
 | T20 | M02 | Revise the Weloin experience copy to reflect team leadership, user experience design, and backend API development. Typecheck and lint passed. | done |
 | T21 | M05 | Run and verify the Next.js security upgrade, then verify the combined changes on `master`. | done |
+| T22 | M02 | Update Kolkata location and About copy, and group the location/social links into a compact footer. Typecheck, lint, whitespace check, and live HTTP copy check passed. | done |
+| T23 | M05 | Review the current application and pending About changes, run release checks, and commit verified work on master. | done |
 
 ## Decision record
 
@@ -208,3 +210,15 @@ Manual review order: skills on desktop/mobile; personal facts and copy; JobVault
 - The security CLI selected 16.4.6. Updated Next.js and its matching environment and lint packages and enabled `experimental.agentUpgrade: "security"` in commit `d80fb51`, now merged into `master`.
 - On Node 24.19.0, dependency installation, exact CLI version, production build, typecheck, lint, 11 unit tests, public Home and Work requests, and the local PostgreSQL admin integration suite passed. The production dependency audit reported zero vulnerabilities. Installation reported seven moderate findings with development dependencies included. The CLI completion report exited successfully.
 - After the merge, `npm ci`, production build, typecheck, lint, all 11 unit tests, and the Git whitespace check passed with the skills and experience changes included. The admin integration result above is from the upgrade worktree.
+
+## About copy and layout refinement
+
+- Location now reads Kolkata, West Bengal, India through the shared profile data. About describes team leadership, user experience design, frontend/API development, work allocation, and deadlines using the user's supplied details.
+- Grouped GitHub and LinkedIn together opposite a compact location block under a shared divider. Flex wrapping supports narrower layouts.
+- Typecheck, lint, and whitespace checks passed. The dev preview on port 3001 served the new copy and grouped links. Browser access was unavailable, so rendered desktop/mobile inspection remains pending with T03/T12.
+
+## Pre-commit application review
+
+- Reviewed the About diff and shared profile consumers, responsive layout rules, public project queries and routes, admin validation/session checks and database writes, metadata/draft filtering, and motion cleanup. No blocking code issue was identified for the single-owner portfolio scope.
+- Production build, typecheck, lint, 11 unit tests, whitespace checks, and the PostgreSQL/HTTP admin integration suite passed. Production Home, Work, JobVault, and Login returned 200. Home assertions confirmed Kolkata, updated leadership copy, grouped social links, and absence of Hooghly. Only `.env.example` is tracked.
+- Browser access remains unavailable. An existing dev-server log contained a hydration warning, which was not reproduced or diagnosed in this review. Rendered desktop/mobile checks, real-device/zoom/motion checks, and the performance review remain open in T03/T12. Content and hosting decisions remain under T05/T13.

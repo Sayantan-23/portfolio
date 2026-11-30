@@ -4,7 +4,7 @@ export const profile = {
   email: "sayantan358@gmail.com",
   github: "https://github.com/Sayantan-23",
   linkedin: "https://www.linkedin.com/in/sayantan-ghosh-103740250/",
-  location: "Hooghly, West Bengal, India",
+  location: "Kolkata, West Bengal, India",
   experience: {
     employer: "Weloin Global Pvt. Ltd.",
     role: "Software Engineer",
