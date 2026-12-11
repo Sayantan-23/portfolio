@@ -4,6 +4,8 @@ Lightweight tracking for Sayantan’s Signal Bench portfolio. Created 1 November
 
 ## Current handoff
 
+- Résumé v2 is saved as a promising design direction. Open [the HTML mockup](mockups/resume-v2.html) and its [Work page](mockups/resume-v2-work.html). The hover references are available when the user requests another design pass.
+
 - Phase: first local implementation built; content review and release work remain.
 - Application: Next.js 16.4.6 / React 19.3.1 / TypeScript 6.0.3, developed on Node 24.19.0. Historical HTML studies are preserved.
 - Selected direction: Signal Bench. The richer motion layer, floating navigation, and recruiter-information refinement are implemented; the design specification is in [the portfolio plan](PORTFOLIO_PLAN.md).
@@ -56,6 +58,8 @@ Statuses below record current implementation progress. Research and mockups pred
 | T21 | M05 | Run and verify the Next.js security upgrade, then verify the combined changes on `master`. | done |
 | T22 | M02 | Update Kolkata location and About copy, and group the location/social links into a compact footer. Typecheck, lint, whitespace check, and live HTTP copy check passed. | done |
 | T23 | M05 | Review the current application and pending About changes, run release checks, and commit verified work on master. | done |
+| T24 | M02 | Study six portfolio references and produce a standalone résumé-style v2 mockup for visual review. Rendered all references and checked the two mockup pages at four widths and with keyboard navigation. | done |
+| T25 | M02 | Save the accepted v2 mockup and record hover references for a later interaction study. Verified the saved image and observed Aman’s pointer effects in Chromium. | done |
 
 ## Decision record
 
@@ -233,3 +237,11 @@ Manual review order: skills on desktop/mobile; personal facts and copy; JobVault
 - Handoff: changes are local and uncommitted/unpushed. T13 remains in progress. Next: choose/configure hosted PostgreSQL, initialise schema and transfer approved project content, push the pnpm conversion, configure production environment variables in Vercel, deploy, add the domain using Vercel's displayed DNS values, and verify live routes/admin persistence. No hosted database, Vercel deployment, or DNS change was performed in this session.
 
 - Deployment follow-up: the user selected Prisma Postgres Free and reported a successful direct-connection `pnpm db:setup` run (`Database schema ready.`). This is user-reported schema verification, not an agent-run cloud check. Pooled runtime connection, production secrets, Git push, Vercel deployment, DNS, content transfer and production persistence checks remain pending.
+
+## Résumé v2 mockup — 12 December 2026
+
+- Inspected rendered homepages for all six supplied references. The [design study](PORTFOLIO_PLAN.md#résumé-v2-design-study--12-december-2026) records the visual cues and proposal.
+- Headless Chromium opened both HTML files directly at 1440, 768, 390, and 320 px. Checked horizontal fit, loaded local fonts, same-page anchors, and the absence of scripts. Verified keyboard skip and visible focus, Work navigation, project and contact deep links, and emulated reduced motion. Inspected desktop and mobile captures. The GitHub profile and JobVault repository resolved publicly.
+- Handoff: the [home](mockups/resume-v2.html) and [Work](mockups/resume-v2-work.html) mockups are ready for user review. The copy and toolkit selection are provisional. Application implementation and publication are outside this design pass.
+
+- Follow-up: the user asked to save v2 and supplied a [project-hover image](mockups/references/project-hover-preview.png). The design plan captures the reference and the hover behavior observed on Aman Kumar Jha’s homepage in desktop Chromium. The static mockup is the saved design for future review.

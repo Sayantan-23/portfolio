@@ -248,3 +248,23 @@ The skills workbench is implemented with a small client component and one resume
 ## Individual tool details and cursor refinement — 2 November 2026
 
 Each tool has a local icon and a hover/focus glow. Its accessible, dismissible detail popover shows verified practical context and a user-approved, consistent proficiency level (Expert, Advanced, Intermediate, or Beginner). React Native brings the total to 29 tools. Group-selection buttons and individual tool buttons remain separate. Popovers must be readable with reduced motion, keyboard focus and click/tap, stay hoverable, and fit small screens. The cursor frame tracks the real pointer; the centre dot trails gently. A white duplicate clipped to primary-button geometry preserves the base colour outside the overlap. Keep custom cursor and scroll-easing effects disabled for touch/coarse pointers, reduced motion and admin pages; skill details remain available through ordinary focus and click/tap.
+
+## Résumé v2 design study — 12 December 2026
+
+The proposed v2 is an editorial web résumé. The opening uses an oversized name, a cobalt italic surname, a brief role introduction, and an original CSS composition of an arch, a disc, and horizontal rules. Warm paper and simple ruled rows carry through experience, toolkit, education, and contact. Work remains a deliberate navigation action and has a matching separate page with JobVault. The mockup uses existing portfolio content as source material and samples the toolkit. The user approved saving the mockup as a promising design direction. Application implementation awaits a separate request.
+
+| Reference | Observed design cue and how it informed the study |
+| --- | --- |
+| [Aman Kumar Jha](https://www.amanbuilds.me/) | The primary reference. A compact developer introduction sits alongside bold geometric artwork, followed by scan-friendly project and experience entries. V2 uses compact entries and a distinct CSS illustration. |
+| [Adina Hawaldar](https://www.adinaa.me/) | Oversized name, open margins, and a thin rule establish hierarchy. V2 gives the name similar prominence with mixed type styles. |
+| [Akash Kumar](https://portfolio-site-git-main-akash-kumar5s-projects.vercel.app/) | A stacked name and stark monochrome opening show how scale can carry the composition. V2 stacks the name and uses cobalt for emphasis. |
+| [Alan Khalili](https://www.alan-khalili.com/) | Warm paper, a small orange accent and a direct contact action give the opening personality. V2 uses a warm background and confines orange to the artwork. |
+| [Allen Koch](https://allenkoch.dev/) | A large name, clear role and location, and immediate actions make the first screen quick to read. V2 keeps those cues close to the introduction. |
+| [Aman Mittal](https://amanhimself.dev/) | Personal illustration and compact lists give a content-first site a distinct voice. V2 uses the same economy for résumé entries. |
+
+Open [Résumé v2](mockups/resume-v2.html) and [Selected work](mockups/resume-v2-work.html) directly in a browser.
+
+### Hover references for a later pass
+
+- The desktop pointer remixes individual geometric tiles on Aman Kumar Jha’s homepage, and small geometric accents appear briefly in open space as the pointer moves. The theme control’s stacked cards fan out on hover. [Aman Kumar Jha](https://www.amanbuilds.me/)
+- The [user-supplied project-hover reference](mockups/references/project-hover-preview.png) shows a floating thumbnail above a ruled project list. Keep it as one option for later exploration. The still image establishes the layout, with cursor tracking and animation behavior open.
