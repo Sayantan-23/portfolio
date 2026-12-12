@@ -264,7 +264,18 @@ The proposed v2 is an editorial web résumé. The opening uses an oversized name
 
 Open [Résumé v2](mockups/resume-v2.html) and [Selected work](mockups/resume-v2-work.html) directly in a browser.
 
-### Hover references for a later pass
+### Hover study
 
 - The desktop pointer remixes individual geometric tiles on Aman Kumar Jha’s homepage, and small geometric accents appear briefly in open space as the pointer moves. The theme control’s stacked cards fan out on hover. [Aman Kumar Jha](https://www.amanbuilds.me/)
 - The [user-supplied project-hover reference](mockups/references/project-hover-preview.png) shows a floating thumbnail above a ruled project list. Keep it as one option for later exploration. The still image establishes the layout, with cursor tracking and animation behavior open.
+
+The HTML/CSS home study leaves brief cobalt arches, orange discs, and striped shapes in the margins and open space as the desktop pointer moves down the page. The three hero shapes respond independently on hover. Text, links, and controls retain normal pointer behavior. The field is decorative and disabled for touch and reduced motion. On Work, the JobVault row reveals a small, row-anchored architecture card on desktop hover or keyboard focus. The row links to the project details. The preview uses corroborated project architecture and all project details are accessible on touch. Reduced motion keeps the artwork still and displays the preview without a transition.
+
+The user saved this as one design exploration. The reference uses more varied, randomized ambient shapes. Revisit that behavior after comparing concepts and choosing a design for implementation.
+
+### Theme control references
+
+- The palette control fans out on hover. Activation shuffles the cards and changes the page’s named palette from Prism to Ember. [Aman Kumar Jha](https://www.amanbuilds.me/)
+- The desktop control resembles a lamp pull-cord. The handle dips on hover, and a downward pull changes the page from light to dark. [Aman Mittal](https://amanhimself.dev/)
+
+For a future study, try a small sliding shutter with a motif from the chosen design. Hover or focus can crack it open to preview the other palette inside the control. Click, tap, or keyboard activation can slide it to the new position and change the page theme. Keep a visible Light or Dark label and an instant change for reduced motion. Compare this with the next design concept before choosing a control.

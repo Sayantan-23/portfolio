@@ -23,21 +23,39 @@
       <h1 id="work-heading">Selected <em>work.</em></h1>
     </section>
     <article class="project" id="job-vault" aria-labelledby="project-heading">
-      <div class="project-main">
-        <p class="eyebrow">In development</p>
-        <h2 id="project-heading">JobVault</h2>
-        <p class="lede">A self-hosted workspace for tracking job applications and keeping the original postings, notes, and reminders together.</p>
-        <a class="button" href="https://github.com/Sayantan-23/job-vault">View source <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="project-notes">
+      <a class="project-row" href="#job-vault-notes" aria-labelledby="project-heading" aria-describedby="project-status">
         <div>
-          <h3>Why I built it</h3>
-          <p>Job postings disappear. JobVault saves a snapshot so you can revisit the original description while preparing for an interview or following up.</p>
+          <h2 id="project-heading">JobVault</h2>
+          <p class="eyebrow project-status" id="project-status">In development</p>
         </div>
-        <div>
-          <h3>How it fits together</h3>
-          <p>The web app, browser extension, and mobile client share an Express API backed by PostgreSQL.</p>
-          <p class="eyebrow project-stack">Next.js / Express / PostgreSQL / Expo</p>
+        <p class="eyebrow project-stack">Next.js / Express / PostgreSQL / Expo</p>
+        <span class="project-arrow" aria-hidden="true">↓</span>
+        <div class="project-preview" aria-hidden="true">
+          <span class="eyebrow">Architecture</span>
+          <strong>JobVault</strong>
+          <div class="preview-flow">
+            <span>Web<br>Extension<br>Mobile</span>
+            <span>→</span>
+            <span>Express<br>API</span>
+            <span>→</span>
+            <span>PostgreSQL</span>
+          </div>
+        </div>
+      </a>
+      <div class="project-notes" id="job-vault-notes" tabindex="-1">
+        <div class="project-overview">
+          <p class="lede">A self-hosted workspace for tracking job applications and keeping the original postings, notes, and reminders together.</p>
+          <a class="button" href="https://github.com/Sayantan-23/job-vault">View source <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="project-story">
+          <div>
+            <h3>Why I built it</h3>
+            <p>Job postings disappear. JobVault saves a snapshot so you can revisit the original description while preparing for an interview or following up.</p>
+          </div>
+          <div>
+            <h3>How it fits together</h3>
+            <p>The web app, browser extension, and mobile client share an Express API backed by PostgreSQL.</p>
+          </div>
         </div>
       </div>
     </article>

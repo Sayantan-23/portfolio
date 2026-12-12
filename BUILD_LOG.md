@@ -4,7 +4,7 @@ Lightweight tracking for Sayantan’s Signal Bench portfolio. Created 1 November
 
 ## Current handoff
 
-- Résumé v2 is saved as a promising design direction. Open [the HTML mockup](mockups/resume-v2.html) and its [Work page](mockups/resume-v2-work.html). The hover references are available when the user requests another design pass.
+- Résumé v2 is saved as a promising design direction. Open [the HTML mockup](mockups/resume-v2.html) and its [Work page](mockups/resume-v2-work.html). The page-wide home hover and floating JobVault preview are saved as one exploration. Compare other concepts before choosing a design to implement.
 
 - Phase: first local implementation built; content review and release work remain.
 - Application: Next.js 16.4.6 / React 19.3.1 / TypeScript 6.0.3, developed on Node 24.19.0. Historical HTML studies are preserved.
@@ -60,6 +60,9 @@ Statuses below record current implementation progress. Research and mockups pred
 | T23 | M05 | Review the current application and pending About changes, run release checks, and commit verified work on master. | done |
 | T24 | M02 | Study six portfolio references and produce a standalone résumé-style v2 mockup for visual review. Rendered all references and checked the two mockup pages at four widths and with keyboard navigation. | done |
 | T25 | M02 | Save the accepted v2 mockup and record hover references for a later interaction study. Verified the saved image and observed Aman’s pointer effects in Chromium. | done |
+| T26 | M02 | Prototype the résumé v2 artwork hover and floating project preview in HTML/CSS. Verified placement, keyboard, touch fallback, and reduced motion in Chromium. | done |
+| T27 | M02 | Recheck Aman’s page-wide hover and refine the résumé v2 home prototype. Verified the decorative trail, fading, navigation, and reduced motion in Chromium. | done |
+| T28 | M02 | Save the v2 hover checkpoint and compare the two theme switch references. Observed palette activation and pull-cord behavior in Chromium. | done |
 
 ## Decision record
 
@@ -245,3 +248,20 @@ Manual review order: skills on desktop/mobile; personal facts and copy; JobVault
 - Handoff: the [home](mockups/resume-v2.html) and [Work](mockups/resume-v2-work.html) mockups are ready for user review. The copy and toolkit selection are provisional. Application implementation and publication are outside this design pass.
 
 - Follow-up: the user asked to save v2 and supplied a [project-hover image](mockups/references/project-hover-preview.png). The design plan captures the reference and the hover behavior observed on Aman Kumar Jha’s homepage in desktop Chromium. The static mockup is the saved design for future review.
+
+### Résumé v2 hover study
+
+- Chromium checked both mockup pages at 320, 390, 768, 960, and 1440 px. The artwork moves and resets on pointer entry and exit. The project preview appears on hover and keyboard focus, clears the title and stack at checked desktop widths, and leaves project details available on touch. Enter opens the details anchor. Reduced motion keeps the artwork still and shows the preview immediately. Inspected desktop hover and mobile Work captures.
+- Handoff: review the effects in the [home](mockups/resume-v2.html) and [Work](mockups/resume-v2-work.html) HTML pages. The hover pass is a local mockup.
+
+### Résumé v2 page-wide hover refinement
+
+- Revisited the reference in desktop Chromium and verified that low-opacity shapes appear in empty space both above and below the fold, then clear. See the [hover study](PORTFOLIO_PLAN.md#hover-study).
+- Tested the revised home at 1440, 768, 390, and 320 px. Verified multiple shapes persist briefly and fade after leaving the tiles, the art shapes respond independently, mouse and keyboard navigation still work, and the effect is disabled for touch and reduced motion. Inspected captures from the opening and résumé sections.
+- Handoff: reload the [home mockup](mockups/resume-v2.html) to review the CSS-only motion. The earlier Work hover remains available in its own mockup.
+
+### Résumé v2 checkpoint and theme references
+
+- Saved the hover studies for comparison. The user pointed out the reference’s greater variety and randomness and deferred further matching to application implementation after a design is chosen.
+- Verified card fanning and Prism → Ember activation on Aman Kumar Jha’s site, and handle hover and downward-pull light → dark activation on Aman Mittal’s site. Enter on the focused desktop pull-cord did not switch the theme in the browser check. Recorded an original shutter concept in the [design plan](PORTFOLIO_PLAN.md#theme-control-references).
+- Handoff: the next requested design exploration can use the six supplied references. Preserve this checkpoint for comparison.
