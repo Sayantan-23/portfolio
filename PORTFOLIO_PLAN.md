@@ -278,4 +278,6 @@ The user saved this as one design exploration. The reference uses more varied, r
 - The palette control fans out on hover. Activation shuffles the cards and changes the page’s named palette from Prism to Ember. [Aman Kumar Jha](https://www.amanbuilds.me/)
 - The desktop control resembles a lamp pull-cord. The handle dips on hover, and a downward pull changes the page from light to dark. [Aman Mittal](https://amanhimself.dev/)
 
-For a future study, try a small sliding shutter with a motif from the chosen design. Hover or focus can crack it open to preview the other palette inside the control. Click, tap, or keyboard activation can slide it to the new position and change the page theme. Keep a visible Light or Dark label and an instant change for reduced motion. Compare this with the next design concept before choosing a control.
+The initial shutter study used a slatted panel over an orange arch. The user asked for a control that fit the v2 editorial design more closely.
+
+The current [v2 home mockup](mockups/resume-v2.html) uses a print proof of the hero’s italic G. A diagonal edge shows a sliver of the reverse palette. Hover, keyboard focus, or press reveals the light letter and orange period on dark paper inside the swatch. The control is a visual preview.

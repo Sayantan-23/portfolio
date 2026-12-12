@@ -63,6 +63,8 @@ Statuses below record current implementation progress. Research and mockups pred
 | T26 | M02 | Prototype the résumé v2 artwork hover and floating project preview in HTML/CSS. Verified placement, keyboard, touch fallback, and reduced motion in Chromium. | done |
 | T27 | M02 | Recheck Aman’s page-wide hover and refine the résumé v2 home prototype. Verified the decorative trail, fading, navigation, and reduced motion in Chromium. | done |
 | T28 | M02 | Save the v2 hover checkpoint and compare the two theme switch references. Observed palette activation and pull-cord behavior in Chromium. | done |
+| T29 | M02 | Mock up the theme shutter button in the résumé v2 home header for visual review. Checked visual states, focus, and four viewport widths in Chromium. | done |
+| T30 | M02 | Replace the shutter styling with a theme button based on the v2 editorial typography. Verified the visual states and four viewport widths in Chromium. | done |
 
 ## Decision record
 
@@ -265,3 +267,10 @@ Manual review order: skills on desktop/mobile; personal facts and copy; JobVault
 - Saved the hover studies for comparison. The user pointed out the reference’s greater variety and randomness and deferred further matching to application implementation after a design is chosen.
 - Verified card fanning and Prism → Ember activation on Aman Kumar Jha’s site, and handle hover and downward-pull light → dark activation on Aman Mittal’s site. Enter on the focused desktop pull-cord did not switch the theme in the browser check. Recorded an original shutter concept in the [design plan](PORTFOLIO_PLAN.md#theme-control-references).
 - Handoff: the next requested design exploration can use the six supplied references. Preserve this checkpoint for comparison.
+
+### Résumé v2 theme shutter mockup — 13 December 2026
+
+- The [home header](mockups/resume-v2.html) now includes the theme shutter as a visual study. Chromium verified rest, hover, press, keyboard focus, reduced motion, and header fit at 320, 390, 768, and 1440 px. The page background color stayed the same on activation.
+- Handoff: review the shutter in context, then compare other concepts as separate HTML files before choosing a direction to build.
+
+- Follow-up: replaced the shutter with a small print proof using the hero’s italic G. Chromium verified the resting and reverse-ink states, pointer press, keyboard focus, reduced motion, and layout at 320, 390, 768, and 1440 px. The [v2 home](mockups/resume-v2.html) is ready for visual review.
