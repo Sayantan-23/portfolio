@@ -3,8 +3,9 @@
 Lightweight tracking for Sayantan’s Signal Bench portfolio. Created 1 November 2026. Plain Markdown; no plugin, CLI, or external account required.
 
 ## Current handoff
+- Completed [Form study](mockups/form.html). Sampled both references on load, scroll and hover. Chromium checked 1280×800 and 390×800, no horizontal overflow, initial Tab focus, tile click and Work reveal. Mobile reduced motion reported zero animations. Review the geometric direction alongside Layers. App unchanged.
 
-- Résumé v2 is saved as a promising design direction. Open [the HTML mockup](mockups/resume-v2.html) and its [Work page](mockups/resume-v2-work.html). The page-wide home hover and floating JobVault preview are saved as one exploration. Compare other concepts before choosing a design to implement.
+- Résumé v2 is saved as a promising design direction. Open [the HTML mockup](mockups/resume-v2.html) and its [Work page](mockups/resume-v2-work.html). The page-wide home hover and floating JobVault preview are saved as one exploration. Compare the saved [Kolkata Postcard study](mockups/postcard.html) and the new [Layers mockup](mockups/layers.html) before choosing a design to implement.
 
 - Phase: first local implementation built; content review and release work remain.
 - Application: Next.js 16.4.6 / React 19.3.1 / TypeScript 6.0.3, developed on Node 24.19.0. Historical HTML studies are preserved.
@@ -65,6 +66,11 @@ Statuses below record current implementation progress. Research and mockups pred
 | T28 | M02 | Save the v2 hover checkpoint and compare the two theme switch references. Observed palette activation and pull-cord behavior in Chromium. | done |
 | T29 | M02 | Mock up the theme shutter button in the résumé v2 home header for visual review. Checked visual states, focus, and four viewport widths in Chromium. | done |
 | T30 | M02 | Replace the shutter styling with a theme button based on the v2 editorial typography. Verified the visual states and four viewport widths in Chromium. | done |
+| T31 | M02 | Build and verify a separate dark, grid-based HTML/CSS portfolio concept for comparison with résumé v2. Verified rendered pages, navigation, and five widths in Chromium. | done |
+| T32 | M02 | Rework the Index composition and prototype entrance and scroll motion in HTML/CSS. Verified the asset, movement, reduced-motion mode, and five viewport widths. | done |
+| T33 | M02 | Build a separate Kolkata postcard concept in plain HTML/CSS for visual comparison. Verified rendered pages, links, motion preferences, and five widths. | done |
+| T34 | M02 | Save the Postcard checkpoint and build a separate Field Guide HTML/CSS concept. Verified both pages, six widths, and keyboard disclosure behavior. | done |
+| T35 | M02 | Discard Field Guide, study three live motion references, and build a new HTML/CSS mockup with a motion plan. Verified live controls and local motion, layout, and navigation in Chromium. | done |
 
 ## Decision record
 
@@ -274,3 +280,55 @@ Manual review order: skills on desktop/mobile; personal facts and copy; JobVault
 - Handoff: review the shutter in context, then compare other concepts as separate HTML files before choosing a direction to build.
 
 - Follow-up: replaced the shutter with a small print proof using the hero’s italic G. Chromium verified the resting and reverse-ink states, pointer press, keyboard focus, reduced motion, and layout at 320, 390, 768, and 1440 px. The [v2 home](mockups/resume-v2.html) is ready for visual review.
+
+### Index mockup — 13 December 2026
+
+- Saved the v2 print-proof button in local commit `e85c6cf` before building a separate design, described in the [portfolio plan](PORTFOLIO_PLAN.md#index-design-study--13-december-2026).
+- Chromium opened the Index home and Work files directly at 320, 390, 661, 960, and 1440 px. Verified horizontal fit, anchors, loaded fonts, no scripts, and the project deep link. Keyboard skip and Work navigation passed. Reduced motion disables the cover transition. Inspected desktop and mobile captures.
+- Handoff: compare [Index](mockups/index-study.html) and [Résumé v2](mockups/resume-v2.html). The application is still on the existing design.
+
+### Index visual and motion revision
+
+- Revisited Akash Kumar’s and Allen Koch’s pages in Chromium and scrolled through the opening sections. The revised Index uses a framed poster, custom still life, and quieter navigation. The [design plan](PORTFOLIO_PLAN.md#index-design-study--13-december-2026) records the motion and image prompt.
+- Chromium checked the revised home and Work at 320, 390, 661, 960, and 1440 px. Verified the still life loads, the title uses the entry animation, and the first résumé section changes position as it enters the viewport. Verified keyboard access, anchors, and the reduced-motion heading fallback. Inspected desktop and mobile captures.
+- Handoff: reload the [Index home](mockups/index-study.html) for the entry sequence and scroll into Experience for the section reveal. [Résumé v2](mockups/resume-v2.html) remains available for comparison.
+
+### Kolkata Postcard mockup
+
+- Built separate home and Work pages after the user asked for a new direction. The [design plan](PORTFOLIO_PLAN.md#kolkata-postcard-design-study--13-december-2026) records the visual direction and illustration prompt.
+- Chromium opened both pages at 320, 390, 661, 960, and 1440 px. Checked horizontal fit, fonts, the illustration, anchors, keyboard skip and Work navigation, the project deep link, and reduced-motion behavior. Inspected desktop and mobile captures.
+- Handoff: review the [Postcard home](mockups/postcard.html) and [Work page](mockups/postcard-work.html). The other studies remain available for comparison.
+
+### Postcard checkpoint and Field Guide study
+
+- Saved Postcard’s HTML, CSS, and art in local commit `c3ec8e0`. The user liked the direction of the hero and will revisit the primary color, Experience, and Toolkit. Index files remain local and uncommitted.
+- Built the Field Guide home and Work as separate files. Chromium checked both at 320, 390, 661, 960, 1100, and 1440 px. Verified links and anchors, keyboard navigation, Enter opening a practice panel and closing the previous one, and reduced-motion styling. Inspected desktop and mobile captures.
+- The user subsequently discarded Field Guide.
+
+### Layers and motion research
+
+- Removed the discarded Field Guide HTML/CSS and local preview captures. Reviewed all three public references in Chromium on entry, pointer movement, and wheel scrolling. Also opened Aahil’s optional canvas, used Safal’s Next photo button, and verified Oli’s Experience anchor. The observations and planned motion are in the [Layers study](PORTFOLIO_PLAN.md#layers-design-study--13-december-2026).
+- Chromium checked the Layers home and Work at 320, 390, 661, 960, and 1440 px. Verified heading fit, keyboard navigation, project deep link, illustration hover and reset, section motion on scroll, and the reduced-motion fallback.
+- Handoff: open the [Layers home](mockups/layers.html) and hover the illustration. The [Postcard](mockups/postcard.html) remains available for comparison.
+
+### Monograph mockup — 13 December 2026
+
+- Recorded both supplied references in headless Chromium: entry frames, wheel-scroll frames, and hover states for the name letters, nav, buttons, projects, Expertise rows, tile art, pointer trail, and theme cards. The [Monograph study](PORTFOLIO_PLAN.md#monograph-design-study--13-december-2026) records the observations.
+- Built `mockups/monograph.html`, `monograph-work.html`, `monograph.css`, and an optional `monograph.js`. Chromium checked 320, 390, 768, and 1440 px with no horizontal overflow and no console errors. Verified the loader, hero entry, tile and letter hover, pill fill, the Toolkit row hover, the Work roll link, scroll reveals while scrolling at 390 px, tab order and focus outlines, the `#job-vault` deep link, the reduced-motion fallback with no loader or cursor, and no cursor on touch. Fixed a class clash, invisible outline numbers, clipped roll text, and badge overflow found during the check.
+- Handoff: open the [Monograph home](mockups/monograph.html) in a desktop browser to review the motion. Copy is drawn from `lib/profile.ts` and is provisional.
+
+### Monograph v2 — 13 December 2026
+
+- Copied Monograph to `mockups/monograph-v2*` and reworked the 12 areas listed in the [v2 study](PORTFOLIO_PLAN.md#monograph-v2--13-december-2026) with ultramarine as the provisional accent. The original Monograph files are unchanged.
+- Chromium checked both v2 pages over the local server at 320, 390, 768, and 1440 px with no horizontal overflow; the only failed request was a missing favicon. Verified the tile entry and hover readout, the name wipe, button, card, and layer hover, the shape strip and highlighter sweeps while scrolling, the pointer trail, tab order, the `#job-vault` deep link, and reduced motion without the cursor. Inspected desktop and 390 px captures.
+- Handoff: open http://127.0.0.1:8765/mockups/monograph-v2.html through a local server; the Flatpak Chrome sandbox does not load CSS from directly opened files. The accent colour remains open.
+- Follow-up: the user reported a shift when hovering the hero grid. Measured it in Chromium: the longer readout text widened the grid column, moving the grid 55 px at 1440 px and 17 px at 1100 px. Fixed the grid width at four tiles, gave the readout a fixed size, and shortened it to coordinate and shape (`D1 · ring`). Re-measured at 1440, 1100, and 390 px with no movement on hover.
+- Follow-up: added the original Monograph's letter hover to the v2 name. Fixed the overlapping strokes inside letters such as a, t, and y by drawing the outline beneath a paper-coloured fill (`paint-order: stroke fill`). The name's entry clip no longer stays applied after the wipe, so lifted letters are not cut off. Verified the clean outline on hover in Chromium.
+- Strip: the 44 fixed shapes ended at about 2,000 px, so wider screens left the rest of the row empty. Its `overflow: hidden` also made the strip its own scroll container, so the scroll animation never ran. The strip now has 96 shapes and uses `overflow: clip`, and the shapes rotate with page scroll in alternating directions. Chromium showed the rotation changing with scroll and full coverage at 3840 px, with no overflow at 390 or 3840 px.
+
+### Monograph v2 — theme switch, strip, footer — 14 December 2026
+
+- Added a light/dark switch to both v2 pages: four quarter-circle tiles that form a disc in light mode and turn into a four-point star in dark mode. A script in the head applies the saved or system theme before first paint. Switching uses a quarter-circle sweep (a View Transition) from the top-right corner, and is instant with reduced motion. The button is hidden without JS and exposes `aria-pressed`. The dark palette is defined as variables, and hard-coded colours were replaced with them.
+- Strip: larger shapes, a horizontal drift of the whole row (18vw over the scroll), and a 540° turn for each shape. Wider rotation is the easiest thing to revert if the user finds it too much.
+- Footer: always night-coloured and the height of the viewport on desktop. It has a large stepped closing line ("Bring the idea, / I’ll fit the ■●◣ / pieces together."). The lines wipe in and three tiles slot into place as you scroll. Below it are the email and GitHub/LinkedIn rows, then a copyright, place, and Back to top row. The copy is provisional. The contact form is on hold until the user chooses an email service (Resend, Brevo, or Gmail SMTP).
+- Chromium checked both pages at 320, 360, 390, 768, and 1440 px with no horizontal overflow once the entry animation settles; the only failed request was a missing favicon. Verified: the theme persists across a reload and to the Work page; the View Transition clip animation runs; reduced motion switches instantly; the switch sits in the tab order after Contact; the strip transform changes with scroll; and the outline text in "pieces" is clean. Inspected light, dark, and footer captures at 1440 and 390 px.

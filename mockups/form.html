@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sayantan Ghosh — Form Study</title>
+<style>
+@font-face{font-family:Manrope;src:url(../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2)}
+*{box-sizing:border-box}
+html{--ink:#181818;--paper:#faf7ee;--red:#ff5125;--blue:#254add;--sun:#ffce22;scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 18px/1.5 Manrope,Arial,sans-serif}
+header,section,footer{padding-inline:6vw}
+header,nav,footer,figcaption,.links,.row{display:flex;align-items:center;justify-content:space-between;gap:1em}
+header{position:sticky;top:0;height:80px;background:var(--paper);z-index:5;border-bottom:1px solid #18181822;font-size:14px}
+a{color:inherit;text-decoration:none;font-weight:700;transition:.3s}
+a:hover{color:#bf3200}
+:focus-visible{outline:3px solid var(--blue);outline-offset:5px}
+.logo{font-size:27px;letter-spacing:-.09em;font-weight:850}
+b{color:var(--red)}
+nav a{position:relative;padding:7px}
+nav a:before{content:"";position:absolute;inset:50% auto auto 50%;width:66px;aspect-ratio:1;border:1px solid;border-radius:50%;transform:translate(-50%,-50%) scale(.5);opacity:0;transition:.35s}
+nav a:is(:hover,:focus-visible):before{opacity:1;transform:translate(-50%,-50%)}
+.pill{display:inline-flex;align-items:center;gap:20px;border-radius:40px;padding:12px 22px;background:var(--ink);color:white;font-size:14px}
+.pill:hover,.pill:focus-visible{background:var(--red);color:black}
+em{font:20px Arial;transition:.35s}
+a:hover em{transform:rotate(45deg)}
+.hero{min-height:calc(100svh - 80px);display:grid;grid-template-columns:55% 45%;align-items:center;padding-block:6vh}
+small,figcaption{font:12px/1.5 monospace;text-transform:uppercase;letter-spacing:.06em}
+small:before{content:"";display:inline-block;background:var(--red);width:10px;height:10px;margin-right:10px;border-radius:50%}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:10.2vw;line-height:.94;letter-spacing:-.09em;margin:.2em 0 .28em -.05em;font-weight:830}
+h1 span{display:block;margin-left:.64em;animation:rise .8s .15s both}
+p{max-width:39ch;margin:1em 0 1.6em}
+.links{justify-content:start;font-size:15px;gap:2em}
+figure{width:92%;justify-self:end}
+.art{display:grid;grid-template-columns:repeat(4,1fr);aspect-ratio:1;position:relative}
+i{background:var(--ink);transition:transform .65s cubic-bezier(.2,.8,.2,1.2);animation:rise .7s backwards}
+i:nth-child(3n){animation-delay:.2s}
+i:nth-child(even){animation-delay:.35s}
+i:nth-child(1){background:var(--red);border-radius:100% 0 0}
+i:nth-child(2){background:radial-gradient(at bottom left,var(--paper) 29%,var(--ink) 30% 46%,var(--paper) 47% 56%,var(--ink) 57% 73%,var(--paper) 74% 83%,var(--ink) 84% 99%,transparent 100%)}
+i:nth-child(3){border-radius:50%;background:var(--sun)}
+i:nth-child(4),i:nth-child(13){background:none}
+i:nth-child(5){border-radius:0 0 0 100%;background:var(--blue)}
+i:nth-child(6){border-radius:0 0 100%}
+i:nth-child(7){background:var(--red);border-radius:100% 0 0}
+i:nth-child(8){background:repeating-linear-gradient(135deg,var(--ink) 0 7%,transparent 7% 14%);border-radius:0 100% 0 0}
+i:nth-child(9){background:radial-gradient(circle,var(--ink) 19%,var(--paper) 20% 35%,var(--blue) 36%);border-radius:50%}
+i:nth-child(10){background:var(--sun);border-radius:100% 0}
+i:nth-child(11){background:var(--ink);border-radius:0 0 0 100%}
+i:nth-child(12){background:var(--red);border-radius:0 0 100%}
+i:nth-child(14){background:var(--red);border-radius:0 0 0 100%}
+i:nth-child(15){background:var(--blue);border-radius:0 0 100%}
+i:nth-child(16){background:var(--sun);border-radius:50%}
+.art:has(:checked) i{transform:rotate(90deg)}
+.art:has(:checked) i:nth-child(odd){transform:rotate(-180deg)}
+.art i:hover,.art:has(:checked) i:hover{transform:rotate(270deg) scale(.87)}
+label{position:absolute;right:0;top:0;width:25%;aspect-ratio:1;display:grid;place-items:center;cursor:pointer;font-size:6vw;line-height:1;transition:.4s;border-radius:50%}
+label:hover,label:has(:checked){background:var(--ink);color:var(--paper)}
+input{position:absolute;opacity:0}
+label:focus-within{outline:3px solid var(--blue)}
+label span{animation:spin 16s linear infinite}
+figcaption{margin-top:22px;color:#555}
+section:not(.hero),footer{border-top:1px solid #18181844;padding-block:8vw}
+.row{align-items:start;padding-block:28px;border-top:1px solid #18181844}
+.row>*{flex:1}
+h2{font-size:clamp(42px,6vw,110px);letter-spacing:-.075em;margin-bottom:.45em}
+h3{letter-spacing:-.04em;font-size:26px}
+.project{display:none}#work:target .project{display:block}
+summary{cursor:pointer;font-weight:750;font-size:24px}
+summary:hover{color:var(--blue)}
+article{background:var(--ink);color:white;padding:5vw;margin-top:25px;background-image:radial-gradient(#ffffff18 1px,transparent 1px);background-size:5px 5px}
+article a{color:var(--sun)}
+article a:hover{color:white}
+footer{flex-wrap:wrap;font-size:15px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;translate:0 38px}}
+.hero>div,article{animation:rise .75s both}
+@supports(animation-timeline:view()){
+.row,section h2{animation:rise linear backwards;animation-timeline:view();animation-range:entry 0% entry 85%}
+header:after{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:var(--red);transform-origin:left;animation:progress linear;animation-timeline:scroll(root)}
+@keyframes progress{from{scale:0 1}}
+}
+@media(max-width:760px){
+header{height:65px;font-size:12px}nav{gap:0}header .pill{padding:8px 12px;gap:6px;font-size:12px}
+.hero{display:block;padding-block:40px}
+h1{font-size:19vw}body{font-size:16px}
+figure{margin:48px auto 0;width:85%}label{font-size:13vw}
+.row{display:block}figcaption,small{font-size:10px}
+footer{justify-content:start}.links{gap:1em}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}header:after{display:none}
+}
+</style>
+<body id="top">
+<header><a class="logo" href="#top">S<b>/</b>G</a><nav><a href="#about">About</a><a href="#work">Work</a></nav><a class="pill" href="#contact">Contact <em>↗</em></a></header>
+<main>
+<section class="hero">
+<div><small>Software engineer &nbsp; / &nbsp; Kolkata, IN</small>
+<h1>Sayantan <span>Ghosh<b>.</b></span></h1>
+<p>I build web and mobile apps, from the screens you tap to the APIs behind them.</p>
+<div class="links"><a class="pill" href="#work">View my work <em>↘</em></a><a href="https://github.com/Sayantan-23">GitHub ↗</a></div></div>
+<figure>
+<div class="art">
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<label title="Rotate tiles"><input type="checkbox" aria-label="Rotate tiles"><span aria-hidden="true">✳</span></label>
+</div>
+<figcaption>Fig. 01 — Form study <span>✳ Rotate tiles</span></figcaption>
+</figure>
+</section>
+<section id="about"><small>01 / About</small><h2>Experience<b>.</b></h2>
+<div class="row"><h3>Weloin Global</h3><div>Software Engineer<p>I lead a team and work across frontend and backend development for web and mobile apps.</p></div><small>Jan 2024 – Present</small></div>
+<div class="row"><h3>Interfaces</h3><div>TypeScript, React, Next.js, Vue, Nuxt</div></div>
+<div class="row"><h3>Services &amp; data</h3><div>Node.js, Express, PostgreSQL, Redis</div></div>
+</section>
+<section id="work"><small>02 / Personal projects</small><h2><a href="#work">Selected work<b>.</b> ↘</a></h2>
+<div class="project">
+<article><small>In development</small><h2>JobVault</h2><p>Job descriptions can disappear before an interview. JobVault saves a copy alongside your application, notes and reminders.</p><a href="https://github.com/Sayantan-23/job-vault">View source ↗</a></article></div></section>
+<section id="contact"><small>03 / Contact</small><h2>Get in touch<b>.</b></h2><a class="pill" href="mailto:sayantan358@gmail.com">sayantan358@gmail.com <em>↗</em></a></section>
+</main>
+<footer><a href="https://github.com/Sayantan-23">GitHub ↗</a><a href="https://www.linkedin.com/in/sayantan-ghosh-103740250/">LinkedIn ↗</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

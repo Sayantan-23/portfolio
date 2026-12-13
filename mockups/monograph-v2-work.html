@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work — Sayantan Ghosh</title>
+  <link rel="stylesheet" href="monograph-v2.css">
+  <script>
+    // Set the saved or system theme before first paint.
+    try { const t = localStorage.getItem("theme"); document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch (e) {}
+  </script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap bar">
+      <a class="brand" href="monograph-v2.html" aria-label="Sayantan Ghosh, home"><span class="glyph sh qbr c-acc" aria-hidden="true"></span>Sayantan Ghosh</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a class="opt" href="monograph-v2.html#about">About</a>
+        <a class="opt" href="monograph-v2.html#experience">Experience</a>
+        <a class="opt" href="monograph-v2.html#toolkit">Toolkit</a>
+        <a href="monograph-v2-work.html" aria-current="page">Work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme" type="button" aria-pressed="false" hidden><span class="sr">Dark theme</span><span class="tiles" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+      <a class="btn small" href="mailto:sayantan358@gmail.com">Say hello <span class="glyph sh" aria-hidden="true"></span></a>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main" class="wrap">
+    <a class="back mono" href="monograph-v2.html"><span aria-hidden="true">←</span> Home</a>
+    <section class="work-open" aria-labelledby="work-title">
+      <div>
+        <p class="label mono" aria-hidden="true"><span class="glyph sh qbr"></span><b>B1</b> · Work</p>
+        <h1 id="work-title"><span class="line">Work</span></h1>
+      </div>
+      <p>Personal projects I’m building and maintaining. The list grows as new work ships.</p>
+    </section>
+
+    <article class="project" id="job-vault" aria-labelledby="job-title">
+      <figure class="board reveal" aria-hidden="true">
+        <div class="board-top mono"><span>B1.01 / JobVault</span><span class="tag">In development</span></div>
+        <div class="mosaic">
+          <span class="sh c-ink" style="--dx:-8px;--dy:-8px"></span>
+          <span class="sh c-ink" style="--dx:-4px;--dy:-10px"></span>
+          <span class="sh c-ink" style="--dx:0px;--dy:-10px"></span>
+          <span class="sh qtr c-ink" style="--dx:6px;--dy:-8px"></span>
+          <span class="sh empty"></span>
+          <span class="sh qbl c-acc" style="--dx:12px;--dy:-6px"></span>
+          <span class="sh c-tone" style="--dx:-10px;--dy:-2px"></span>
+          <span class="sh c-tone" style="--dx:-6px;--dy:0px"></span>
+          <span class="sh c-mute" style="--dx:0px;--dy:-2px"></span>
+          <span class="sh empty"></span>
+          <span class="sh arch c-ink" style="--dx:10px;--dy:2px"></span>
+          <span class="sh c-acc" style="--dx:14px;--dy:0px"></span>
+          <span class="sh c-tone" style="--dx:-10px;--dy:4px"></span>
+          <span class="sh dots c-ink" style="--dx:-6px;--dy:6px"></span>
+          <span class="sh c-mute" style="--dx:0px;--dy:4px"></span>
+          <span class="sh empty"></span>
+          <span class="sh c-ink" style="--dx:10px;--dy:8px"></span>
+          <span class="sh qtl c-acc" style="--dx:14px;--dy:6px"></span>
+          <span class="sh qbl c-mute" style="--dx:-8px;--dy:10px"></span>
+          <span class="sh c-mute" style="--dx:-4px;--dy:12px"></span>
+          <span class="sh qbr c-mute" style="--dx:0px;--dy:12px"></span>
+          <span class="sh ring c-acc" style="--dx:6px;--dy:14px"></span>
+          <span class="sh c-ink" style="--dx:10px;--dy:12px"></span>
+          <span class="sh empty"></span>
+        </div>
+        <figcaption class="board-cap mono"><span>Web · Extension · Mobile</span><span>→ API → PostgreSQL</span></figcaption>
+      </figure>
+      <div class="reveal">
+        <p class="p-meta mono"><span class="glyph sh qtl" aria-hidden="true"></span>B1.01 · Personal project</p>
+        <h2 id="job-title"><a class="p-title" href="https://github.com/Sayantan-23/job-vault">JobVault<sup aria-hidden="true">↗</sup></a></h2>
+        <p class="p-desc">A self-hosted workspace for saving job postings and tracking applications, notes, and reminders.</p>
+        <dl class="kv">
+          <div><dt class="mono">Status</dt><dd>In development</dd></div>
+          <div><dt class="mono">Clients</dt><dd>Web app, Chrome extension, mobile app</dd></div>
+        </dl>
+        <div class="notes">
+          <div><h3>Why I built it</h3><p>Job descriptions can disappear before an interview. Saving a snapshot alongside the application keeps the original context available.</p></div>
+          <div><h3>How it fits together</h3><p>The Next.js web app, Chrome extension, and Expo mobile client connect to an Express API backed by PostgreSQL.</p></div>
+        </div>
+        <ul class="chips"><li>Next.js</li><li>Chrome extension</li><li>Expo</li><li>Express</li><li>PostgreSQL</li></ul>
+        <a class="src" href="https://github.com/Sayantan-23/job-vault">View source <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <p class="label mono" aria-hidden="true"><span class="glyph sh qtl"></span><b>B2</b> · Contact</p>
+      <h2 class="closing" id="contact-title">
+        <span class="cl">Bring the idea,</span>
+        <span class="cl in">I’ll fit the <span class="pieces" aria-hidden="true"><span class="pc sh qbr"></span><span class="pc sh ring"></span><span class="pc sh qtl"></span></span></span>
+        <span class="cl in2"><em>pieces</em> together<span class="sq" aria-hidden="true"></span></span>
+      </h2>
+      <div class="reach">
+        <div>
+          <p class="mono dim">Write directly</p>
+          <a class="mail" href="mailto:sayantan358@gmail.com">sayantan358@gmail.com <span aria-hidden="true">↗</span></a>
+        </div>
+        <ul class="elsewhere">
+          <li><a href="https://github.com/Sayantan-23"><span class="sh qtr" aria-hidden="true"></span>GitHub<span class="arr" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.linkedin.com/in/sayantan-ghosh-103740250/"><span class="sh disc" aria-hidden="true"></span>LinkedIn<span class="arr" aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <div class="foot mono">
+        <span>© 2026 Sayantan Ghosh</span>
+        <span>Kolkata, India</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+  <script src="monograph-v2.js"></script>
+</body>
+</html>

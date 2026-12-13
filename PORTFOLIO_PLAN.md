@@ -281,3 +281,82 @@ The user saved this as one design exploration. The reference uses more varied, r
 The initial shutter study used a slatted panel over an orange arch. The user asked for a control that fit the v2 editorial design more closely.
 
 The current [v2 home mockup](mockups/resume-v2.html) uses a print proof of the hero’s italic G. A diagonal edge shows a sliver of the reverse palette. Hover, keyboard focus, or press reveals the light letter and orange period on dark paper inside the swatch. The control is a visual preview.
+
+## Index design study — 13 December 2026
+
+The revised Index opens as a dark editorial poster. Sayantan’s name spans the lower edge of the hero, the role and introduction sit in the upper-left, and an original layered-metal still life fills the frame. The orange Work link sits on a narrow navigation bar below the poster. The separate Work page uses the same palette for a diagram of JobVault’s architecture.
+
+On entry, the name rises into place and the still life settles. Supporting content moves into position as the user scrolls in browsers with CSS view timelines. The base layout is static with reduced motion.
+
+The study draws on Akash Kumar’s sharp panel divisions, Allen Koch’s direct introduction, and Alan Khalili’s deliberate use of orange. [Akash Kumar](https://portfolio-site-git-main-akash-kumar5s-projects.vercel.app/) · [Allen Koch](https://allenkoch.dev/) · [Alan Khalili](https://www.alan-khalili.com/)
+
+Compare [Index](mockups/index-study.html) and its [Work page](mockups/index-study-work.html) with [Résumé v2](mockups/resume-v2.html).
+
+### Index hero image
+
+Generated using built-in ImageGen. The [WebP used by the mockup](mockups/index-layered-metal.webp) was encoded from the generated image.
+
+> Generate a photorealistic editorial still life for a software engineer’s portfolio hero, landscape 3:2. A sculptural sequence of four thick, overlapping machined aluminium slabs with precisely milled, offset rectangular openings, a single burnt-orange enamel inner edge, and black oxide steel. The geometry suggests layers of a system, tactile and understated. Compose the focal sculpture just right of center, with shapes that stay legible in a crop, material brushing and dust caught in hard raking warm light, black studio backdrop and naturally deep shadows. Premium architecture-magazine cover photography, restrained film grain, silver/graphite and sparse orange, real material. No lettering, no logo, no people, no circuit board, no futuristic glow or interface elements.
+
+## Kolkata Postcard design study — 13 December 2026
+
+The [Postcard home](mockups/postcard.html) opens with a short personal greeting and an illustrated Kolkata tram scene. Ultramarine, butter yellow, and warm paper carry across the opening and the shorter résumé sections. The [Work page](mockups/postcard-work.html) shows JobVault with a concise project story and facts panel. Compare with [Résumé v2](mockups/resume-v2.html) and [Index](mockups/index-study.html).
+
+### Postcard illustration
+
+Generated using built-in ImageGen. The [WebP used by the mockup](mockups/postcard-kolkata.webp) was resized and encoded from the generated image.
+
+> Original Kolkata city illustration for the left panel of a contemporary software engineer’s online postcard, square 1:1. Show a recognizably Kolkata blue-and-cream tram in three-quarter front view on curved tracks in the foreground, with the distinctive dense early-20th-century Kolkata streetscape, shaded shopfronts and balconies, and an understated network of overhead tram wires. Street-level view, strong diagonal perspective from lower left toward center right, clear focal subject and layered depth. Contemporary editorial risograph print, limited palette of vivid ultramarine and periwinkle with unprinted warm pale butter-yellow paper, a tiny vermilion accent if useful, thick confident ink shapes plus fine engraved details, edges rich with facade and shadow. Sophisticated contemporary print studio, neither photo nor generic vector, subtle tactile halftone. Visually lively but clean, no type, no readable signs, no lettering or labels, no frame, no margins, no stamp or watermark. Full bleed artwork.
+
+## Layers design study — 13 December 2026
+
+The user discarded Field Guide. The saved [Kolkata Postcard](mockups/postcard.html) remains a separate direction. Its hero is promising, with the primary color, Experience, and Toolkit open to revision.
+
+The [Layers home](mockups/layers.html) uses dark green type on warm paper, a lime accent, and a CSS illustration that pulls the interface, API, and data layers apart on hover. The [Work page](mockups/layers-work.html) keeps JobVault one deliberate click away from the opening.
+
+### Live reference checks
+
+| Reference | Interaction observed | Design cue |
+| --- | --- | --- |
+| [Aahil Khan](https://www.aahil-khan.xyz/) | The hero light responds to the pointer, the header changes as scrolling starts, and the optional canvas opens as a separate route. | Give the diagram area its own pointer response and keep the ordinary navigation predictable. |
+| [Safal Narshing Shrestha](https://safalnarshing.com.np/) | Small cursor effects appear on pointer movement. Sections and project elements reveal on wheel scroll, and the portrait carousel responds to its Next control. | Reveal content as visitors reach it and attach livelier movement to elements they choose to engage. |
+| [S.R. Oli](https://www.sitaramoli.com.np/) | An opening counter clears to a staged hero, individual letters respond to hover, and the Experience link scrolls to its section. | Give the opening a short, ordered entrance and reserve stronger accents for direct interaction. |
+
+### Motion placement
+
+| Area | In the HTML/CSS mockup | If Layers is selected |
+| --- | --- | --- |
+| Opening | The first and last names settle on a small stagger. | Let the two name lines lead. Stagger the role and primary link only enough to guide the eye. |
+| Illustration | Desktop hover lifts the interface sheet and lowers the data sheet. | A soft light follows the pointer within the grid and draws attention to the sheet nearest the pointer. The static art already shows all three layers on touch and with reduced motion. |
+| Résumé | The section content rises gently into view where CSS view timelines are supported. | Trigger each section once on entry and preserve reading position on repeated scrolling. |
+| Work navigation | Links go straight to the Work page and the project has a deep link. | Let the lime accent lead a short arrival reveal. Navigation begins immediately and works with reduced motion. |
+
+## Monograph design study — 13 December 2026
+
+The user supplied [S.R. Oli](https://www.sitaramoli.com.np/) and [Aman Kumar Jha](https://www.amanbuilds.me/) and asked for a plain HTML/CSS mockup that matches their animation, scroll, and hover behavior. Compare the [Monograph home](mockups/monograph.html) and [Work page](mockups/monograph-work.html) with the earlier studies.
+
+| Reference | Observed in Chromium | Monograph treatment |
+| --- | --- | --- |
+| S.R. Oli | A 000→100 counter on a dark panel lifts away to the hero. Masked name lines rise, a ring-and-dot cursor grows over links, and pills fill orange. A marquee and an About paragraph fill word by word on scroll. Projects use outlined numbers and an underline that grows, and Expertise rows fill orange on hover. A scroll progress bar sits under the header. | Uses the same sequence with Sayantan's content. The dark Toolkit rows fill orange from the bottom, and a closing Work link rolls its text upward. |
+| Aman Kumar Jha | Geometric tiles arrive in a stagger, the palette and arrangement change per visit, and faint shapes trail the pointer through empty space. | The hero figure is a 4×4 tile grid. Each visit gets a new tile arrangement, tiles rotate on hover, and faint shapes trail the pointer through the hero. |
+
+The CSS provides the loader, entry, hover, and scroll-driven reveals; the reveals use `animation-timeline` and are static where it is unsupported. The small optional `monograph.js` adds the cursor, tile shuffle, and pointer trail only for fine pointers without reduced motion. Reduced motion removes the loader and all animation. Work stays one deliberate click away, and JobVault is the only project shown.
+
+### Monograph v2 — 13 December 2026
+
+The user found parts of Monograph too close to S.R. Oli's site and asked for a variant with a different primary colour. The original [Monograph](mockups/monograph.html) is kept unchanged. [Monograph v2](mockups/monograph-v2.html) and its [Work page](mockups/monograph-v2-work.html) keep the warm paper background and page order. Ultramarine `#2b3fd1` replaces orange for now; the final colour is still open.
+
+v2 changes the Oli-derived areas:
+
+- The tiles fly onto a labelled A–D / 1–4 grid in place of the counter loader, and a readout names the hovered tile.
+- The name is revealed by a horizontal wipe in place of the italic greeting, chip, orbit and badges.
+- A small spec line in the hero replaces the four-cell facts row.
+- A strip of rotating shapes replaces the marquee.
+- Section labels use grid coordinates (`A1 · About`).
+- The About statement uses highlighter sweeps on key phrases.
+- Experience is a role card containing four responsibility cards.
+- Toolkit becomes four stepped, light layer cards; the hovered card lifts and turns ultramarine.
+- Education uses two compact entries.
+- The Work page uses a tile picture whose tiles shift on hover.
+- The cursor is a square that turns into a quarter-circle over links.
+- Serif italics are removed.

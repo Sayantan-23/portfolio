@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work — Sayantan Ghosh</title>
+  <link rel="stylesheet" href="index-study.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="shell header">
+    <a class="identity" href="index-study.html">Sayantan Ghosh</a>
+    <nav aria-label="Main navigation">
+      <a href="index-study.html#experience">Experience</a>
+      <a href="index-study-work.html" aria-current="page">Work</a>
+      <a href="index-study.html#contact">Contact <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main class="shell" id="main">
+    <section class="work-intro" aria-labelledby="work-title">
+      <h1 id="work-title">Selected work<span>.</span></h1>
+    </section>
+
+    <article class="job" id="job-vault" aria-labelledby="job-title">
+      <div class="job-overview">
+        <p class="meta">Personal project / In development</p>
+        <h2 id="job-title">JobVault</h2>
+        <p class="intro">A self-hosted workspace that keeps job postings, application stages, notes, and reminders together.</p>
+        <a class="source" href="https://github.com/Sayantan-23/job-vault">View source <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <figure class="architecture">
+        <figcaption class="meta">JobVault architecture</figcaption>
+        <div class="diagram">
+          <div class="clients"><span>Web</span><span>Extension</span><span>Mobile</span></div>
+          <span class="connector" aria-hidden="true"></span>
+          <div>Express API</div>
+          <span class="connector" aria-hidden="true"></span>
+          <div>PostgreSQL</div>
+        </div>
+      </figure>
+
+      <div class="job-notes">
+        <div>
+          <h3>Why I built it</h3>
+          <p>Job postings can disappear before an interview. Saving the original description alongside the application keeps the context available when it matters.</p>
+        </div>
+        <div>
+          <h3>How it fits together</h3>
+          <p>The Next.js web app, Chrome extension, and Expo mobile client share an Express API backed by PostgreSQL.</p>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="shell footer">
+    <a href="index-study.html"><span aria-hidden="true">←</span> Back to home</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>
