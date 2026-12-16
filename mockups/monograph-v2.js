@@ -50,6 +50,7 @@
   addEventListener("pointermove", (e) => {
     x = e.clientX; y = e.clientY;
     cur.classList.toggle("is-link", !!e.target.closest("a, button, .tile:not(.empty), .layer, .card"));
+    cur.classList.toggle("on-acc", !!e.target.closest(".btn, .layer, .go, .c-acc"));
     cur.classList.remove("is-hidden");
   });
   document.addEventListener("pointerleave", () => cur.classList.add("is-hidden"));
