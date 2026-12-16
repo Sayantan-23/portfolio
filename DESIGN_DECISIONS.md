@@ -2,14 +2,14 @@
 
 This file records what has been decided and what has been deferred, so decisions survive a change of session. The full specification is in [PORTFOLIO_PLAN.md](PORTFOLIO_PLAN.md), and work done and the checks that ran are in [BUILD_LOG.md](BUILD_LOG.md). Update this file whenever a decision is made, changed, or dropped.
 
-Last updated: 16 December 2026 (Monograph v2 chosen; HuntLane rename recorded).
+Last updated: 16 December 2026 (v3 started from v2; completeness check added).
 
 ## Current direction
 
-- **Monograph v2** is the design under active work: `mockups/monograph-v2.html`, `monograph-v2-work.html`, `monograph-v2.css`, `monograph-v2.js`. View it through a local server (`python3 -m http.server 8765 --bind 127.0.0.1` from the repo root), because the Flatpak Chrome sandbox does not load CSS from directly opened files.
-- **Monograph v2 is the chosen direction** and will replace the current site design (Signal Bench), as decided on 16 December 2026. `AGENTS.md` is updated.
+- **Monograph v3** is the design under active work: `mockups/monograph-v3.html`, `monograph-v3-work.html`, `monograph-v3.css`, `monograph-v3.js`. It started as an exact copy of v2 (commit `482ce27`). v2 stays unchanged as the side-by-side comparison point. View it through a local server (`python3 -m http.server 8765 --bind 127.0.0.1` from the repo root), because the Flatpak Chrome sandbox does not load CSS from directly opened files.
+- **Monograph (v2, now continued as v3) is the chosen direction** and will replace the current site design (Signal Bench), as decided on 16 December 2026. `AGENTS.md` is updated.
 - Earlier studies are kept for comparison and must not be deleted: Monograph (v1), Postcard, Layers, Index, Résumé v2, Form, Bench.
-- Restore point: commit `a8e0d6b` is Monograph v2 before the grid-balance and numbered-row changes. Return to it if the user asks for the earlier design.
+- Restore points: commit `482ce27` is v2 with section identities (v3's starting point). Commit `a8e0d6b` is Monograph v2 before the grid-balance and numbered-row changes. Return to it if the user asks for the earlier design.
 
 ## Decided
 
@@ -69,12 +69,24 @@ Last updated: 16 December 2026 (Monograph v2 chosen; HuntLane rename recorded).
 ## Deferred (to do later)
 
 1. **Mobile and small-screen pass**, including a hamburger menu, Reshuffle on touch, and the Toolkit stack on mobile.
-2. **Content pass** after the design is final, plus a **content check before the final release**. All mockup copy is provisional, including the Toolkit one-liners and the footer line.
+2. **Content pass** after the design is final, plus a **content check before the final release**. All mockup copy is provisional, including the Toolkit one-liners and the footer line. The Toolkit was reframed (option B, 16 December 2026) as "From screen to ship": 01 Web, 02 Mobile, 03 Services & data, 04 Delivery; wording is still provisional.
+8. **Completeness check before the final release**: every section should feel full, with no empty side, compared against the original Monograph.
 3. **Accent colour**: ultramarine is a placeholder.
 4. **Cursor**: find a better treatment over accent areas.
 5. **Consistency pass**: spacing rhythm, type scale, hover consistency, and dark mode for every section.
 6. **Build into the Next.js app**: the Resend contact form, favicon (currently a 404 in the mockups), share preview image, and performance.
 7. Other hero ideas proposed but not chosen: Kolkata in tiles, a type-led hero, an "SG" monogram.
+
+## Planned for v3 (agreed 16 December 2026, in order)
+
+Borrow the original Monograph's fuller structure while keeping v2's look:
+1. **Done.** Background bands: Toolkit on the dark band, Education on light grey (the footer is already dark).
+2. **Done.** Toolkit: full-width rows on the dark band instead of cascading sheets; hover fills blue as a quarter-circle from the row's shape (not Oli's bottom fill). The fill is the light-theme ultramarine in both themes, so the light text reads on it. v2's cascading sheets stay in v2.
+3. **Done.** Hero: name up to 10rem (about 150 px at 1440) with "Ghosh." indented like the headings; grid tiles up to 7.6rem.
+4. **Done.** About: the shape cluster grows into a figure (about 3×3 tiles, ~300 px) that fills the left column. Built as a 3×3 sheet on the hero's hairline grid with a "Fig. 02 / Kolkata" caption; it stays in place beside the text while it scrolls (desktop).
+5. **Done (replaced).** Section headings: two lines like the hero name, second line indented, about 1.6× larger; one key word starts outlined and inks in on scroll; a blue quarter-circle square is the full stop. Experience "Where I / work now", Toolkit "From screen / to ship", Education "Where I / learned" (wording provisional). If the outline effect feels overused, Education's MCA/BSc may switch to filled.
+6. **Done.** Education: large heading and outlined MCA on the left, rows on the right.
+7. **Done.** Background hover (checked on amanbuilds.me: ~104 px shapes on a page grid, every cell crossed gets one so they touch, very faint, page-wide, behind text). Ours: hero-tile-sized shapes on a page grid with no gaps, our palette and dot pattern, each turning a quarter as it fades, light sections only to start. Hovered hero tiles turn and change shape; click still turns. Built: shapes turn into place as they appear (rather than while fading, which showed tilted squares), and are blended (multiply in light, screen in dark) so text is never covered. Skipped over the dark bands, header and the hero sheet.
 
 ## Open questions
 
