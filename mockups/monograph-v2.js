@@ -4,20 +4,49 @@
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const names = { qtl: "quarter", qtr: "quarter", qbl: "quarter", qbr: "quarter", arch: "arch", ring: "ring", dots: "dots", "": "square" };
 
-  // A new tile arrangement on every visit; empty cells keep the silhouette.
+  // A new tile arrangement on every visit. The colours are a fixed mix (so every sheet is balanced),
+  // only their places change, and two accent tiles never touch. Clicking a tile turns it a quarter.
   const art = document.querySelector("[data-art]");
   const readout = document.querySelector("[data-readout]");
+  const shuffleBtn = document.querySelector("[data-shuffle]");
   if (art) {
+    const tiles = [...art.querySelectorAll(".tile")];
+    const cells = tiles.map((t, i) => i).filter((i) => !tiles[i].classList.contains("empty"));
+    const mix = ["c-ink", "c-ink", "c-ink", "c-ink", "c-ink", "c-acc", "c-acc", "c-acc", "c-tone", "c-tone", "c-mute", "c-mute"];
     const shapes = ["", "qtl", "qtr", "qbl", "qbr", "arch", "ring", "dots", "qbr", "qtl"];
-    const colors = ["c-ink", "c-ink", "c-ink", "c-acc", "c-acc", "c-tone", "c-mute"];
     const pick = (list) => list[Math.floor(Math.random() * list.length)];
-    art.querySelectorAll(".tile").forEach((tile, i) => {
-      const at = "ABCD"[i % 4] + (Math.floor(i / 4) + 1);
-      if (tile.classList.contains("empty")) return;
-      const shape = pick(shapes), color = pick(colors);
-      tile.className = `tile sh ${shape} ${color}`.replace(/\s+/g, " ");
-      tile.addEventListener("pointerenter", () => { if (readout) readout.textContent = `${at} · ${names[shape]}`; });
+    const shuffled = (list) => list.map((v) => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map((p) => p[1]);
+    const touching = (a, b) => (Math.abs(a - b) === 4) || (Math.abs(a - b) === 1 && Math.floor(a / 4) === Math.floor(b / 4));
+    const deal = () => {
+      let colors;
+      for (let n = 0; n < 200; n++) {
+        colors = shuffled(mix.slice(0, cells.length));
+        const acc = cells.filter((c, k) => colors[k] === "c-acc");
+        if (!acc.some((a) => acc.some((b) => a !== b && touching(a, b)))) break;
+      }
+      cells.forEach((c, k) => {
+        const tile = tiles[c];
+        tile.dataset.shape = pick(shapes);
+        tile.className = `tile sh ${tile.dataset.shape} ${colors[k]}`.replace(/\s+/g, " ");
+        tile.style.setProperty("--rot", "0deg");
+      });
+    };
+    deal();
+    cells.forEach((c) => {
+      const tile = tiles[c], at = "ABCD"[c % 4] + (Math.floor(c / 4) + 1);
+      tile.addEventListener("pointerenter", () => { if (readout) readout.textContent = `${at} · ${names[tile.dataset.shape]}`; });
+      tile.addEventListener("click", () => tile.style.setProperty("--rot", `${parseInt(tile.style.getPropertyValue("--rot") || 0) + 90}deg`));
     });
+    if (shuffleBtn) {
+      shuffleBtn.hidden = false;
+      shuffleBtn.addEventListener("click", () => {
+        deal();
+        if (still) return;
+        tiles.forEach((t) => { t.style.animation = "none"; });
+        void art.offsetWidth; // restart the fly-in
+        tiles.forEach((t) => { t.style.animation = ""; });
+      });
+    }
   }
 
   // Light/dark switch. The new theme sweeps in as a growing quarter-circle.
@@ -49,7 +78,7 @@
   let x = -100, y = -100, cx = x, cy = y;
   addEventListener("pointermove", (e) => {
     x = e.clientX; y = e.clientY;
-    cur.classList.toggle("is-link", !!e.target.closest("a, button, .tile:not(.empty), .layer, .card"));
+    cur.classList.toggle("is-link", !!e.target.closest("a, button, .tile:not(.empty), .layer"));
     cur.classList.toggle("on-acc", !!e.target.closest(".btn, .layer, .go, .c-acc"));
     cur.classList.remove("is-hidden");
   });

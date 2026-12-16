@@ -350,3 +350,18 @@ Manual review order: skills on desktop/mobile; personal facts and copy; JobVault
 - Cursor colour on accent areas: the user rejected amber because it is not in the palette. It is unchanged until they choose a replacement.
 - Cursor: amber removed. Over accent areas (buttons, layer bands, the Work arrow square, accent tiles) the cursor is now a hollow quarter-circle outline in the paper colour, so it matches the text on those elements in both themes. Chromium captures confirmed it on "Get in touch" and a layer band in light and dark themes. Known gap: over the paper-coloured hole of an accent ring tile the outline is invisible.
 - Deferred by the user: a mobile/small-screen pass, including a hamburger menu.
+
+### Monograph v2 — grid balance, numbered rows — 16 December 2026
+
+- Restore point: commit `a8e0d6b` holds the design before these changes.
+- Hero grid: colours are now a fixed mix (5 ink, 3 accent, 2 halftone, 2 light) in random places, with no two accent tiles touching. Clicking a tile turns it a quarter; a Reshuffle button rebuilds the sheet with the fly-in. The "Sheet 01" caption was dropped because it truncated. Chromium: 40 reloads all had exactly 3 accent tiles with none adjacent; turning, reshuffle, and the readout fit were checked at 1440, 1100, and 390 px.
+- Experience, Toolkit, and Education now share a numbered-row style: hairline rows; a large number (or MCA/BSc) that starts as an outline and fills with ink as the row scrolls in, via a registered `--numc` property so hover can still recolour it. Experience lost its nested cards: the role sits at the top with the date and company on the right, then four numbered responsibility rows. The Toolkit keeps the pull-apart stack and the accent hover fill; each layer gained a one-line description (provisional copy). Below 960 px the stack effect is off.
+- Chromium checked these sections at 1440, 768, and 390 px with no overflow and no page errors, in both themes, including the Toolkit hover and the numbers mid-fill.
+- Added `DESIGN_DECISIONS.md` (decided, deferred, and open items) and pointed `AGENTS.md` at it. Fixed the Work link's "g" being clipped: the roll text line box was 1.12em and is now 1.3em; checked at rest and on hover at 1440 and 768 px.
+
+### Monograph v2 — chosen direction, section identities — 16 December 2026
+
+- The user chose Monograph v2 to replace Signal Bench. `AGENTS.md` and `DESIGN_DECISIONS.md` are updated, along with the HuntLane rename (formerly JobVault; applying it is deferred to the project pass) and the content check before release.
+- Section codes (A1–B2) are removed from labels on both pages; labels are now a shape icon plus the section name, in ink.
+- Each section has its own signature effect. Experience: a time rail (Jan 2024 → Present, with year ticks) that draws itself on scroll, then the four duties as a 2×2 hairline sheet with large shape tiles that turn blue on hover. Toolkit: four bordered sheets cascading down and to the right that pull apart on scroll, filling blue on hover. Education keeps the outlined MCA/BSc that fill on scroll, now the only section using that effect. Project areas are unchanged, as the user asked.
+- Chromium checked 1440, 768, and 390 px with no overflow and no page errors. Captured the rail drawing mid-scroll, the Toolkit collapsed, mid-spread, open, and on hover, and the mobile layouts. Fixed the "Jan 2024" tick being hidden on phones.

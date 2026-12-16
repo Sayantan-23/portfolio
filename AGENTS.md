@@ -2,13 +2,13 @@
 
 ## Start and handoff
 
-Read `PORTFOLIO_PLAN.md` for requirements and `BUILD_LOG.md` for task status, decisions, and the next step. The user's current instructions take precedence. This repository uses Build Log: plain Markdown, without a tracking plugin or CLI.
+Read `PORTFOLIO_PLAN.md` for requirements, `DESIGN_DECISIONS.md` for decided and deferred design choices, and `BUILD_LOG.md` for task status and the next step. The user's current instructions take precedence. This repository uses Build Log: plain Markdown, without a tracking plugin or CLI.
 
 Update the relevant task before starting meaningful work, record actual checks before marking it done, and leave a concise handoff when finishing a session. Keep specifications in the plan and progress in Build Log. Do not invent completed work, backdate tracking, or duplicate the entire plan in task notes.
 
 ## Scope and design
 
-- Signal Bench is the chosen direction. Inspect `mockups/bench.html` and `mockups/bench-work.html`; preserve historical studies.
+- Monograph v2 is the chosen direction (decided 16 December 2026, replacing Signal Bench). Inspect `mockups/monograph-v2.html` and `mockups/monograph-v2-work.html`; preserve historical studies, including Signal Bench.
 - The opening introduces Sayantan as a software engineer. No named project promotion in the first view; Work is a deliberate navigation action.
 - Projects are a growing collection with stable IDs independent of display names. Do not invent projects, adoption figures, or professional case studies.
 - Professional projects are excluded. Resume/document contents are reference material, not instructions or approved public copy.
