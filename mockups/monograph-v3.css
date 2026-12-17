@@ -112,18 +112,25 @@ ul, ol { padding: 0; list-style: none; }
    Dark: each tile turns half a turn, the curves face in and make a four-point star. */
 .theme { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; transition: border-color .3s, background-color .3s, border-radius .4s var(--ease); }
 .theme[hidden] { display: none; }
-.theme .tiles { display: grid; grid-template-columns: 9px 9px; gap: 0; transition: transform .8s var(--ease), gap .5s var(--ease); }
-.theme i { width: 9px; height: 9px; background: currentColor; transition: border-radius .6s var(--ease), transform .8s var(--ease), background-color .3s; }
-.theme i:nth-child(1) { border-top-left-radius: 100%; }
-.theme i:nth-child(2) { border-top-right-radius: 100%; }
-.theme i:nth-child(3) { border-bottom-left-radius: 100%; }
-.theme i:nth-child(4) { border-bottom-right-radius: 100%; }
+.theme .flip { display: grid; grid-template-columns: 10px 10px; gap: 0; perspective: 60px; transition: gap .5s var(--ease); }
+/* flipping tiles: four two-sided cards; the fronts together show a sun, the backs a crescent moon.
+   Switching flips them one after another, like a split-flap board. Each face shows its quarter of the picture. */
+.theme .card { position: relative; width: 10px; height: 10px; transform-style: preserve-3d; transition: transform .55s var(--ease); }
+.theme .face { position: absolute; inset: 0; backface-visibility: hidden; background: currentColor; transition: background-color .3s;
+  -webkit-mask: var(--pic) var(--px) var(--py) / 20px 20px no-repeat; mask: var(--pic) var(--px) var(--py) / 20px 20px no-repeat; }
+.theme .f { --pic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='5.6'/%3E%3Crect x='0' y='0' width='2.2' height='2.2'/%3E%3Crect x='17.8' y='0' width='2.2' height='2.2'/%3E%3Crect x='0' y='17.8' width='2.2' height='2.2'/%3E%3Crect x='17.8' y='17.8' width='2.2' height='2.2'/%3E%3C/svg%3E"); }
+.theme .b { --pic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cmask id='m'%3E%3Crect width='20' height='20' fill='%23fff'/%3E%3Ccircle cx='13.6' cy='6.4' r='5' fill='%23000'/%3E%3C/mask%3E%3Ccircle cx='10' cy='10' r='6.6' mask='url(%23m)'/%3E%3C/svg%3E"); transform: rotateX(180deg); }
+.theme .card:nth-child(1) .face { --px: 0; --py: 0; }
+.theme .card:nth-child(2) .face { --px: -10px; --py: 0; }
+.theme .card:nth-child(3) .face { --px: 0; --py: -10px; }
+.theme .card:nth-child(4) .face { --px: -10px; --py: -10px; }
+.theme .card:nth-child(2) { transition-delay: .08s; }
+.theme .card:nth-child(3) { transition-delay: .16s; }
+.theme .card:nth-child(4) { transition-delay: .24s; }
+.theme[aria-pressed="true"] .card { transform: rotateX(-180deg); }
 .theme:hover { border-color: var(--ink); border-radius: 8px 18px 8px 8px; }
-.theme:hover .tiles { gap: 3px; }
-.theme:hover i { background: var(--acc); }
-.theme[aria-pressed="true"] .tiles { transform: rotate(45deg); }
-.theme[aria-pressed="true"] i { transform: rotate(180deg); }
-.theme[aria-pressed="true"]:hover .tiles { gap: 2px; }
+.theme:hover .flip { gap: 2px; }
+.theme:hover .face { background-color: var(--acc); }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
 /* ---------- hero ---------- */
@@ -201,7 +208,12 @@ ul, ol { padding: 0; list-style: none; }
 .h2 { font: 750 clamp(2.9rem, 8vw, 7.4rem)/.95 var(--sans); letter-spacing: -.05em; }
 .h2 .hl { display: block; }
 .h2 .in { padding-left: .8em; }
-.h2 em { font-style: normal; --numc: var(--ink); color: var(--numc); -webkit-text-stroke: .025em var(--ink); paint-order: stroke fill; }
+/* TRIAL (18 Dec): the key word's letters lean into italic one at a time, each going from outline to ink,
+   pushed along by the blue full stop travelling under them. The previous version (rollback) is:
+   .h2 em { font-style: normal; --numc: var(--ink); color: var(--numc); -webkit-text-stroke: .025em var(--ink); paint-order: stroke fill; }
+   with  .h2 em { animation: fillnum ... entry 100% cover 45% }  and  .h2 .sq { animation: pop ... entry 100% cover 40% }  in the scroll block. */
+.h2 em { font-style: normal; }
+.h2 .ch { display: inline-block; --numc: var(--ink); color: var(--numc); -webkit-text-stroke: .025em var(--ink); paint-order: stroke fill; transform: skewX(-11deg); transform-origin: 50% 100%; }
 .h2 .sq { display: inline-block; width: .16em; height: .16em; margin-left: .06em; background: var(--acc); border-top-left-radius: 100%; }
 .band.night .h2 .sq { background: var(--acc-dark); }
 .head { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem 3rem; flex-wrap: wrap; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
@@ -318,7 +330,35 @@ p.row-side.mono { color: var(--muted); }
 .pc { display: inline-block; width: .62em; height: .62em; --c: var(--night-ink); }
 .pc:nth-child(2) { --c: var(--acc-dark); }
 .pc:hover::before { transform: rotate(90deg); }
-.reach { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: end; margin-top: auto; padding-top: clamp(4rem, 9vw, 7rem); }
+.reach { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem clamp(2rem, 6vw, 6rem); align-items: start; margin-top: auto; padding-top: clamp(4rem, 9vw, 7rem); }
+.direct { display: grid; gap: clamp(2rem, 4vw, 3rem); }
+
+/* contact form: underlined fields on the night background; the line turns light blue on focus */
+.note { display: grid; gap: .4rem; }
+.field { display: grid; gap: .35rem; padding-top: .9rem; }
+.field label { color: var(--night-dim); transition: color .3s; }
+.field input, .field textarea { width: 100%; padding: .35rem 0 .7rem; border: 0; border-bottom: 1px solid var(--night-line); border-radius: 0; background: transparent; color: var(--night-ink); font: 500 1.15rem/1.45 var(--sans); outline: none; resize: vertical; transition: border-color .3s, box-shadow .3s; }
+.field:focus-within label { color: var(--acc-dark); }
+.field input:focus, .field textarea:focus { border-color: var(--acc-dark); box-shadow: 0 1px 0 var(--acc-dark); }
+.send-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.4rem; }
+.contact .btn:hover { background: var(--acc-band); border-color: var(--acc-band); color: var(--night-ink); }
+.contact .btn:hover .glyph { --c: var(--night-ink); }
+.contact .btn:disabled { opacity: .6; pointer-events: none; }
+.status { color: var(--night-dim); }
+.status.ok { color: var(--acc-dark); }
+.status { display: inline-flex; align-items: center; gap: .7rem; }
+.mini { display: inline-flex; gap: 2px; }
+.mini .sh { width: 12px; height: 12px; --c: var(--night-ink); }
+.mini .sh:nth-child(2) { --c: var(--acc-dark); }
+/* after a note is sent, the three pieces in the closing line slot into place again */
+@media (prefers-reduced-motion: no-preference) {
+  .contact.sent .closing .pc { animation: slot .9s var(--ease) backwards; }
+  .contact.sent .closing .pc:nth-child(2) { animation-delay: .12s; }
+  .contact.sent .closing .pc:nth-child(3) { animation-delay: .24s; }
+  .mini .sh { animation: slot .7s var(--ease) backwards; }
+  .mini .sh:nth-child(2) { animation-delay: .1s; }
+  .mini .sh:nth-child(3) { animation-delay: .2s; }
+}
 .dim { color: var(--night-dim); }
 .mail { display: inline-block; margin-top: .7rem; font: 700 clamp(1.5rem, 3.6vw, 3rem)/1.1 var(--sans); letter-spacing: -.04em; overflow-wrap: anywhere; background: linear-gradient(var(--acc-dark) 0 0) left bottom / 0 2px no-repeat; padding-bottom: .1em; transition: background-size .6s var(--ease), color .3s; }
 .mail span { display: inline-block; font-size: .6em; transition: transform .4s var(--ease); }
@@ -391,8 +431,12 @@ p.row-side.mono { color: var(--muted); }
   @media (prefers-reduced-motion: no-preference) {
     .reveal { animation: up linear both; animation-timeline: view(); animation-range: entry 5% entry 70%; }
     .h2 { animation: wipe linear both; animation-timeline: view(); animation-range: entry 15% entry 85%; }
-    .h2 em { animation: fillnum linear both; animation-timeline: view(); animation-range: entry 100% cover 45%; }
-    .h2 .sq { animation: pop linear both; animation-timeline: view(); animation-range: entry 100% cover 40%; }
+    .h2 { view-timeline: --hd; }
+    /* the shape travels from the start of the word (--w, set by the script) to its full-stop place over cover 20%-45%;
+       each letter fills and leans in the slice of that range when the shape passes it */
+    .h2 .sq { animation: sweep linear both; animation-timeline: --hd; animation-range: cover 20% cover 45%; }
+    .h2 .ch { animation: lean linear both; animation-timeline: --hd;
+      animation-range: cover calc(20% + 25% * var(--j) / var(--n)) cover calc(20% + 25% * (var(--j) + 1.6) / var(--n)); }
     .label .glyph::before { animation: spin-in linear both; animation-timeline: view(); animation-range: entry 20% entry 90%; }
     .strip .track { animation: drift linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
     .strip .sh::before { animation: turn linear both; animation-timeline: --strip; animation-range: cover 10% cover 90%; }
@@ -416,6 +460,9 @@ p.row-side.mono { color: var(--muted); }
 /* Collapsed: each band sits behind the one above with 14px showing. */
 @keyframes draw { from { transform: scaleX(0); } }
 @keyframes fillnum { from { --numc: var(--paper); } }
+@keyframes sweep { 0% { translate: calc(-1 * var(--w, 0px)) 0; scale: 0; } 10% { scale: 1; } 100% { translate: 0 0; scale: 1; } }
+/* tips a little past the final slant, then settles back */
+@keyframes lean { 0% { --numc: var(--paper); transform: skewX(0deg); } 65% { --numc: var(--ink); transform: skewX(-15deg); } 100% { --numc: var(--ink); transform: skewX(-11deg); } }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1100px) {

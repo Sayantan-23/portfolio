@@ -33,7 +33,7 @@ Last updated: 16 December 2026 (v3 started from v2; completeness check added).
 ### Interaction
 
 - Custom square cursor that becomes a quarter-circle over clickable things. Over accent-coloured areas it is a hollow outline in the paper colour. Amber was rejected because it is off-palette. **The user is still not satisfied with the cursor**; revisit later.
-- Light/dark theme switch, unique to the site: four quarter-circle tiles form a disc (light) that turns into a four-point star (dark). The theme sweeps in as a quarter-circle from the top right. The choice is saved, and the default follows the system. Light and dark only; no extra colour themes.
+- Light/dark theme switch, icon only, no visible text. v3 (18 December 2026, final for now): flipping tiles, four two-sided cards that show a sun (disc with square corner rays) and flip one after another, like a split-flap board, to show a crescent moon. Chosen because the original tiles (a disc that turns into a four-point star, still in v2) did not read as a theme switch. Also tried: a sunset in a tile and an eclipse from the corner. The user does not like the flip much more than the original, so revisit it later (see Deferred). The theme sweeps in as a quarter-circle from the top right. The choice is saved, and the default follows the system. Light and dark only; no extra colour themes.
 - Header: brand on the left, nav centred, theme switch and "Say hello" on the right.
 
 ### Sections
@@ -73,6 +73,7 @@ Last updated: 16 December 2026 (v3 started from v2; completeness check added).
 8. **Completeness check before the final release**: every section should feel full, with no empty side, compared against the original Monograph.
 3. **Accent colour**: ultramarine is a placeholder.
 4. **Cursor**: find a better treatment over accent areas.
+9. **Theme switch icon**: the flipping tiles are provisional; find something the user likes as much as the original tiles that still reads as light/dark.
 5. **Consistency pass**: spacing rhythm, type scale, hover consistency, and dark mode for every section.
 6. **Build into the Next.js app**: the Resend contact form, favicon (currently a 404 in the mockups), share preview image, and performance.
 7. Other hero ideas proposed but not chosen: Kolkata in tiles, a type-led hero, an "SG" monogram.

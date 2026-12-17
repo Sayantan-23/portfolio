@@ -24,7 +24,7 @@
         <a href="#contact">Contact</a>
       </nav>
       <div class="bar-end">
-        <button class="theme" type="button" aria-pressed="false" hidden><span class="sr">Dark theme</span><span class="tiles" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+        <button class="theme" type="button" aria-pressed="false" hidden><span class="sr">Dark theme</span><span class="flip" aria-hidden="true"><span class="card"><span class="face f"></span><span class="face b"></span></span><span class="card"><span class="face f"></span><span class="face b"></span></span><span class="card"><span class="face f"></span><span class="face b"></span></span><span class="card"><span class="face f"></span><span class="face b"></span></span></span></button>
       <a class="btn small" href="mailto:sayantan358@gmail.com">Say hello <span class="glyph sh" aria-hidden="true"></span></a>
       </div>
     </div>
@@ -105,7 +105,7 @@
     <section class="wrap section" id="experience" aria-labelledby="xp-title">
       <p class="label mono" aria-hidden="true"><span class="glyph sh qtl"></span>Experience</p>
       <div class="head">
-        <h2 class="h2" id="xp-title"><span class="hl">Where I’ve</span> <span class="hl in"><em>built</em><span class="sq" aria-hidden="true"></span></span></h2>
+        <h2 class="h2" id="xp-title"><span class="hl">Where I’ve</span> <span class="hl in"><span class="sr">built</span><em aria-hidden="true" style="--n:5"><span class="ch" style="--j:0">b</span><span class="ch" style="--j:1">u</span><span class="ch" style="--j:2">i</span><span class="ch" style="--j:3">l</span><span class="ch" style="--j:4">t</span></em><span class="sq" aria-hidden="true"></span></span></h2>
         <p class="reveal">Leading a team and working across the stack, from interface to release.</p>
       </div>
       <article class="job">
@@ -136,7 +136,7 @@
       <div class="wrap">
       <p class="label mono" aria-hidden="true"><span class="glyph sh qbl"></span>Toolkit</p>
       <div class="head">
-        <h2 class="h2" id="tk-title"><span class="hl">From screen</span> <span class="hl in">to <em>ship</em><span class="sq" aria-hidden="true"></span></span></h2>
+        <h2 class="h2" id="tk-title"><span class="hl">From screen</span> <span class="hl in">to <span class="sr">ship</span><em aria-hidden="true" style="--n:4"><span class="ch" style="--j:0">s</span><span class="ch" style="--j:1">h</span><span class="ch" style="--j:2">i</span><span class="ch" style="--j:3">p</span></em><span class="sq" aria-hidden="true"></span></span></h2>
         <p class="reveal">The tools I reach for at each step a product takes.</p>
       </div>
       <ol class="kit">
@@ -152,7 +152,7 @@
       <div class="wrap">
       <p class="label mono" aria-hidden="true"><span class="glyph sh qtr"></span>Education</p>
       <div class="edu">
-      <div class="head"><h2 class="h2" id="edu-title"><span class="hl">Where I</span> <span class="hl in"><em>studied</em><span class="sq" aria-hidden="true"></span></span></h2></div>
+      <div class="head"><h2 class="h2" id="edu-title"><span class="hl">Where I</span> <span class="hl in"><span class="sr">studied</span><em aria-hidden="true" style="--n:7"><span class="ch" style="--j:0">s</span><span class="ch" style="--j:1">t</span><span class="ch" style="--j:2">u</span><span class="ch" style="--j:3">d</span><span class="ch" style="--j:4">i</span><span class="ch" style="--j:5">e</span><span class="ch" style="--j:6">d</span></em><span class="sq" aria-hidden="true"></span></span></h2></div>
       <ol class="rows">
         <li class="row"><span class="num" aria-hidden="true">MCA</span><div><h3>Master of Computer Applications</h3><p class="row-sub">Techno Main Salt Lake</p></div><p class="row-side mono">2021 — 2023 · CGPA 9.53</p></li>
         <li class="row"><span class="num" aria-hidden="true">BSc</span><div><h3>Bachelor of Science</h3><p class="row-sub">Serampore College</p></div><p class="row-side mono">2017 — 2020</p></li>
@@ -180,14 +180,27 @@
         <span class="cl in2"><em>pieces</em> together<span class="sq" aria-hidden="true"></span></span>
       </h2>
       <div class="reach">
-        <div>
-          <p class="mono dim">Write directly</p>
-          <a class="mail" href="mailto:sayantan358@gmail.com">sayantan358@gmail.com <span aria-hidden="true">↗</span></a>
+        <div class="direct">
+          <div>
+            <p class="mono dim">Write directly</p>
+            <a class="mail" href="mailto:sayantan358@gmail.com">sayantan358@gmail.com <span aria-hidden="true">↗</span></a>
+          </div>
+          <ul class="elsewhere">
+            <li><a href="https://github.com/Sayantan-23"><span class="sh qtr" aria-hidden="true"></span>GitHub<span class="arr" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://www.linkedin.com/in/sayantan-ghosh-103740250/"><span class="sh disc" aria-hidden="true"></span>LinkedIn<span class="arr" aria-hidden="true">↗</span></a></li>
+          </ul>
         </div>
-        <ul class="elsewhere">
-          <li><a href="https://github.com/Sayantan-23"><span class="sh qtr" aria-hidden="true"></span>GitHub<span class="arr" aria-hidden="true">↗</span></a></li>
-          <li><a href="https://www.linkedin.com/in/sayantan-ghosh-103740250/"><span class="sh disc" aria-hidden="true"></span>LinkedIn<span class="arr" aria-hidden="true">↗</span></a></li>
-        </ul>
+        <!-- Design only: the mockup fakes sending. The real form posts to a Next.js server action that sends through Resend. -->
+        <form class="note" action="#" data-note>
+          <p class="mono dim">Or leave a note</p>
+          <div class="field"><label class="mono" for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label class="mono" for="f-mail">Email</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label class="mono" for="f-msg">Message</label><textarea id="f-msg" name="message" rows="3" required></textarea></div>
+          <div class="send-row">
+            <button class="btn" type="submit">Send note <span class="glyph sh" aria-hidden="true"></span></button>
+            <p class="status mono" role="status" data-status></p>
+          </div>
+        </form>
       </div>
       <div class="foot mono">
         <span>© 2026 Sayantan Ghosh</span>

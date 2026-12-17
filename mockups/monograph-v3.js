@@ -59,6 +59,37 @@
     }
   }
 
+  // Heading key words: the full stop starts its trip at the beginning of the word, so it needs the word's width.
+  const words = [...document.querySelectorAll(".h2 em")];
+  const measure = () => words.forEach((w) => w.parentElement.style.setProperty("--w", `${w.offsetWidth}px`));
+  measure();
+  addEventListener("resize", measure);
+  document.fonts && document.fonts.ready.then(measure);
+
+  // Contact form, design only: pretend to send, then show the thank-you and replay the pieces in the closing line.
+  const note = document.querySelector("[data-note]");
+  if (note) {
+    const status = note.querySelector("[data-status]");
+    const send = note.querySelector("button[type=submit]");
+    const footer = note.closest(".contact");
+    note.addEventListener("submit", (e) => {
+      e.preventDefault();
+      send.disabled = true;
+      status.className = "status mono";
+      status.textContent = "Sending…";
+      setTimeout(() => {
+        note.reset();
+        send.disabled = false;
+        status.classList.add("ok");
+        // the closing line is usually scrolled off by now, so three small pieces slot together beside the message too
+        status.innerHTML = '<span class="mini" aria-hidden="true"><span class="sh qbr"></span><span class="sh ring"></span><span class="sh qtl"></span></span>Thanks, I’ll reply soon.';
+        footer.classList.remove("sent");
+        void footer.offsetWidth; // restart the pieces animation
+        footer.classList.add("sent");
+      }, 900);
+    });
+  }
+
   // Light/dark switch. The new theme sweeps in as a growing quarter-circle.
   const root = document.documentElement;
   document.querySelectorAll(".theme").forEach((btn) => {

@@ -23,7 +23,7 @@
         <a href="#contact">Contact</a>
       </nav>
       <div class="bar-end">
-        <button class="theme" type="button" aria-pressed="false" hidden><span class="sr">Dark theme</span><span class="tiles" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+        <button class="theme" type="button" aria-pressed="false" hidden><span class="sr">Dark theme</span><span class="flip" aria-hidden="true"><span class="card"><span class="face f"></span><span class="face b"></span></span><span class="card"><span class="face f"></span><span class="face b"></span></span><span class="card"><span class="face f"></span><span class="face b"></span></span><span class="card"><span class="face f"></span><span class="face b"></span></span></span></button>
       <a class="btn small" href="mailto:sayantan358@gmail.com">Say hello <span class="glyph sh" aria-hidden="true"></span></a>
       </div>
     </div>
@@ -98,14 +98,27 @@
         <span class="cl in2"><em>pieces</em> together<span class="sq" aria-hidden="true"></span></span>
       </h2>
       <div class="reach">
-        <div>
-          <p class="mono dim">Write directly</p>
-          <a class="mail" href="mailto:sayantan358@gmail.com">sayantan358@gmail.com <span aria-hidden="true">↗</span></a>
+        <div class="direct">
+          <div>
+            <p class="mono dim">Write directly</p>
+            <a class="mail" href="mailto:sayantan358@gmail.com">sayantan358@gmail.com <span aria-hidden="true">↗</span></a>
+          </div>
+          <ul class="elsewhere">
+            <li><a href="https://github.com/Sayantan-23"><span class="sh qtr" aria-hidden="true"></span>GitHub<span class="arr" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://www.linkedin.com/in/sayantan-ghosh-103740250/"><span class="sh disc" aria-hidden="true"></span>LinkedIn<span class="arr" aria-hidden="true">↗</span></a></li>
+          </ul>
         </div>
-        <ul class="elsewhere">
-          <li><a href="https://github.com/Sayantan-23"><span class="sh qtr" aria-hidden="true"></span>GitHub<span class="arr" aria-hidden="true">↗</span></a></li>
-          <li><a href="https://www.linkedin.com/in/sayantan-ghosh-103740250/"><span class="sh disc" aria-hidden="true"></span>LinkedIn<span class="arr" aria-hidden="true">↗</span></a></li>
-        </ul>
+        <!-- Design only: the mockup fakes sending. The real form posts to a Next.js server action that sends through Resend. -->
+        <form class="note" action="#" data-note>
+          <p class="mono dim">Or leave a note</p>
+          <div class="field"><label class="mono" for="w-name">Name</label><input id="w-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label class="mono" for="w-mail">Email</label><input id="w-mail" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label class="mono" for="w-msg">Message</label><textarea id="w-msg" name="message" rows="3" required></textarea></div>
+          <div class="send-row">
+            <button class="btn" type="submit">Send note <span class="glyph sh" aria-hidden="true"></span></button>
+            <p class="status mono" role="status" data-status></p>
+          </div>
+        </form>
       </div>
       <div class="foot mono">
         <span>© 2026 Sayantan Ghosh</span>
