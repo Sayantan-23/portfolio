@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
 import { getProject } from "@/lib/projects";
-import { ProjectForm } from "@/components/project-form";
+import { ProjectForm } from "@/components/admin/project-form";
 export default async function EditProject({
   params,
 }: {

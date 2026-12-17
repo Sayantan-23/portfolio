@@ -1,0 +1,96 @@
+/* The admin keeps its plain Signal Bench form styling. Everything is scoped to .admin-wrap,
+   because App Router stylesheets stay loaded after navigating to the public pages. */
+body:has(.admin-wrap) {
+  background: #e7e9ec;
+}
+.admin-wrap {
+  --casing: #f5f6f7;
+  --ink: #18212f;
+  --muted: #536171;
+  --action: #ad3e22;
+  color-scheme: light;
+  max-width: 1100px;
+  margin: auto;
+  padding: 35px 28px 70px;
+  color: var(--ink);
+  font: 400 16px/1.65 var(--sans);
+
+  & :is(h1, h2, h3) { font-weight: 500; line-height: 1.12; margin-bottom: revert; }
+  & p { margin-bottom: revert; }
+  & :focus-visible { outline: 3px solid var(--action); outline-offset: 5px; }
+  & button:disabled { cursor: wait; opacity: .65; }
+
+  & .mono, & .micro, & .eyebrow { font-family: var(--mono); }
+  & .micro { font-size: 10px; letter-spacing: .055em; }
+  & .eyebrow { display: block; font-size: 11px; letter-spacing: .09em; color: var(--muted); }
+
+  & .brand { display: flex; align-items: center; gap: 18px; }
+  & .brand-symbol { font: 42px/1 var(--mono); letter-spacing: -7px; color: var(--action); padding-right: 5px; }
+  & .brand strong { display: block; font-size: 14px; font-weight: 600; letter-spacing: -.3px; }
+  & .brand small { display: block; margin-top: 5px; font: 9px var(--mono); letter-spacing: .12em; color: var(--muted); }
+
+  & .button { display: inline-flex; align-items: center; justify-content: space-between; gap: 40px; min-height: 46px; padding: 13px 18px; border: 1px solid transparent; border-radius: 3px; font-size: 12px; font-weight: 500; line-height: 1.5; cursor: pointer; transition: background .15s, transform .15s; }
+  & .button:active { transform: translateY(1px); }
+  & .button.primary { background: var(--action); color: white; border-color: #9e391c; }
+  & .button.primary:hover { background: #a73b1e; }
+  & .button.secondary { background: transparent; color: var(--ink); border-color: #7d8b9b; }
+  & .button.secondary:hover { background: #e0e5eb; }
+  & .button.danger { background: #fff5f3; border-color: #ac361c; color: #8b2916; }
+  & .text-link { display: inline-flex; align-items: center; gap: 20px; width: fit-content; padding: 10px 0; border-bottom: 1px solid #9ba6b3; font-size: 12px; }
+
+  & .admin-header { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 40px; padding-bottom: 22px; border-bottom: 1px solid #b8c0cb; }
+  & .admin-header-actions { display: flex; align-items: center; gap: 24px; font-size: 12px; }
+  & .admin-header button { padding: 10px; border: 0; background: none; color: var(--action); font-size: 12px; cursor: pointer; }
+  & .admin-login { max-width: 450px; margin: 80px auto; }
+  & :is(.admin-login, .admin-heading, .editor-heading) h1 { font-size: 36px; letter-spacing: -1px; }
+  & :is(.admin-login > p, .admin-heading p, .editor-heading p) { font-size: 14px; color: var(--muted); }
+  & .admin-panel { padding: 28px; border: 1px solid #b8c0cb; border-radius: 6px; background: var(--casing); }
+  & .admin-heading { display: flex; align-items: center; justify-content: space-between; gap: 25px; margin-bottom: 30px; }
+  & .admin-heading h1 { margin-bottom: 10px; }
+  & .admin-heading p { margin: 0; }
+  & .admin-project { display: grid; grid-template-columns: 1fr auto; gap: 25px; padding: 24px 0; border-top: 1px solid #c3cad3; }
+  & .admin-project:first-child { border-top: 0; }
+  & .admin-project h2 { margin: 10px 0; font-size: 20px; }
+  & .admin-project p { margin-bottom: 0; font-size: 12px; color: var(--muted); }
+  & .admin-row-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; max-width: 380px; }
+  & .admin-row-actions .button { min-height: 40px; padding: 9px 12px; gap: 8px; font-size: 11px; }
+  & .admin-empty { padding: 30px 0; color: var(--muted); }
+  & .status-badge { padding: 5px 7px; border: 1px solid #98a8b7; border-radius: 3px; font: 9px var(--mono); color: var(--muted); }
+  & .status-badge.published { background: #dcece7; color: #275747; border-color: #719487; }
+  & .editor-heading { margin: 30px 0; }
+  & .editor-heading .text-link { margin-bottom: 20px; }
+  & .editor-status { display: flex; align-items: center; gap: 10px; font: 11px var(--mono); color: var(--muted); }
+
+  & .project-form { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  & .field { display: flex; flex-direction: column; gap: 8px; }
+  & :is(.field.full, .form-notice, .form-actions, .form-section-title) { grid-column: 1 / -1; }
+  & .field label { font-size: 13px; font-weight: 600; }
+  & :is(.field input, .field textarea, .field select) { width: 100%; min-height: 46px; padding: 11px 12px; border: 1px solid #8e9aa9; border-radius: 3px; background: white; color: var(--ink); font-size: 14px; }
+  & .field textarea { min-height: 110px; line-height: 1.7; resize: vertical; }
+  & .field small { font-size: 11px; color: var(--muted); }
+  & .field .field-error { color: #9c301b; }
+  & .form-section-title { margin: 10px 0 0; padding-top: 28px; border-top: 1px solid #c3cad3; font: 11px var(--mono); }
+  & .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 15px; margin-top: 10px; padding-top: 25px; border-top: 1px solid #c3cad3; }
+  & :is(.form-notice, .notice) { margin: 0 0 20px; padding: 14px 16px; border: 1px solid #9badba; background: #edf3f7; font-size: 13px; white-space: pre-line; }
+  & :is(.form-notice.error, .notice.error) { background: #fdf0ec; border-color: #b75e47; color: #8e2f1c; }
+  & .notice.success { background: #e4eee8; border-color: #6e9582; color: #244c36; }
+  & .form-password .field { margin-bottom: 22px; }
+  & .form-password .button { width: 100%; }
+  & .delete-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+  & .delete-confirm > span { font-size: 11px; color: #8e2f1c; }
+
+  @media (max-width: 760px) {
+    padding: 20px 18px 50px;
+    & .admin-header-actions { gap: 12px; font-size: 10px; }
+    & .admin-header .brand-symbol { display: none; }
+    & .admin-heading { align-items: flex-start; }
+    & .admin-heading h1 { font-size: 29px; }
+    & .admin-heading .button { gap: 10px; font-size: 11px; }
+    & .admin-project { grid-template-columns: 1fr; gap: 15px; }
+    & .admin-row-actions { justify-content: flex-start; max-width: none; }
+    & .admin-panel { padding: 20px; }
+    & .project-form { grid-template-columns: 1fr; gap: 22px; }
+    & :is(.field.full, .form-notice, .form-actions, .form-section-title) { grid-column: auto; }
+    & .admin-login { margin-top: 55px; }
+  }
+}

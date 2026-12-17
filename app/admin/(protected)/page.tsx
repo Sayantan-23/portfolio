@@ -2,7 +2,7 @@ import Link from "next/link";
 import { listProjects } from "@/lib/projects";
 import { requireAdmin } from "@/lib/auth";
 import { publishProject, unpublishProject, moveProject } from "../actions";
-import { DeleteProject } from "@/components/delete-project";
+import { DeleteProject } from "@/components/admin/delete-project";
 const notices: Record<string, string> = {
   saved: "Project saved.",
   updated: "Project updated.",

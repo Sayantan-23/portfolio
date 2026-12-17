@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
-import { ProjectForm } from "@/components/project-form";
+import { ProjectForm } from "@/components/admin/project-form";
 export default async function NewProject() {
   await requireAdmin();
   return (
