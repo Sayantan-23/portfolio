@@ -360,3 +360,126 @@ v2 changes the Oli-derived areas:
 - The Work page uses a tile picture whose tiles shift on hover.
 - The cursor is a square that turns into a quarter-circle over links.
 - Serif italics are removed.
+
+## Monograph v3 → Next.js build brief — 18 December 2026
+
+The user chose Monograph (continued as v3) to replace Signal Bench in the Next.js app. This brief is the specification for that build. The mockups are the visual source of truth; `DESIGN_DECISIONS.md` lists what is decided, deferred, and open. Do not copy mockup code blindly: port its structure, tokens, and behaviour into React components and keep the existing app's data, admin, and checks.
+
+### Sources
+
+| What | Where |
+| --- | --- |
+| Home and Work design (current) | `mockups/monograph-v3.html`, `monograph-v3-work.html`, `monograph-v3.css`, `monograph-v3.js` |
+| Theme switch experiment: the curled page corner | `mockups/monograph-v2*.{html,css,js}` (v2 is otherwise the pre-v3 comparison) |
+| Original tile theme button, visual only | `mockups/monograph.html` (v1) |
+| Decisions, deferred items, open questions | `DESIGN_DECISIONS.md` |
+| Restore points | `05479dc` v3 with the flip switch (current v3 files); `6928079` heading rename; `9e46d2c` v3 start; `482ce27` v2 identities |
+
+View the mockups through `python3 -m http.server 8765 --bind 127.0.0.1` from the repository root (the Flatpak Chrome cannot load CSS from `file://`).
+
+### Existing app (keep)
+
+- Next.js 16.4.6, React 19.3.1, TypeScript 6.0.3, developed on Node 24.19.0; pnpm. Read `node_modules/next/dist/docs/` before writing code, as `AGENTS.md` requires, and verify current versions at build time.
+- Keep the admin (`app/admin`), session auth (`lib/session.ts`, `lib/auth.ts`), PostgreSQL storage (`lib/db.ts`, `lib/projects.ts`, `lib/project.ts`), project routes (`/work`, `/work/[projectId]`), metadata, sitemap, robots, error, and not-found pages, and the tests in `tests/`.
+- Fonts are already installed: `@fontsource-variable/manrope` and `@fontsource/ibm-plex-mono` (the mockup's `--sans` and `--mono`).
+- Signal Bench public pieces to replace or remove: `components/approach.tsx`, `skills.tsx`, `skill-popover.tsx`, `sticky-header.tsx`, `public-effects.tsx` (cursor plus Lenis), `shell.tsx`, `app/skills.css`, `app/motion.css`, and the Signal Bench parts of `app/globals.css`, `lib/skills.ts`, `lib/skill-details.ts`, and `lib/interaction-geometry.ts`. Remove what becomes unused. Lenis is only used by `public-effects.tsx`; the mockup uses native scrolling, so remove `lenis` if nothing else needs it.
+- Rename JobVault to HuntLane in `scripts/seed.ts`, `scripts/database.ts`, and `README.md`, keeping the project's stable ID policy. The GitHub repository rename is the user's to do later.
+
+### Page structure (home `/`)
+
+In order, each as a component:
+
+1. **Header**: brand (quarter glyph plus name), centred nav (About, Experience, Toolkit, Work, Contact), "Say hello" (hidden at ≤900 px), the theme switch, and a scroll-progress line. Sticky, with a blurred paper background.
+2. **Hero**:
+   - A role line, then the name, letter by letter with `--k`. The entry is a drop plus an ink change (outline to fill), and the hover lifts the letter and outlines it.
+   - The name is sized from its column (`22cqi`, max 10rem; `min(22cqi, 12vw)` single-column) with `nowrap` lines, and the second line is indented.
+   - Then the lede, actions, and spec row.
+3. **Tile sheet** (client): a 4×4 grid with A–D/1–4 labels and a fixed colour mix (5 ink, 3 accent, 2 halftone, 2 light) placed at random with no touching accent tiles.
+   - Hover turns a tile a quarter and changes its shape.
+   - Click turns it.
+   - The Reshuffle button re-deals and replays the fly-in.
+   - A readout shows the cell and shape.
+4. **Shape strip**: 96 shapes drifting and turning with scroll.
+5. **About**: the statement with highlighter marks that sweep in on scroll, a sticky 3×3 "Fig. 02 / Kolkata" figure, "How I work", and a key/value list.
+6. **Experience**:
+   - Heading "Where I've / built.".
+   - A job head (role, summary, date tag, company).
+   - A time rail from Jan 2024 to Present that draws on scroll, showing Jan 2024 and Present only on phones.
+   - A 2×2 duties sheet with shapes that turn on hover.
+7. **Toolkit**, on the night band:
+   - Heading "From screen / to ship.".
+   - Full-width rows 01 Web, 02 Mobile, 03 Services & data, 04 Delivery, each with a shape, line, and tools.
+   - Hover floods the row deep blue (`#2b3fd1` in both themes) as a quarter-circle from the top-left, and the shape turns.
+8. **Education**, on the tone band: heading "Where I / studied." on the left; MCA and BSc rows on the right, with outlined abbreviations that fill on scroll.
+9. **Work link**: "See what I'm building" rolling text and the arrow square.
+10. **Footer / contact**, always night:
+    - The closing line "Bring the idea, / I'll fit the [pieces] / pieces together." with three shapes slotting in.
+    - Two columns: email, GitHub, and LinkedIn on the left; the contact form on the right.
+    - A foot row.
+
+The Work page keeps its current mockup layout (do not redesign project areas) but renders projects from the database. The project page `/work/[projectId]` follows the same header, footer, and tokens.
+
+### Section heading component
+
+- The heading has two lines, the second indented by .8em, at `clamp(2.9rem, 8vw, 7.4rem)`.
+- The key word is split into letters inside `<em aria-hidden="true" style="--n">`, with a visually hidden plain copy so screen readers read the word normally.
+- The blue quarter-circle full stop travels from the start of the word to its place, over the heading's `cover 20%`–`cover 45%`. It needs the word's width as `--w`, measured on mount, on resize, and after fonts load.
+- Each letter fills from outline to ink and leans (`skewX`, tipping to −15° and settling at −11°) as the stop passes it.
+- Without scroll-timeline support or with reduced motion, the word shows slanted in ink.
+
+### Theme
+
+- `data-theme` on `<html>`, stored in `localStorage` under `theme`, with the system preference as the default. Set it before first paint with a small inline script in the root layout, using `suppressHydrationWarning` on `<html>`.
+- Light and dark tokens are as in `monograph-v3.css`, including `--acc-band`, `--acc-tint-band`, `--under`, and `--back` where used.
+- **Switch is not final.** The current v3 is the flipping tiles: four two-sided cards, sun to crescent, flipping one after another.
+- The user is weighing the curled page corner in v2:
+  - **What it is:** a fixed top-right curled corner.
+  - **The hint:** a ring runs along the curled edge as a pull hint.
+  - **How it switches:** click, Enter/Space, or a short pull of more than 22 px with a mouse or pen switches it. Touch is tap only.
+  - **The animation:** a view transition clips the new theme to the curled hole while a named `.peel` overlay draws the curl rolling across the page.
+- Ask which to build. Whichever is chosen must be a real `<button>` with `aria-pressed` and an accessible name, keep the quarter-circle or curl sweep from the top-right, and switch instantly with reduced motion or without view transitions.
+
+### Motion and effects
+
+- **Scroll-driven animations:** keep CSS `animation-timeline: view()`/named view timelines inside `@supports (animation-timeline: view())` and `prefers-reduced-motion: no-preference`, with registered `@property --numc`.
+- **Pointer effects, fine pointers only, off for reduced motion:**
+  - A square cursor that becomes a quarter-circle over links (and a hollow outline over accent areas).
+  - Background shapes: 0.75 of a hero tile, on the hero grid, page-wide on light areas, blended multiply/screen, peaking at 45% opacity and fading over 1.6 s, cut off at dark band edges.
+- Keep the system cursor hidden everywhere only while the custom cursor is active.
+- Put all of this in one small client component; the pages must work without it.
+
+### Contact form (Resend)
+
+- The design is in the v3 footer:
+  - Underlined name, email, and message fields.
+  - States: idle, sending, sent ("Thanks, I'll reply soon." plus three small slotting pieces), and an error state, not yet designed, with the email as a fallback and nothing typed lost.
+- Use a server action so the form also works without JavaScript. Validate with zod on the server. Add a hidden honeypot field and a simple per-IP rate limit (note the limit of in-memory limits on serverless hosts).
+- Send through Resend's REST API with `fetch` (no new dependency is needed). The key is `RESEND_API_KEY` in `.env.local`, server-side only. Never ask for it in chat, log it, or commit it.
+- Without a verified domain, Resend only delivers to the account's own address, which suits a form that emails the owner. Use their test sender until a domain is set up. Check Resend's current free-plan limits and API at build time.
+- Keep the recipient address server-side and out of client bundles.
+
+### Checks for the build
+
+Follow `AGENTS.md`:
+- typecheck, lint, unit tests, and the HTTP integration test
+- readable desktop and mobile layouts (no horizontal overflow at 320–3840 px)
+- keyboard access and visible focus
+- reduced motion
+- dark and light themes
+- direct project URLs and draft privacy
+- admin persistence
+- contact form success, validation, and error paths with a stub send
+
+Record what actually ran in `BUILD_LOG.md`.
+
+### Not in this build (deferred, see `DESIGN_DECISIONS.md`)
+
+- Mobile pass and hamburger menu
+- Content pass and the release content check
+- Accent colour
+- Cursor rethink
+- Desktop consistency pass
+- Final theme switch icon
+- Completeness check
+- Favicon, share image, and performance work
+- Hosting choice
