@@ -49,25 +49,57 @@
     }
   }
 
-  // Light/dark switch. The new theme sweeps in as a growing quarter-circle.
+  // Theme switch: the folded page corner. Clicking it (or Enter/Space) peels this sheet back from the top-right along a
+  // diagonal fold, revealing the other theme underneath; the folded flap crosses the page and leaves at the bottom left.
+  // Pulling the corner a little toward the page (mouse or pen) does the same.
   const root = document.documentElement;
-  document.querySelectorAll(".theme").forEach((btn) => {
-    const sync = () => btn.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
-    btn.hidden = false;
+  const fold = document.querySelector(".fold");
+  if (fold) {
+    const sync = () => fold.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
+    fold.hidden = false;
+    const art = fold.querySelector("svg");
+    if (still && art && art.pauseAnimations) { art.setCurrentTime(1.9); art.pauseAnimations(); } // ring rests mid-edge
     sync();
-    btn.addEventListener("click", () => {
+    let busy = false;
+    const peel = () => {
+      if (busy) return;
       const next = root.dataset.theme === "dark" ? "light" : "dark";
       const apply = () => { root.dataset.theme = next; sync(); try { localStorage.setItem("theme", next); } catch (e) {} };
       if (still || !document.startViewTransition) return apply();
-      // A quarter-circle sweeps out from the top-right corner, near the switch.
-      document.startViewTransition(apply).ready.then(() => {
-        root.animate(
-          { clipPath: ["inset(0 0 100% 100% round 0 0 0 100%)", "inset(0 0 -100% -100% round 0 0 0 100%)"] },
-          { duration: 800, easing: "cubic-bezier(.7, 0, .2, 1)", pseudoElement: "::view-transition-new(root)" }
-        );
-      });
+      busy = true;
+      const flap = document.createElement("div");
+      flap.className = "peel";
+      flap.style.setProperty("--peel-back", getComputedStyle(root).getPropertyValue("--back")); // back of the sheet being peeled
+      const t = document.startViewTransition(() => { apply(); document.body.append(flap); });
+      t.ready.then(() => {
+        // The same curled shapes as the corner's drawing (0-100 box), scaled to size d and pinned to the top-right.
+        const W = innerWidth, s = fold.offsetWidth, far = 1.3 * (innerWidth + innerHeight);
+        const at = (d, pts) => pts.replace(/(-?[\d.]+) (-?[\d.]+)/g, (m, x, y) => `${(W - d + x * d / 100).toFixed(1)} ${(y * d / 100).toFixed(1)}`);
+        const hole = (d) => `path("${at(d, "M0 0 L100 0 L100 100 C76 64 40 30 0 0 Z")}")`;                                  // where the sheet has lifted away
+        const flapAt = (d) => `path("${at(d, "M0 0 C40 30 76 64 100 100 C84 98 46 96 22 84 C10 74 3 40 0 0 Z")}")`;          // the curl, rolling across
+        const timing = { duration: 950, easing: "cubic-bezier(.65, 0, .25, 1)" };
+        root.animate({ clipPath: [hole(s), hole(far)] }, { ...timing, pseudoElement: "::view-transition-new(root)" });
+        root.animate({ clipPath: [flapAt(s), flapAt(far)] }, { ...timing, pseudoElement: "::view-transition-new(peel)" });
+      }).catch(() => {});
+      t.finished.finally(() => { flap.remove(); busy = false; });
+    };
+    let start = null, pulled = false;
+    fold.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "touch") return; // on touch screens a tap is enough; dragging there would fight scrolling
+      start = [e.clientX, e.clientY]; pulled = false;
+      fold.setPointerCapture(e.pointerId);
     });
-  });
+    fold.addEventListener("pointermove", (e) => {
+      if (!start || pulled) return;
+      const pull = (start[0] - e.clientX) + (e.clientY - start[1]); // toward the page: left and down
+      fold.style.setProperty("--s", `${66 + Math.max(0, pull)}px`); // the corner lifts with the pull
+      if (pull > 22) { pulled = true; fold.style.removeProperty("--s"); peel(); }
+    });
+    const release = () => { start = null; fold.style.removeProperty("--s"); };
+    fold.addEventListener("pointerup", release);
+    fold.addEventListener("pointercancel", release);
+    fold.addEventListener("click", () => { if (pulled) { pulled = false; return; } peel(); });
+  }
 
   if (still || !fine) return;
 

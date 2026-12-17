@@ -26,6 +26,8 @@
   --night-ink: #f4f2ed;
   --night-dim: #a7a39a;
   --night-line: #34332f;
+  --under: #161614; /* the dark paper shown under the folded corner */
+  --back: #e2ded5; /* the back of the light sheet */
   --ease: cubic-bezier(.2, .8, .2, 1);
   --sans: Manrope, "Helvetica Neue", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
@@ -35,6 +37,8 @@
 
 /* Dark theme: warm charcoal paper, bone ink, a lighter ultramarine for contrast. */
 :root[data-theme="dark"] {
+  --under: #f4f2ed;
+  --back: #2a2a27;
   color-scheme: dark;
   --paper: #161614;
   --paper-2: #232320;
@@ -108,20 +112,30 @@ ul, ol { padding: 0; list-style: none; }
 /* ---------- theme switch: four quarter-circles ----------
    Light: the curves face out and make a sun (a disc).
    Dark: each tile turns half a turn, the curves face in and make a four-point star. */
-.theme { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; transition: border-color .3s, background-color .3s, border-radius .4s var(--ease); }
-.theme[hidden] { display: none; }
-.theme .tiles { display: grid; grid-template-columns: 9px 9px; gap: 0; transition: transform .8s var(--ease), gap .5s var(--ease); }
-.theme i { width: 9px; height: 9px; background: currentColor; transition: border-radius .6s var(--ease), transform .8s var(--ease), background-color .3s; }
-.theme i:nth-child(1) { border-top-left-radius: 100%; }
-.theme i:nth-child(2) { border-top-right-radius: 100%; }
-.theme i:nth-child(3) { border-bottom-left-radius: 100%; }
-.theme i:nth-child(4) { border-bottom-right-radius: 100%; }
-.theme:hover { border-color: var(--ink); border-radius: 8px 18px 8px 8px; }
-.theme:hover .tiles { gap: 3px; }
-.theme:hover i { background: var(--acc); }
-.theme[aria-pressed="true"] .tiles { transform: rotate(45deg); }
-.theme[aria-pressed="true"] i { transform: rotate(180deg); }
-.theme[aria-pressed="true"]:hover .tiles { gap: 2px; }
+/* theme switch: a page corner curled back, fixed in the top-right. Under it shows the other theme's paper; the curl is the back
+   of this sheet. A small ring runs along the curled edge as a "pull here" hint (SVG animation, paused for reduced motion). */
+.fold { position: fixed; top: 0; right: 0; z-index: 60; --s: 54px; width: var(--s); height: var(--s); padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; transition: width .45s var(--ease), height .45s var(--ease); }
+.fold[hidden] { display: none; }
+.fold:hover, .fold:focus-visible { --s: 70px; }
+.fold:focus-visible { outline: 2px solid var(--acc); outline-offset: -6px; }
+/* drawn as a lifted, curled corner: curved edges, shading across the curl, and a soft shadow under it */
+.fold-art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.fold .u0 { stop-color: var(--under); }
+.fold .u1 { stop-color: color-mix(in srgb, var(--under), #000 22%); } /* the lifted sheet shades the paper under it */
+.fold .b0 { stop-color: color-mix(in srgb, var(--back), #000 14%); } /* inside the curl, near the base */
+.fold .b1 { stop-color: color-mix(in srgb, var(--back), #fff 45%); } /* light catching the roll */
+.fold .b2 { stop-color: var(--back); }
+.fold .b3 { stop-color: color-mix(in srgb, var(--back), #000 10%); }
+.fold .edge { fill: none; stroke: color-mix(in srgb, var(--back), #000 25%); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.fold .bead { fill: none; stroke: var(--acc); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.fold .flap, .fold .hole { transition: transform .45s var(--ease); transform-box: view-box; transform-origin: 100% 0; }
+.fold:hover .flap, .fold:focus-visible .flap { transform: scale(1.04); }
+
+/* keep the header's right-hand items clear of the corner */
+.bar-end { margin-right: max(0px, 70px - max(var(--pad), (100vw - 1320px) / 2)); }
+/* the peeled-back flap that crosses the page while the theme changes (created by the script) */
+.peel { position: fixed; inset: 0; z-index: 400; pointer-events: none; background: var(--peel-back); view-transition-name: peel; }
+::view-transition-group(peel), ::view-transition-old(peel), ::view-transition-new(peel) { animation: none; }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
 /* ---------- hero ---------- */
