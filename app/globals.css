@@ -502,6 +502,14 @@ p.row-side.mono { color: var(--muted); }
   .nav a::before { display: none; }
 }
 
+/* ---------- contact form states (not in the mockup) ---------- */
+.field .err { color: #ffb4a6; font: 400 .72rem/1.4 var(--mono); letter-spacing: .08em; }
+.field [aria-invalid="true"] { border-color: #ffb4a6; }
+.status.fail { display: block; color: var(--night-ink); font: 500 .95rem/1.5 var(--sans); letter-spacing: 0; text-transform: none; }
+.status.fail a { color: var(--acc-dark); text-decoration: underline; text-underline-offset: 3px; }
+/* honeypot: off-screen for people, still filled in by naive bots */
+.trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
 /* ---------- work and project pages (built from the Work mockup's pieces) ---------- */
 .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
 .chips li { padding: .35rem .65rem; border: 1px solid var(--line); border-radius: 99px; font: 400 .72rem/1.4 var(--mono); letter-spacing: .08em; color: var(--text-2); }

@@ -1,4 +1,5 @@
 import { profile } from "@/lib/profile";
+import { ContactForm } from "./contact-form";
 
 // Always on the night background, in both themes.
 export function SiteFooter() {
@@ -46,6 +47,7 @@ export function SiteFooter() {
               </li>
             </ul>
           </div>
+          <ContactForm email={profile.email} />
         </div>
         <div className="foot mono">
           <span>© {new Date().getFullYear()} {profile.name}</span>
