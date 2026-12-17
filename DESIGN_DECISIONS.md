@@ -2,7 +2,7 @@
 
 This file records what has been decided and what has been deferred, so decisions survive a change of session. The full specification is in [PORTFOLIO_PLAN.md](PORTFOLIO_PLAN.md), and work done and the checks that ran are in [BUILD_LOG.md](BUILD_LOG.md). Update this file whenever a decision is made, changed, or dropped.
 
-Last updated: 16 December 2026 (v3 started from v2; completeness check added).
+Last updated: 18 December 2026 (the Next.js build uses the v3 flipping-tile theme switch; HuntLane rename done in seed and README).
 
 ## Current direction
 
@@ -33,7 +33,7 @@ Last updated: 16 December 2026 (v3 started from v2; completeness check added).
 ### Interaction
 
 - Custom square cursor that becomes a quarter-circle over clickable things. Over accent-coloured areas it is a hollow outline in the paper colour. Amber was rejected because it is off-palette. **The user is still not satisfied with the cursor**; revisit later.
-- Light/dark theme switch, icon only, no visible text. v3 (18 December 2026, final for now): flipping tiles, four two-sided cards that show a sun (disc with square corner rays) and flip one after another, like a split-flap board, to show a crescent moon. Chosen because the original tiles (a disc that turns into a four-point star, still in v2) did not read as a theme switch. Also tried: a sunset in a tile and an eclipse from the corner. The user does not like the flip much more than the original, so revisit it later (see Deferred). Also tried (18 December 2026, the user's idea): a curled page corner fixed at the top-right that peels the page back to the other theme by click, keyboard, or a short pull, with a small ring running along the curled edge as a pull hint. It did not work for the user in v3, so v3 keeps the flip and the corner lives in v2 for a later decision. v1 shows the original tile button as a visual only. The theme sweeps in as a quarter-circle from the top right. The choice is saved, and the default follows the system. Light and dark only; no extra colour themes.
+- Light/dark theme switch, icon only, no visible text. v3 (18 December 2026, final for now): flipping tiles, four two-sided cards that show a sun (disc with square corner rays) and flip one after another, like a split-flap board, to show a crescent moon. Chosen because the original tiles (a disc that turns into a four-point star, still in v2) did not read as a theme switch. Also tried: a sunset in a tile and an eclipse from the corner. The user does not like the flip much more than the original, so revisit it later (see Deferred). **The Next.js build uses the flipping tiles** (chosen by the user on 18 December 2026, when asked at the start of T36). Also tried (18 December 2026, the user's idea): a curled page corner fixed at the top-right that peels the page back to the other theme by click, keyboard, or a short pull, with a small ring running along the curled edge as a pull hint. It did not work for the user in v3, so v3 keeps the flip and the corner lives in v2 for a later decision. v1 shows the original tile button as a visual only. The theme sweeps in as a quarter-circle from the top right. The choice is saved, and the default follows the system. Light and dark only; no extra colour themes.
 - Header: brand on the left, nav centred, theme switch and "Say hello" on the right.
 
 ### Sections
@@ -58,7 +58,7 @@ Last updated: 16 December 2026 (v3 started from v2; completeness check added).
 
 ### Projects
 
-- The personal project formerly called JobVault is now **HuntLane**. The user will rename the GitHub repository later. The old name still appears in `scripts/seed.ts`, `scripts/database.ts`, `README.md`, and `mockups/monograph-v2-work.html`. Rename these during the Work-page and project pass; the source link changes after the repository rename. Older studies keep the old name because they are historical.
+- The personal project formerly called JobVault is now **HuntLane**. The user will rename the GitHub repository later. Renamed in `scripts/seed.ts` and `README.md` on 18 December 2026 (T36); the stable ID stays `job-vault`, and `scripts/database.ts` has a comment explaining why. The local database record still says JobVault, because the seed never overwrites a record; rename it in the admin. The source link changes after the repository rename. `mockups/monograph-v2-work.html` keeps the old name with the other historical studies. Older studies keep the old name because they are historical.
 - Projects stay on the Work page. Project areas are not being changed right now: no home-page project teaser and no Work-page changes until the user asks.
 
 ### Process

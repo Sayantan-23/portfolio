@@ -1,4 +1,4 @@
-# Signal Bench
+# Sayantan Ghosh — portfolio
 
 Sayantan Ghosh’s personal portfolio: Next.js App Router, TypeScript, and PostgreSQL. The home introduces the person; `/work` contains published personal projects. `/admin` is a simple project editor protected by one environment-configured password.
 
@@ -37,13 +37,20 @@ The optional seed adds HuntLane (stable ID `job-vault`, kept from its former nam
 - Admin: http://127.0.0.1:3000/admin
 - PostgreSQL: localhost:5434, database/user `portfolio`; password stays in local configuration.
 
+The footer's contact form sends through [Resend](https://resend.com/docs/api-reference/emails/send-email). Add `RESEND_API_KEY` to `.env.local` (server-side only; never commit it). Without a key the form shows its error state with the email address as a fallback. Until a domain is verified in Resend, notes are sent from `onboarding@resend.dev` and can only be delivered to the Resend account's own address, which must be the address in `lib/profile.ts`. Known limits are in [RISKS.md](RISKS.md).
+
 Alternatively supply your own `DATABASE_URL` and the two admin secrets; Docker is optional. PostgreSQL connection options, including TLS where required, belong in the provider’s connection string. Never disable certificate verification as a workaround. Set `SITE_URL` to the eventual canonical origin before production.
 
-## Public motion and interactions
+## Design and structure
 
-The public portfolio uses staged entrances, scroll-triggered reveals, a subtle display lift, interactive signal traces, and a contextual crosshair for fine mouse pointers. Lenis gently eases wheel input while keeping real document scrolling; touch input, keyboard navigation, and browser history remain native. Mouse effects also work in a narrow desktop window. Coarse pointers do not enable the custom cursor or wheel easing.
+The public site is the Monograph v3 design (`mockups/monograph-v3*.html`). Styles are in `app/globals.css`, ported from `mockups/monograph-v3.css`; the admin keeps its own scoped `app/admin/admin.css`.
 
-Use the footer’s **Motion: on/off** button to choose a static experience. The preference is stored locally when possible and works in memory if storage is unavailable. The system’s reduced-motion preference takes precedence. Reduced mode destroys the easing instance, restores the native cursor, reveals all pending content, and disables motion. Effects are not mounted on `/admin` routes. The public page remains readable and navigable without JavaScript.
+- `components/site/`: header, theme switch, footer, contact form, section heading, and `page-effects.tsx` (custom cursor, background shapes, heading measurements).
+- `components/home/`: one component per home section; `tile-sheet.tsx` is the interactive hero grid (deal logic in `lib/tiles.ts`).
+- `components/work/`: the Work page's project entry; `components/admin/`: the admin forms.
+- `app/actions.ts` plus `lib/contact.ts`: the contact server action (validation, honeypot, rate limit, Resend).
+
+The theme follows the system until the visitor chooses, and is stored in `localStorage` under `theme`; a small inline script in `app/layout.tsx` applies it before first paint. Scroll effects are CSS scroll timelines and only run where supported and when reduced motion is not requested. Pointer effects need a fine pointer and allowed motion, and are not mounted on `/admin`. Every page reads and navigates without JavaScript, and the contact form posts without it.
 
 ## Project editing
 
@@ -145,10 +152,6 @@ Verify production Home, Work, direct project URLs, draft 404s, login/logout, and
 
 References: [Vercel package managers](https://vercel.com/docs/package-managers), [Corepack configuration](https://vercel.com/docs/builds/configure-a-build#corepack), [custom domains](https://vercel.com/docs/domains/set-up-custom-domain).
 
-## Personal content and skills
+## Personal content
 
-Identity, experience and education live in `lib/profile.ts`. The skills list lives in `lib/skills.ts`, with individual icon/context descriptions in `lib/skill-details.ts`; `components/skills.tsx` renders the six-circuit workbench. Project content is still edited through the PostgreSQL-backed admin. Changing `scripts/seed.ts` does not overwrite existing admin records.
-
-The local review checked skill selection, keyboard input, motion-off behaviour, 320–1280px reflow, representative axe-core scans and an isolated database backup/restore. See Build Log for exact outcomes and limits; actual browser zoom, physical-device coverage and production checks remain open.
-
-Skill icons are local SVG assets in `public/icons` (Simple Icons 16.36.0 plus five locally drawn semantic icons; attribution and licence included). Popovers and cursor geometry use the existing React/CSS/motion setup with no new runtime dependency.
+Identity, experience, toolkit and education copy live in `lib/profile.ts` (provisional until the content pass). Project content is edited through the PostgreSQL-backed admin. Changing `scripts/seed.ts` does not overwrite existing admin records.

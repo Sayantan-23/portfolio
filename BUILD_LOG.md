@@ -8,7 +8,8 @@ Lightweight tracking for Sayantan’s Signal Bench portfolio. Created 1 November
   - **v3** (`mockups/monograph-v3*`) is the current design, with the flipping-tile theme switch.
   - **v2** now holds the curled page-corner switch experiment.
   - **v1** shows the original tile switch as a visual only.
-  - **Next:** T36. Rebuild the public site from v3 in the existing app, keeping admin, storage, and tests. Ask the user which theme switch to build first. Add the Resend contact form, with the key in `.env.local`.
+  - **18 December 2026: T36 built** (in progress until the live Resend send is checked). The public site is now Monograph v3 in Next.js, with the flipping-tile theme switch the user chose. Admin, storage, project routes, and tests are kept. See the T36 session notes below and [RISKS.md](RISKS.md) for known limits.
+  - **Next:** the user adds `RESEND_API_KEY` to `.env.local` and sends one real note, then reviews the build in a browser. Rename the stored project to HuntLane in `/admin`. The T36 work is committed and pushed to `master`.
 - *The notes below predate Monograph and describe the Signal Bench build.*
 - Completed [Form study](mockups/form.html). Sampled both references on load, scroll and hover. Chromium checked 1280×800 and 390×800, no horizontal overflow, initial Tab focus, tile click and Work reveal. Mobile reduced motion reported zero animations. Review the geometric direction alongside Layers. App unchanged.
 
@@ -78,7 +79,7 @@ Statuses below record current implementation progress. Research and mockups pred
 | T33 | M02 | Build a separate Kolkata postcard concept in plain HTML/CSS for visual comparison. Verified rendered pages, links, motion preferences, and five widths. | done |
 | T34 | M02 | Save the Postcard checkpoint and build a separate Field Guide HTML/CSS concept. Verified both pages, six widths, and keyboard disclosure behavior. | done |
 | T35 | M02 | Discard Field Guide, study three live motion references, and build a new HTML/CSS mockup with a motion plan. Verified live controls and local motion, layout, and navigation in Chromium. | done |
-| T36 | M02 | Rebuild the public site from Monograph v3 in Next.js (home, Work, project page, theme switch, motion, Resend contact form), keeping admin, storage, and tests; see the build brief in the plan. | planned |
+| T36 | M02 | Rebuild the public site from Monograph v3 in Next.js (home, Work, project page, theme switch, motion, Resend contact form), keeping admin, storage, and tests; see the build brief in the plan. Theme switch: v3 flipping tiles (user, 18 December 2026). Built and checked; open: a live Resend send once the key is in `.env.local`. | in progress |
 
 ## Decision record
 
@@ -403,3 +404,48 @@ Manual review order: skills on desktop/mobile; personal facts and copy; JobVault
 - Trial (18 December 2026, the user's idea): the theme switch is a folded-back page corner fixed at the top-right (54 px, 66 px on hover or focus), replacing the header button on both v3 pages. The triangle where the corner was shows the other theme's paper, and the flap is the back of this sheet. A small accent ring slides along the fold every few seconds (faster on hover) as a "pull here" hint, and stays still with reduced motion. Clicking, Enter or Space peels the sheet back along a diagonal fold from the corner: a view transition clips the new theme to the lifted triangle while a named overlay (`.peel`) draws the folded flap crossing the page and leaving at the bottom left, over 0.95 s. With a mouse or pen, pulling the corner toward the page lifts it, and after 22 px it switches; smaller pulls do nothing. Touch is tap only, so it never fights scrolling. Instant with reduced motion or without view transitions. The header's right-hand items keep clear of the corner. Chromium at 1440: click, Enter and pull all switch, a tiny pull does not, the overlay is removed after the animation, and peel frames were captured mid-way. Tap was checked at 320, 390 and 768 px; no header overlap at 320–1100 px, no overflow, no page errors (only the known favicon 404). A slip while editing briefly removed the custom-cursor code; it was restored from the commit and the script diff reviewed.
 - Folded corner redrawn as a lifted curl, after the user found the flat crease too pressed: an SVG corner whose curl has curved edges, a rounded tip, shading across the roll (darker inside near the base, a light band where it rolls, slightly darker at the tip), a soft drop shadow, and shade on the paper under it. Hover grows it to 70 px. The ring now runs along the curled edge from the right end round the tip (SVG animateMotion, paused mid-edge for reduced motion). The page turn uses the same curled outline, scaled from the corner across the screen (clip-path `path()`, to 1.3× the diagonal so the end covers everything). Chromium at 2–3× zoom: corner in light and dark at rest and on hover, the ring at 8 points of its run, the curled peel mid-turn, the overlay removed afterwards, and an instant switch with reduced motion; no page errors.
 - 18 December 2026: the user found the curled corner not working in v3, so v3 was restored to commit 05479dc (flipping tiles) and the curled corner moved to v2 (both pages; the theme code is replaced, the rest of v2 is unchanged). v1 got the original v2 tile switch as a visual only: a non-interactive, `aria-hidden` span with the hover, and no theme behaviour. Chromium checked all six pages at 1440, 390 and 320 px: no overflow, no page errors, and v2's corner and v3's flip both switch the theme. Wrote the Next.js build brief in PORTFOLIO_PLAN.md and added T36.
+
+## Monograph v3 build in Next.js (T36) — 18 December 2026
+
+- Versions confirmed: Next.js 16.4.6, React 19.3.1, TypeScript 6.0.3, zod 4.6.7, Node 24.19.0. Docs read in `node_modules/next/dist/docs/`: preventing flash before hydration (theme script), forms and server actions, view transitions, and `headers()`. The user chose the v3 flipping-tile switch.
+- **Built:**
+  - `components/site/`: header, theme switch, footer, contact form, section heading and label, and page effects (cursor, background shapes, heading `--w` via ResizeObserver).
+  - `components/home/`: one component per home section, plus the client tile sheet; the deal logic is in `lib/tiles.ts`.
+  - `components/work/project-entry.tsx`.
+  - `app/actions.ts` plus `lib/contact.ts`: zod validation, honeypot, a 5-per-10-minute per-IP limit, and Resend through `fetch`.
+  - `app/globals.css` is ported from `monograph-v3.css`.
+  - The admin's styles moved to the scoped `app/admin/admin.css`, and its components to `components/admin/`.
+- **Implementation choices:**
+  - The theme script in `<head>` also adds `.js`. CSS uses it to hide the switch and Reshuffle without JavaScript, and to hold the tiles until the client deal.
+  - The switch's flip follows `data-theme`, so the correct picture shows before hydration.
+  - The Work page renders the mockup's layout from the database. Titles link to the stable project URL.
+  - The project page and the not-found and error pages reuse the same tokens.
+- **Removed (Signal Bench):**
+  - Components: approach, skills, skill popover, sticky header, public effects, shell, and motion preference.
+  - Library code: `lib/skills.ts`, `skill-details.ts`, `interaction-geometry.ts`, and `motion-preference.ts`.
+  - Styles and assets: `app/skills.css`, `app/motion.css`, and `public/icons`.
+  - Tests: `tests/interaction-geometry.test.ts` and `tests/motion.test.ts`.
+  - Dependency: `lenis`.
+- **HuntLane:** `scripts/seed.ts` and `README.md` are renamed, and `scripts/database.ts` has a comment about the kept ID `job-vault`. The local database record is unchanged (the seed never overwrites a record).
+- **Docs:** README (structure and the contact form), `.env.example` (`RESEND_API_KEY=`), new `RISKS.md`, and `DESIGN_DECISIONS.md`.
+- **Checks that ran on the final production build (`pnpm build`, `pnpm start --port 3001`, local PostgreSQL):**
+  - typecheck passed, and lint passed with 0 errors (3 old warnings in the mockup scripts).
+  - Unit tests: 13 pass and 1 skipped (the HTTP test, which runs separately). These include the new `tiles.test.ts` and `contact.test.ts`: the colour mix, no touching accents, trimmed sends, invalid input keeping what was typed, the honeypot, a failed send, and the rate limit, all with a stub send.
+  - `pnpm test:integration` passed: admin CRUD, authorisation, drafts, ordering, persistence, draft 404s, and the sitemap.
+  - **Playwright Chromium (headless), layout and theme:**
+    - No horizontal overflow on `/`, `/work`, `/work/job-vault`, a missing project (404), and `/admin/login`, at 320, 390, 768, 1100, 1440 and 3840 px, in light and dark. Measured after the 1.1 s tile fly-in; during it `scrollWidth` is about 220 px wider, but the page cannot scroll sideways (`scrollX` stays 0).
+    - The system dark preference is the default. Click and Enter both switch the theme, `aria-pressed` follows it, and the choice survives a reload and carries to Work.
+  - **Reduced motion:** no running animations, no custom cursor, and an instant theme switch.
+  - **Pointers:** on a fine pointer, the cursor and background shapes appear and clear. On touch and on `/admin`, there is no cursor.
+  - **Tiles and headings:** the tiles are dealt on the client, Reshuffle re-deals, there are 3 accent tiles, and hover updates the readout. Heading `--w` widths are measured, and headings read as plain words.
+  - **Keyboard:** the first Tab reaches the skip link. Every focusable element shows a focus outline, or the underline and box-shadow on form fields.
+  - **Contact with JavaScript:** a blank name is rejected by the server and the text is kept. With no key set, a valid note shows the failure message with the email fallback and keeps the note.
+  - **Contact without JavaScript:** the theme switch and Reshuffle are hidden, the tiles show, and server validation renders with the message kept.
+  - No page errors. The only console error is the intended 404 status for the missing project.
+  - Screenshots compared with the mockup at 1440 px: the hero is identical apart from the random deal, and the page heights match (6762 vs 6769 px).
+- **Not run:**
+  - A real Resend send, because `RESEND_API_KEY` is not in `.env.local` yet.
+  - Physical devices, Safari, Firefox, browser zoom, and an axe scan.
+  - Rate-limit behaviour across server instances (in memory; see `RISKS.md`).
+- **Favicon (user request, pulled forward from the deferred list):** `app/icon.svg` is now the header brand glyph, an ultramarine quarter-circle tile (`#2b3fd1`), switching to `#8291ff` when the browser is in dark mode. Checks: the dev server serves it as the page icon, and it was rendered at 64 and 16 px on light and dark backgrounds. The share image (`app/opengraph-image.tsx`) still uses the Signal Bench design and stays deferred.
+- **Session slip:** a re-run first hit the previous `next start` process, still on port 3001 and serving the old build's file names. Its results were discarded, and every check above was re-run on the final build.
