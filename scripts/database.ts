@@ -14,6 +14,7 @@ try {
     if (process.argv.includes("--seed")) {
       await client.query(
         "INSERT INTO projects(id,content,published,sort_order) VALUES($1,$2,false,0) ON CONFLICT(id) DO NOTHING",
+        // HuntLane keeps the stable ID from its former name, JobVault, so existing links still work.
         ["job-vault", JSON.stringify(seedProject)],
       );
       console.log(

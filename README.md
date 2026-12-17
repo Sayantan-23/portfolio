@@ -2,7 +2,7 @@
 
 Sayantan Ghosh’s personal portfolio: Next.js App Router, TypeScript, and PostgreSQL. The home introduces the person; `/work` contains published personal projects. `/admin` is a simple project editor protected by one environment-configured password.
 
-Vercel is the selected application host, with `https://sayantanghosh.dev` as the intended canonical origin. Deployment and production PostgreSQL setup are pending. Final copy, project visuals, and resume remain open; no resume download is shown until an approved file exists. JobVault’s initial story is based on repository documentation, not verified production usage.
+Vercel is the selected application host, with `https://sayantanghosh.dev` as the intended canonical origin. Deployment and production PostgreSQL setup are pending. Final copy, project visuals, and resume remain open; no resume download is shown until an approved file exists. HuntLane’s initial story (the project was formerly called JobVault) is based on repository documentation, not verified production usage.
 
 ## Run locally
 
@@ -31,7 +31,7 @@ pnpm db:setup --seed
 pnpm dev
 ```
 
-The optional seed adds JobVault as a **draft** only when its ID is absent. It never resets edits or existing publication state. Publish through the admin to show it locally. This workstation’s seed was published while verifying the admin, so the current Work page contains JobVault.
+The optional seed adds HuntLane (stable ID `job-vault`, kept from its former name JobVault) as a **draft** only when its ID is absent. It never resets edits or existing publication state. Publish through the admin to show it locally. This workstation’s seed was published while verifying the admin, so the current Work page contains it; rename the stored record to HuntLane through the admin.
 
 - Portfolio: http://127.0.0.1:3000
 - Admin: http://127.0.0.1:3000/admin
@@ -137,7 +137,7 @@ Set Node.js to 24.x under Build and Deployment to match the locally checked runt
 
 Use Production for the production database and credentials. Configure Preview separately with its own database and secrets before using previews; do not let preview writes modify production data. Enable Corepack for both environments. Do not import `.env.local`: it contains development credentials and a loopback database URL unreachable from Vercel.
 
-Before deploying, create the schema in the hosted database. With its connection URL supplied privately as `DATABASE_URL` in the shell, run `pnpm db:setup`. A shell environment value takes precedence over `.env.local`; verify the target privately before running. This setup does not run during `pnpm build`. Add `--seed` only if you want the original JobVault seed as a draft; it will not copy the current locally edited story. Transfer reviewed local project data separately if needed, then verify publication through `/admin`.
+Before deploying, create the schema in the hosted database. With its connection URL supplied privately as `DATABASE_URL` in the shell, run `pnpm db:setup`. A shell environment value takes precedence over `.env.local`; verify the target privately before running. This setup does not run during `pnpm build`. Add `--seed` only if you want the original HuntLane seed as a draft; it will not copy the current locally edited story. Transfer reviewed local project data separately if needed, then verify publication through `/admin`.
 
 After deployment, open Settings → Domains and add `sayantanghosh.dev`. Add `www.sayantanghosh.dev` if desired and redirect it to the apex domain. Copy the exact DNS records Vercel shows into your registrar/DNS provider; do not assume a generic A or CNAME target. Verify DNS and HTTPS before treating the domain as live.
 
