@@ -59,6 +59,18 @@ ul { padding: 0; list-style: none; }
 @keyframes loader-out { to { transform: translateY(-100%); visibility: hidden; } }
 
 /* ---------- header ---------- */
+/* theme switch design from Monograph v2 (four quarter tiles that part on hover); visual only in this study */
+.bar-end { display: flex; align-items: center; gap: .7rem; }
+.theme { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); cursor: pointer; transition: border-color .3s, border-radius .4s var(--ease); }
+.theme .tiles { display: grid; grid-template-columns: 9px 9px; gap: 0; transition: transform .8s var(--ease), gap .5s var(--ease); }
+.theme i { width: 9px; height: 9px; background: currentColor; transition: border-radius .6s var(--ease), transform .8s var(--ease), background-color .3s; }
+.theme i:nth-child(1) { border-top-left-radius: 100%; }
+.theme i:nth-child(2) { border-top-right-radius: 100%; }
+.theme i:nth-child(3) { border-bottom-left-radius: 100%; }
+.theme i:nth-child(4) { border-bottom-right-radius: 100%; }
+.theme:hover { border-color: var(--ink); border-radius: 8px 18px 8px 8px; }
+.theme:hover .tiles { gap: 3px; }
+.theme:hover i { background: var(--acc); }
 .header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid transparent;
   animation: fade .6s var(--ease) calc(var(--boot) + .5s) both; }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 4.5rem; }
