@@ -4,7 +4,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
-import { SectionLabel } from "@/components/site/section-heading";
+import { DropText, SectionLabel } from "@/components/site/section-heading";
 import { ProjectLinks } from "@/components/work/project-entry";
 import { getProject } from "@/lib/projects";
 import { storyLabels } from "@/lib/project";
@@ -33,10 +33,10 @@ export default async function ProjectPage({ params }: Props) {
         <Link className="back mono" href="/work">
           <span aria-hidden="true">←</span> Work
         </Link>
-        <section className="work-open" aria-labelledby="project-title">
+        <section className="case-open" aria-labelledby="project-title">
           <div>
             <SectionLabel shape="qtl">{project.category === "learning" ? "Learning project" : "Personal project"}</SectionLabel>
-            <h1 id="project-title"><span className="line">{project.name}</span></h1>
+            <h1 id="project-title"><DropText text={project.name} /></h1>
           </div>
           <p>{project.state}</p>
         </section>

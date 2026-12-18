@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
-import { SectionLabel } from "@/components/site/section-heading";
+import { SectionHeading, SectionLabel } from "@/components/site/section-heading";
 import { ProjectEntry } from "@/components/work/project-entry";
 import { listProjects } from "@/lib/projects";
 import { profile } from "@/lib/profile";
@@ -19,6 +19,10 @@ export default async function Work() {
   const projects = await listProjects();
   const selected = projects.filter((p) => p.category === "selected");
   const learning = projects.filter((p) => p.category === "learning");
+  const entries = [
+    ...selected.map((project, i) => ({ project, code: code(1, i) })),
+    ...learning.map((project, i) => ({ project, code: code(2, i) })),
+  ];
   return (
     <>
       <SiteHeader current="work" />
@@ -27,11 +31,27 @@ export default async function Work() {
           <span aria-hidden="true">←</span> Home
         </Link>
         <section className="work-open" aria-labelledby="work-title">
-          <div>
-            <SectionLabel shape="qbr">Work</SectionLabel>
-            <h1 id="work-title"><span className="line">Work</span></h1>
+          <SectionLabel shape="qbr">Work</SectionLabel>
+          <div className="head">
+            <SectionHeading as="h1" id="work-title" lead="What I’m" word="building" />
+            <p>Personal projects I’m building and maintaining, from first commit to release. The list grows as new work ships.</p>
           </div>
-          <p>Personal projects I’m building and maintaining. The list grows as new work ships.</p>
+          {entries.length > 0 && (
+            // One row per published project, linking down to its entry, so the page reads as a collection as it grows.
+            <ol className="index" aria-label="Projects">
+              {entries.map(({ project, code: label }) => (
+                <li key={project.id}>
+                  <a href={`#${project.id}`}>
+                    <span className="ix-code mono">{label}</span>
+                    <span className="ix-name">{project.name}</span>
+                    <span className="ix-kind">{project.technologies.slice(0, 3).join(" · ")}</span>
+                    <span className="ix-status mono">{project.state}</span>
+                    <span className="ix-go" aria-hidden="true">↓</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          )}
         </section>
         {selected.map((project, i) => <ProjectEntry project={project} code={code(1, i)} key={project.id} />)}
         {!selected.length && (
@@ -41,12 +61,12 @@ export default async function Work() {
           </p>
         )}
         {learning.length > 0 && (
-          <section className="work-open" aria-labelledby="learning-title">
-            <div>
-              <SectionLabel shape="qtl">Learning</SectionLabel>
-              <h2 className="h2" id="learning-title">Learning</h2>
+          <section className="work-more" aria-labelledby="learning-title">
+            <SectionLabel shape="qtl">Learning</SectionLabel>
+            <div className="head">
+              <SectionHeading id="learning-title" lead="What I" word="learned" />
+              <p>Earlier experiments, each one a lesson worth keeping.</p>
             </div>
-            <p>Earlier experiments, each one a lesson worth keeping.</p>
           </section>
         )}
         {learning.map((project, i) => <ProjectEntry project={project} code={code(2, i)} key={project.id} />)}
