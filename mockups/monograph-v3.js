@@ -62,13 +62,22 @@
   // On touch screens the readout asks for a tap instead of a click.
   if (readout && !fine) readout.textContent = "Tap a tile";
 
-  // Phone menu: a modal dialog. Following a link closes it first, so the page can scroll to the section.
+  // Phone menu: a modal dialog. The close button, Esc and links close it with a sweep; a section link scrolls meanwhile.
   // It also closes if the window grows past the phone layout, where the header shows its own links again.
   const menu = document.getElementById("menu");
   if (menu) {
     const wide = matchMedia("(min-width: 761px)");
+    // Closing plays the opening sweep backwards, then the dialog closes.
+    const close = () => {
+      if (!menu.open || "closing" in menu.dataset) return;
+      if (still) return menu.close();
+      menu.dataset.closing = "";
+      const sweep = menu.animate({ clipPath: ["circle(150% at 100% 0)", "circle(0 at 100% 0)"] }, { duration: 450, easing: "cubic-bezier(.7, 0, .2, 1)", fill: "forwards" });
+      sweep.finished.finally(() => { delete menu.dataset.closing; menu.close(); sweep.cancel(); });
+    };
     document.querySelectorAll("[data-menu-open]").forEach((b) => b.addEventListener("click", () => menu.showModal()));
-    menu.querySelectorAll("[data-menu-close], a").forEach((el) => el.addEventListener("click", () => menu.close()));
+    menu.querySelectorAll("[data-menu-close], a").forEach((el) => el.addEventListener("click", close));
+    menu.addEventListener("cancel", (e) => { e.preventDefault(); close(); }); // Esc
     wide.addEventListener("change", () => wide.matches && menu.open && menu.close());
   }
 

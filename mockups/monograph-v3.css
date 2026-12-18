@@ -163,6 +163,7 @@ ul, ol { padding: 0; list-style: none; }
 .menu-foot ul { display: flex; gap: 1.6rem; color: var(--muted); }
 .menu-foot ul a { display: inline-block; padding-block: .5rem; }
 html:has(.menu[open]) { overflow: hidden; }
+.menu[data-closing] { pointer-events: none; }
 @media (prefers-reduced-motion: no-preference) {
   .menu[open] { animation: sweep-in .6s cubic-bezier(.7, 0, .2, 1) both; }
   .menu[open] .menu-nav li { animation: up .6s var(--ease) calc(.25s + var(--k) * .05s) both; }

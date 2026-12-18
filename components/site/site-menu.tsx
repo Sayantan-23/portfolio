@@ -7,12 +7,27 @@ import { navLinks } from "./nav-links";
 const shapes = ["qbr", "qtl", "qbl", "qtr", "ring"];
 
 /* Phone menu: CSS shows the button only on narrow screens once the head script has added .js; without JavaScript
-   the header keeps its Work and Contact links. The sheet is a modal <dialog>, so focus stays inside, Esc closes it
-   and focus returns to the button. Following a link closes it first, so the page can scroll to the section. */
+   the header keeps its Work and Contact links. The sheet is a modal <dialog>, so focus stays inside and returns to the button
+   on close. The close button, Esc and every link close it with the sweep; a section link scrolls the page meanwhile. */
 export function SiteMenu({ current }: { current?: "work" }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
-  const close = () => dialog.current?.close();
+  // Closing plays the opening sweep backwards: the sheet shrinks into the top-right corner, then the dialog closes.
+  const close = () => {
+    const menu = dialog.current;
+    if (!menu?.open || menu.dataset.closing !== undefined) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return menu.close();
+    menu.dataset.closing = "";
+    const sweep = menu.animate(
+      { clipPath: ["circle(150% at 100% 0)", "circle(0 at 100% 0)"] },
+      { duration: 450, easing: "cubic-bezier(.7, 0, .2, 1)", fill: "forwards" },
+    );
+    sweep.finished.finally(() => {
+      delete menu.dataset.closing;
+      menu.close();
+      sweep.cancel(); // drop the held end frame so the next opening starts clean
+    });
+  };
 
   // Past the phone layout the header shows its own links again, so an open menu closes.
   useEffect(() => {
@@ -37,7 +52,16 @@ export function SiteMenu({ current }: { current?: "work" }) {
         <span className="sr">Menu</span>
         <span className="bars" aria-hidden="true"><i /><i /></span>
       </button>
-      <dialog className="menu" id="menu" aria-label="Menu" ref={dialog}>
+      <dialog
+        className="menu"
+        id="menu"
+        aria-label="Menu"
+        ref={dialog}
+        onCancel={(event) => {
+          event.preventDefault(); // Esc: close with the sweep too
+          close();
+        }}
+      >
         <div className="menu-top">
           <div className="wrap bar">
             <Link className="brand" href="/" aria-label={`${profile.name}, home`} onClick={close}>
