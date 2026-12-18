@@ -1,0 +1,42 @@
+/* Comparison page only: four heading entries. Each .demo turns off the page's own scroll-driven heading animation
+   and plays its variant when .play is added. --late is when the key word starts to lean. */
+.cmp { padding-block: 3rem; border-top: 1px solid var(--line); }
+.cmp-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.cmp-head b { color: var(--acc); font-weight: 400; }
+.cmp-note, .cmp-intro { max-width: 34rem; margin-block: .6rem 2rem; color: var(--muted); }
+.demo .hl, .demo .ch, .demo .sq { animation: none; }
+.demo:not(.play) :is(.l, .w, .t, .ch, .sq) { visibility: hidden; }
+.demo.play .ch { animation: lean .5s var(--ease) calc(var(--late) + .6s * var(--j) / var(--n)) both; }
+.demo.play .sq { animation: sweep .9s var(--ease) calc(var(--late) - .1s) both; }
+.nw { white-space: nowrap; }
+
+/* A: deep rise. The line is the slot; its text starts a full line below it. */
+.v-a { --late: .75s; }
+.v-a .hl { clip-path: inset(-.15em -.6em -.3em -.6em); }
+.v-a .t { display: inline-block; }
+.v-a.play .t { animation: lift .9s cubic-bezier(.2, .8, .2, 1) var(--d) both; }
+@keyframes lift { from { transform: translateY(135%); } }
+
+/* B: the hero's letter drop and ink, one letter after another. */
+.v-b { --late: .9s; }
+.v-b .l { display: inline-block; paint-order: stroke fill; }
+.v-b.play .l { animation: drop .9s var(--ease) calc(var(--k) * 55ms) backwards, ink .9s linear calc(var(--k) * 55ms) backwards; }
+
+/* C: split-flap. Words swing down on a top hinge. */
+.v-c { --late: .6s; }
+.v-c .w { display: inline-block; transform-origin: 50% 0; }
+.v-c.play .w { animation: flap .75s cubic-bezier(.3, 1.3, .5, 1) calc(var(--k) * .12s) both; }
+@keyframes flap { from { transform: perspective(500px) rotateX(-100deg); opacity: 0; } 30% { opacity: 1; } }
+
+/* D: tile cover. A blue block grows from the bottom-left corner over the line, then lifts away. */
+.v-d { --late: 1.15s; }
+.v-d .t { position: relative; display: inline-block; }
+.v-d .t::after { content: ""; position: absolute; inset: -.05em -.08em -.12em; background: var(--acc); transform-origin: 50% 0; transform: scaleY(0); visibility: visible; }
+.v-d.play .t { animation: appear 1.1s var(--d) both; }
+.v-d.play .t::after { animation: cover 1.1s cubic-bezier(.7, 0, .2, 1) var(--d) both; }
+@keyframes appear { 0%, 49.9% { visibility: hidden; } 50%, 100% { visibility: visible; } }
+@keyframes cover {
+  0% { clip-path: circle(0 at 0 100%); transform: scaleY(1); }
+  45%, 55% { clip-path: circle(150% at 0 100%); transform: scaleY(1); }
+  100% { clip-path: circle(150% at 0 100%); transform: scaleY(0); }
+}

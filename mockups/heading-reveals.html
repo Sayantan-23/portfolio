@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Heading reveals — comparison</title>
+  <link rel="stylesheet" href="monograph-v3.css">
+  <link rel="stylesheet" href="heading-reveals.css">
+  <script>try { const t = localStorage.getItem("theme"); document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch (e) {}</script>
+</head>
+<body>
+  <main class="wrap">
+    <p class="label mono" style="margin-top:2.5rem"><span class="glyph sh qbr" aria-hidden="true"></span>Heading reveal options (T37)</p>
+    <p class="cmp-intro">Four ways for heading lines to appear. In each, the key word still leans in and the blue mark still slides to the full stop afterwards. Narrow the window to see them at phone width.</p>
+    <section class="cmp">
+      <div class="cmp-head"><p class="mono"><b>A</b> · Deep rise</p><button class="btn small line" type="button" data-replay>Replay</button></div>
+      <p class="cmp-note">Each line comes up from fully below its own slot. The same idea as now, but travelling a whole line height, so it reads clearly.</p>
+      <h2 class="h2 demo v-a"><span class="hl"><span class="t" style="--d:0s">What I’m</span></span> <span class="hl in"><span class="t" style="--d:0.15s"><em aria-hidden="true" style="--n:8"><span class="ch" style="--j:0">b</span><span class="ch" style="--j:1">u</span><span class="ch" style="--j:2">i</span><span class="ch" style="--j:3">l</span><span class="ch" style="--j:4">d</span><span class="ch" style="--j:5">i</span><span class="ch" style="--j:6">n</span><span class="ch" style="--j:7">g</span></em><span class="sq" aria-hidden="true"></span></span></span></h2>
+    </section>
+    <section class="cmp">
+      <div class="cmp-head"><p class="mono"><b>B</b> · Letter drop</p><button class="btn small line" type="button" data-replay>Replay</button></div>
+      <p class="cmp-note">The same entry as your name in the hero: each letter drops in, outlined, and inks as it lands. Ties the headings to the hero.</p>
+      <h2 class="h2 demo v-b"><span class="hl"><span class="nw"><span class="l" style="--k:0">W</span><span class="l" style="--k:1">h</span><span class="l" style="--k:2">a</span><span class="l" style="--k:3">t</span></span> <span class="nw"><span class="l" style="--k:4">I</span><span class="l" style="--k:5">’</span><span class="l" style="--k:6">m</span></span></span> <span class="hl in"><em aria-hidden="true" style="--n:8"><span class="ch" style="--j:0">b</span><span class="ch" style="--j:1">u</span><span class="ch" style="--j:2">i</span><span class="ch" style="--j:3">l</span><span class="ch" style="--j:4">d</span><span class="ch" style="--j:5">i</span><span class="ch" style="--j:6">n</span><span class="ch" style="--j:7">g</span></em><span class="sq" aria-hidden="true"></span></span></h2>
+    </section>
+    <section class="cmp">
+      <div class="cmp-head"><p class="mono"><b>C</b> · Split-flap</p><button class="btn small line" type="button" data-replay>Replay</button></div>
+      <p class="cmp-note">Each word flips down on a top hinge, one after another, like the flipping tiles in the theme switch.</p>
+      <h2 class="h2 demo v-c"><span class="hl"><span class="w" style="--k:0">What</span> <span class="w" style="--k:1">I’m</span></span> <span class="hl in"><span class="w" style="--k:2"><em aria-hidden="true" style="--n:8"><span class="ch" style="--j:0">b</span><span class="ch" style="--j:1">u</span><span class="ch" style="--j:2">i</span><span class="ch" style="--j:3">l</span><span class="ch" style="--j:4">d</span><span class="ch" style="--j:5">i</span><span class="ch" style="--j:6">n</span><span class="ch" style="--j:7">g</span></em><span class="sq" aria-hidden="true"></span></span></span></h2>
+    </section>
+    <section class="cmp">
+      <div class="cmp-head"><p class="mono"><b>D</b> · Tile cover</p><button class="btn small line" type="button" data-replay>Replay</button></div>
+      <p class="cmp-note">A blue block opens from the bottom-left corner as a quarter-circle over each line, then lifts away to leave the text.</p>
+      <h2 class="h2 demo v-d"><span class="hl"><span class="t" style="--d:0s">What I’m</span></span> <span class="hl in"><span class="t" style="--d:0.2s"><em aria-hidden="true" style="--n:8"><span class="ch" style="--j:0">b</span><span class="ch" style="--j:1">u</span><span class="ch" style="--j:2">i</span><span class="ch" style="--j:3">l</span><span class="ch" style="--j:4">d</span><span class="ch" style="--j:5">i</span><span class="ch" style="--j:6">n</span><span class="ch" style="--j:7">g</span></em><span class="sq" aria-hidden="true"></span></span></span></h2>
+    </section>
+  </main>
+  <script>
+    // Replay restarts one heading's animation; the mark needs the key word's width, as on the real pages.
+    const measure = () => document.querySelectorAll(".demo em").forEach((e) => e.closest(".hl").style.setProperty("--w", `${e.offsetWidth}px`));
+    measure(); document.fonts && document.fonts.ready.then(measure); addEventListener("resize", measure);
+    document.querySelectorAll("[data-replay]").forEach((b) => b.addEventListener("click", () => {
+      const h = b.closest(".cmp").querySelector(".demo");
+      h.classList.remove("play"); void h.offsetWidth; h.classList.add("play");
+    }));
+    requestAnimationFrame(() => document.querySelectorAll(".demo").forEach((h) => h.classList.add("play")));
+  </script>
+</body>
+</html>

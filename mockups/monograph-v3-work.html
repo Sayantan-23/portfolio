@@ -6,7 +6,8 @@
   <title>Work — Sayantan Ghosh</title>
   <link rel="stylesheet" href="monograph-v3.css">
   <script>
-    // Set the saved or system theme before first paint.
+    // Set the saved or system theme before first paint; .js marks that the script-only controls will work.
+    document.documentElement.classList.add("js");
     try { const t = localStorage.getItem("theme"); document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch (e) {}
   </script>
 </head>
@@ -23,26 +24,55 @@
         <a href="#contact">Contact</a>
       </nav>
       <div class="bar-end">
-        <button class="theme" type="button" aria-pressed="false" hidden><span class="sr">Dark theme</span><span class="flip" aria-hidden="true"><span class="card"><span class="face f"></span><span class="face b"></span></span><span class="card"><span class="face f"></span><span class="face b"></span></span><span class="card"><span class="face f"></span><span class="face b"></span></span><span class="card"><span class="face f"></span><span class="face b"></span></span></span></button>
+        <button class="theme icon-btn" type="button" aria-pressed="false" hidden><span class="sr">Dark theme</span><span class="flip" aria-hidden="true"><span class="card"><span class="face f"></span><span class="face b"></span></span><span class="card"><span class="face f"></span><span class="face b"></span></span><span class="card"><span class="face f"></span><span class="face b"></span></span><span class="card"><span class="face f"></span><span class="face b"></span></span></span></button>
+      <button class="icon-btn menu-btn" type="button" aria-haspopup="dialog" aria-controls="menu" data-menu-open><span class="sr">Menu</span><span class="bars" aria-hidden="true"><i></i><i></i></span></button>
       <a class="btn small" href="mailto:sayantan358@gmail.com">Say hello <span class="glyph sh" aria-hidden="true"></span></a>
       </div>
     </div>
     <div class="progress" aria-hidden="true"></div>
   </header>
 
+  <!-- Phones: the header links move into this sheet. Without the script the header keeps its own Work and Contact links. -->
+  <dialog class="menu" id="menu" aria-label="Menu">
+    <div class="menu-top"><div class="wrap bar">
+      <a class="brand" href="monograph-v3.html" aria-label="Sayantan Ghosh, home"><span class="glyph sh qbr c-acc" aria-hidden="true"></span>Sayantan Ghosh</a>
+      <button class="icon-btn menu-close" type="button" data-menu-close autofocus><span class="sr">Close menu</span><span class="bars x" aria-hidden="true"><i></i><i></i></span></button>
+    </div></div>
+    <nav class="wrap menu-nav" aria-label="Menu">
+      <ol>
+        <li style="--k:0"><a href="monograph-v3.html#about"><span class="mono">01</span>About<span class="sh qbr" aria-hidden="true"></span></a></li>
+        <li style="--k:1"><a href="monograph-v3.html#experience"><span class="mono">02</span>Experience<span class="sh qtl" aria-hidden="true"></span></a></li>
+        <li style="--k:2"><a href="monograph-v3.html#toolkit"><span class="mono">03</span>Toolkit<span class="sh qbl" aria-hidden="true"></span></a></li>
+        <li style="--k:3"><a href="monograph-v3-work.html" aria-current="page"><span class="mono">04</span>Work<span class="sh qtr" aria-hidden="true"></span></a></li>
+        <li style="--k:4"><a href="#contact"><span class="mono">05</span>Contact<span class="sh ring" aria-hidden="true"></span></a></li>
+      </ol>
+    </nav>
+    <div class="wrap menu-foot">
+      <a class="mail-s" href="mailto:sayantan358@gmail.com">sayantan358@gmail.com <span aria-hidden="true">↗</span></a>
+      <ul class="mono">
+        <li><a href="https://github.com/Sayantan-23">GitHub ↗</a></li>
+        <li><a href="https://www.linkedin.com/in/sayantan-ghosh-103740250/">LinkedIn ↗</a></li>
+      </ul>
+    </div>
+  </dialog>
+
   <main id="main" class="wrap">
     <a class="back mono" href="monograph-v3.html"><span aria-hidden="true">←</span> Home</a>
     <section class="work-open" aria-labelledby="work-title">
-      <div>
-        <p class="label mono" aria-hidden="true"><span class="glyph sh qbr"></span>Work</p>
-        <h1 id="work-title"><span class="line">Work</span></h1>
+      <p class="label mono" aria-hidden="true"><span class="glyph sh qbr"></span>Work</p>
+      <div class="head">
+        <h1 class="h2" id="work-title"><span class="hl"><span class="sr">What I’m</span><span aria-hidden="true"><span class="nw"><span class="dl" style="--k:0">W</span><span class="dl" style="--k:1">h</span><span class="dl" style="--k:2">a</span><span class="dl" style="--k:3">t</span></span> <span class="nw"><span class="dl" style="--k:4">I</span><span class="dl" style="--k:5">’</span><span class="dl" style="--k:6">m</span></span></span></span> <span class="hl in"><span class="sr">building</span><em aria-hidden="true" style="--n:8"><span class="ch" style="--j:0">b</span><span class="ch" style="--j:1">u</span><span class="ch" style="--j:2">i</span><span class="ch" style="--j:3">l</span><span class="ch" style="--j:4">d</span><span class="ch" style="--j:5">i</span><span class="ch" style="--j:6">n</span><span class="ch" style="--j:7">g</span></em><span class="sq" aria-hidden="true"></span></span></h1>
+        <p>Personal projects I’m building and maintaining, from first commit to release. The list grows as new work ships.</p>
       </div>
-      <p>Personal projects I’m building and maintaining. The list grows as new work ships.</p>
+      <!-- Index: one row per published project, so the page reads as a collection as it grows. -->
+      <ol class="index" aria-label="Projects">
+        <li><a href="#huntlane"><span class="ix-code mono">B1.01</span><span class="ix-name">HuntLane</span><span class="ix-kind">Web · Extension · Mobile</span><span class="ix-status mono">In development</span><span class="ix-go" aria-hidden="true">↓</span></a></li>
+      </ol>
     </section>
 
-    <article class="project" id="job-vault" aria-labelledby="job-title">
+    <article class="project" id="huntlane" aria-labelledby="job-title">
       <figure class="board reveal" aria-hidden="true">
-        <div class="board-top mono"><span>B1.01 / JobVault</span><span class="tag">In development</span></div>
+        <div class="board-top mono"><span>B1.01 / HuntLane</span><span class="tag">In development</span></div>
         <div class="mosaic">
           <span class="sh c-ink" style="--dx:-8px;--dy:-8px"></span>
           <span class="sh c-ink" style="--dx:-4px;--dy:-10px"></span>
@@ -73,7 +103,7 @@
       </figure>
       <div class="reveal">
         <p class="p-meta mono"><span class="glyph sh qtl" aria-hidden="true"></span>B1.01 · Personal project</p>
-        <h2 id="job-title"><a class="p-title" href="https://github.com/Sayantan-23/job-vault">JobVault<sup aria-hidden="true">↗</sup></a></h2>
+        <h2 id="job-title"><a class="p-title" href="https://github.com/Sayantan-23/job-vault">HuntLane<sup aria-hidden="true">↗</sup></a></h2>
         <p class="p-desc">A self-hosted workspace for saving job postings and tracking applications, notes, and reminders.</p>
         <dl class="kv">
           <div><dt class="mono">Status</dt><dd>In development</dd></div>
@@ -93,9 +123,9 @@
     <div class="wrap">
       <p class="label mono" aria-hidden="true"><span class="glyph sh qtl"></span>Contact</p>
       <h2 class="closing" id="contact-title">
-        <span class="cl">Bring the idea,</span>
-        <span class="cl in">I’ll fit the <span class="pieces" aria-hidden="true"><span class="pc sh qbr"></span><span class="pc sh ring"></span><span class="pc sh qtl"></span></span></span>
-        <span class="cl in2"><em>pieces</em> together<span class="sq" aria-hidden="true"></span></span>
+        <span class="cl"><span class="sr">Bring the idea,</span><span aria-hidden="true"><span class="nw"><span class="dl" style="--k:0">B</span><span class="dl" style="--k:1">r</span><span class="dl" style="--k:2">i</span><span class="dl" style="--k:3">n</span><span class="dl" style="--k:4">g</span></span> <span class="nw"><span class="dl" style="--k:5">t</span><span class="dl" style="--k:6">h</span><span class="dl" style="--k:7">e</span></span> <span class="nw"><span class="dl" style="--k:8">i</span><span class="dl" style="--k:9">d</span><span class="dl" style="--k:10">e</span><span class="dl" style="--k:11">a</span><span class="dl" style="--k:12">,</span></span></span></span>
+        <span class="cl in"><span class="sr">I’ll fit the</span><span aria-hidden="true"><span class="nw"><span class="dl" style="--k:13">I</span><span class="dl" style="--k:14">’</span><span class="dl" style="--k:15">l</span><span class="dl" style="--k:16">l</span></span> <span class="nw"><span class="dl" style="--k:17">f</span><span class="dl" style="--k:18">i</span><span class="dl" style="--k:19">t</span></span> <span class="nw"><span class="dl" style="--k:20">t</span><span class="dl" style="--k:21">h</span><span class="dl" style="--k:22">e</span></span></span> <span class="pieces" aria-hidden="true"><span class="pc sh qbr"></span><span class="pc sh ring"></span><span class="pc sh qtl"></span></span></span>
+        <span class="cl in2"><span class="sr">pieces</span><em aria-hidden="true"><span class="nw"><span class="dl" style="--k:23">p</span><span class="dl" style="--k:24">i</span><span class="dl" style="--k:25">e</span><span class="dl" style="--k:26">c</span><span class="dl" style="--k:27">e</span><span class="dl" style="--k:28">s</span></span></em> <span class="sr">together</span><span aria-hidden="true"><span class="nw"><span class="dl" style="--k:29">t</span><span class="dl" style="--k:30">o</span><span class="dl" style="--k:31">g</span><span class="dl" style="--k:32">e</span><span class="dl" style="--k:33">t</span><span class="dl" style="--k:34">h</span><span class="dl" style="--k:35">e</span><span class="dl" style="--k:36">r</span></span></span><span class="sq" aria-hidden="true"></span></span>
       </h2>
       <div class="reach">
         <div class="direct">

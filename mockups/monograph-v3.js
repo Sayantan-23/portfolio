@@ -59,6 +59,19 @@
     }
   }
 
+  // On touch screens the readout asks for a tap instead of a click.
+  if (readout && !fine) readout.textContent = "Tap a tile";
+
+  // Phone menu: a modal dialog. Following a link closes it first, so the page can scroll to the section.
+  // It also closes if the window grows past the phone layout, where the header shows its own links again.
+  const menu = document.getElementById("menu");
+  if (menu) {
+    const wide = matchMedia("(min-width: 761px)");
+    document.querySelectorAll("[data-menu-open]").forEach((b) => b.addEventListener("click", () => menu.showModal()));
+    menu.querySelectorAll("[data-menu-close], a").forEach((el) => el.addEventListener("click", () => menu.close()));
+    wide.addEventListener("change", () => wide.matches && menu.open && menu.close());
+  }
+
   // Heading key words: the full stop starts its trip at the beginning of the word, so it needs the word's width.
   const words = [...document.querySelectorAll(".h2 em")];
   const measure = () => words.forEach((w) => w.parentElement.style.setProperty("--w", `${w.offsetWidth}px`));
