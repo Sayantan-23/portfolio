@@ -80,6 +80,7 @@ Statuses below record current implementation progress. Research and mockups pred
 | T34 | M02 | Save the Postcard checkpoint and build a separate Field Guide HTML/CSS concept. Verified both pages, six widths, and keyboard disclosure behavior. | done |
 | T35 | M02 | Discard Field Guide, study three live motion references, and build a new HTML/CSS mockup with a motion plan. Verified live controls and local motion, layout, and navigation in Chromium. | done |
 | T36 | M02 | Rebuild the public site from Monograph v3 in Next.js (home, Work, project page, theme switch, motion, Resend contact form), keeping admin, storage, and tests; see the build brief in the plan. Theme switch: v3 flipping tiles (user, 18 December 2026). Built and checked; open: a live Resend send once the key is in `.env.local`. | in progress |
+| T37 | M02 | Mobile pass (phone menu, touch wording), a fuller Work heading with a project index, and letter-drop headings (option B): built in `mockups/monograph-v3*`, approved by the user, and ported to Next.js. Open: real-device check. | in progress |
 
 ## Decision record
 
@@ -449,3 +450,41 @@ Manual review order: skills on desktop/mobile; personal facts and copy; JobVault
   - Rate-limit behaviour across server instances (in memory; see `RISKS.md`).
 - **Favicon (user request, pulled forward from the deferred list):** `app/icon.svg` is now the header brand glyph, an ultramarine quarter-circle tile (`#2b3fd1`), switching to `#8291ff` when the browser is in dark mode. Checks: the dev server serves it as the page icon, and it was rendered at 64 and 16 px on light and dark backgrounds. The share image (`app/opengraph-image.tsx`) still uses the Signal Bench design and stays deferred.
 - **Session slip:** a re-run first hit the previous `next start` process, still on port 3001 and serving the old build's file names. Its results were discarded, and every check above was re-run on the final build.
+
+## Mobile pass and Work heading in the v3 mockup (T37) — 18 December 2026
+
+- **Phone menu** (`mockups/monograph-v3*.html`, `.css`, `.js`): below 761 px, once the script has run, the header shows the brand, the theme switch and a menu button. The menu is a full-screen modal `<dialog>` that sweeps in as a quarter-circle from the top right. It lists 01–05 About, Experience, Toolkit, Work and Contact as large rows, each with a shape, and has the email, GitHub and LinkedIn at the foot. Without JavaScript the header keeps its Work and Contact links. The head script now adds a `.js` class. The theme switch's box style is now a shared `.icon-btn` class.
+- **Touch:** the tile readout says "Tap a tile" on touch screens.
+- **Work page:** the one-word "Work" heading is replaced by a two-line section-style heading, "What I'm / *building*.", which plays on load rather than on scroll. A longer intro and a project index follow (code, name, clients, status, linking down to the entry). The project is renamed HuntLane in the mockup (its anchor is now `#huntlane`). The board caption wraps on phones.
+- **Checks (Chromium headless, local mockup server):**
+  - No horizontal overflow on both pages at 320, 390, 768, 1100 and 1440 px, in light and dark.
+  - Menu at 320 and 390 px: opens with focus on the close button, Esc closes it and returns focus to the menu button, and Tab stays inside it. A section link closes it and scrolls to the section.
+  - At 768 px the full header nav shows and the menu button is hidden. With JavaScript off at 390 px, there is no menu button and Work and Contact show.
+  - The Work heading's `--w` is measured. There were no page errors.
+  - Screenshots were reviewed for the closed header (320, 390, 768), the light and dark menu, and the Work opening (390, 1440).
+  - Firefox headless: the menu opens and closes on a link.
+- **Not run:** WebKit (missing system libraries), real devices and zoom. Not yet ported to Next.js, pending the user's approval of the mockup.
+- **Heading reveal (user feedback: the left-to-right wipe looked bad, especially on phones):** the `wipe` keyframes are replaced by `rise`. Each heading line now rises out of its own slot, bottom first, and the second line follows the first. This applies to the Work heading (on load), the home section headings (on scroll) and the footer's closing line. The leaning word and the sliding mark are unchanged. Check: frames captured at 390 px of the Work heading at 250, 450, 700, 1100 and 2200 ms, and of the Experience heading at five scroll positions. Both lines reveal top to bottom with nothing cut off at the end, and there were no page errors.
+- **Heading reveal options (the user found the rise hard to see):** added the comparison page `mockups/heading-reveals.html` (+ `.css`) with four options, each with Replay: A deep rise (a whole line height), B letter drop (the hero name's drop and ink), C split-flap (words flip down on a top hinge), D tile cover (a blue block opens as a quarter-circle, then lifts away). The leaning word and the sliding mark follow in all four. Check: frames at 390 px at 120–2400 ms for all four; each ends fully drawn, and there were no page errors. Awaiting the user's choice; the v3 pages still use the subtle rise.
+- **Option B applied (user choice):** the v3 headings use the hero name's letter drop. The Work heading plays on load. The home section headings and the footer's closing line play on scroll, and the last letter lands near mid-screen. In the closing line, the outlined word "pieces" only drops and is not inked. Split letters are `aria-hidden` with a `.sr` copy, so screen readers read whole phrases (checked: "Where I've built", "From screen to ship", "Where I studied", "Bring the idea, I'll fit the pieces together"). The `rise` keyframes are removed. `mockups/heading-reveals.html` is kept for comparison (user request). Checks: frames at 390 px of the Work heading on load, and of the Experience, Toolkit (dark band) and closing headings while scrolling. There was no horizontal overflow on either page at 320–1440 px in light and dark, and no page errors.
+
+### T37 ported to Next.js — 18 December 2026
+
+- **Components:**
+  - `components/site/site-menu.tsx` (new, client): the menu button and a modal `<dialog>`. Opening it moves focus to the close button. It closes on a link, on Esc, or when the window grows past 760 px.
+  - `components/site/nav-links.ts` (new): one link list shared by the header nav and the menu.
+  - `section-heading.tsx`: new `DropText` (letters with a running `--k`, plus a `.sr` copy) and `letterCount`. `SectionHeading` drops its lead and lead-in letters and takes `as="h1"`.
+  - The footer's closing line uses `DropText`.
+  - The theme switch takes `.icon-btn`. The tile readout says "Tap a tile" without a fine pointer.
+- **Pages:**
+  - `/work`: the "What I'm / *building*." h1 plays on load, followed by the intro and an index of all published projects (code, name, first three technologies, status, linking to `#id`). The Learning group gets a "What I / *learned*." heading in `.work-more` (provisional copy).
+  - `/work/[id]`: the opening is now `.case-open` with the name dropping in on load. The old `.work-open h1` rules are gone.
+- **CSS (`app/globals.css`):** menu and `.icon-btn` styles, the `.dl` letter drop for `.h2` and `.closing` on scroll and for the Work and project headings on load, the index, a wrapping board caption, and the 760 px breakpoint. The `wipe` keyframes are removed.
+- **Checks (dev server on port 3000, local PostgreSQL, Chromium headless):**
+  - typecheck passed, and lint passed with 0 errors (the same 3 old mockup warnings). Unit tests: 13 pass and 1 skipped.
+  - No horizontal overflow on `/`, `/work` and `/work/job-vault` at 320, 390, 768, 1100 and 1440 px, in light and dark.
+  - **Menu at 320 and 390 px:** it opens with focus on "Close menu", and Esc closes it and returns focus to the button. Toolkit scrolls to the section and closes the menu. Work navigates client-side to `/work` with the menu closed and the page scrollable.
+  - At 768 px the full nav shows and there is no menu button. With JavaScript off, there is no menu button and Work and Contact show.
+  - Readout "Tap a tile" on touch. Heading screen-reader names are whole phrases on all three pages. No page or console errors.
+  - Screenshots at 390 px (menu, Work, project) and 1440 px (Work) match the mockup.
+- **Not run:** `pnpm build` and the integration tests, real devices, Safari, and zoom. Not committed.

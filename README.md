@@ -45,7 +45,7 @@ Alternatively supply your own `DATABASE_URL` and the two admin secrets; Docker i
 
 The public site is the Monograph v3 design (`mockups/monograph-v3*.html`). Styles are in `app/globals.css`, ported from `mockups/monograph-v3.css`; the admin keeps its own scoped `app/admin/admin.css`.
 
-- `components/site/`: header, theme switch, footer, contact form, section heading, and `page-effects.tsx` (custom cursor, background shapes, heading measurements).
+- `components/site/`: header and phone menu (sharing `nav-links.ts`), theme switch, footer, contact form, section heading, and `page-effects.tsx` (custom cursor, background shapes, heading measurements).
 - `components/home/`: one component per home section; `tile-sheet.tsx` is the interactive hero grid (deal logic in `lib/tiles.ts`).
 - `components/work/`: the Work page's project entry; `components/admin/`: the admin forms.
 - `app/actions.ts` plus `lib/contact.ts`: the contact server action (validation, honeypot, rate limit, Resend).
