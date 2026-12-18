@@ -10,7 +10,7 @@ export function Toolkit() {
       <div className="wrap">
         <SectionLabel shape="qbl">Toolkit</SectionLabel>
         <div className="head">
-          <SectionHeading id="tk-title" lead="From screen" before="to " word="ship" />
+          <SectionHeading id="tk-title" lead="From screen" before="to" word="ship" />
           <p className="reveal">{profile.toolkit.intro}</p>
         </div>
         <ol className="kit">

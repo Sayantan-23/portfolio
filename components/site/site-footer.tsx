@@ -1,5 +1,8 @@
 import { profile } from "@/lib/profile";
 import { ContactForm } from "./contact-form";
+import { DropText, letterCount } from "./section-heading";
+
+const lines = ["Bring the idea,", "I’ll fit the", "together"];
 
 // Always on the night background, in both themes.
 export function SiteFooter() {
@@ -11,9 +14,11 @@ export function SiteFooter() {
           Contact
         </p>
         <h2 className="closing" id="contact-title">
-          <span className="cl">Bring the idea,</span>
+          <span className="cl">
+            <DropText text={lines[0]} />
+          </span>
           <span className="cl in">
-            I’ll fit the{" "}
+            <DropText text={lines[1]} from={letterCount(lines[0])} />{" "}
             <span className="pieces" aria-hidden="true">
               <span className="pc sh qbr" />
               <span className="pc sh ring" />
@@ -21,7 +26,12 @@ export function SiteFooter() {
             </span>
           </span>
           <span className="cl in2">
-            <em>pieces</em> together<span className="sq" aria-hidden="true" />
+            {/* "pieces" stays an outline: CSS only drops these letters, without the ink */}
+            <em>
+              <DropText text="pieces" from={letterCount(lines[0] + lines[1])} />
+            </em>{" "}
+            <DropText text={lines[2]} from={letterCount(lines[0] + lines[1]) + 6} />
+            <span className="sq" aria-hidden="true" />
           </span>
         </h2>
         <div className="reach">

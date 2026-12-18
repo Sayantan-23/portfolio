@@ -189,6 +189,10 @@ html:has(.menu[open]) { overflow: hidden; }
 .ltr:hover { transform: translateY(-.07em) rotate(-3deg); color: var(--paper); -webkit-text-stroke: .05em var(--ink); transition-duration: .2s; }
 .name .sq { display: inline-block; width: .16em; height: .16em; margin-left: .06em; background: var(--acc); border-top-left-radius: 100%; animation: pop .6s var(--ease) 1.9s both; }
 @keyframes wipe { from { clip-path: inset(0 100% -.2em 0); transform: translateX(-.05em); } to { clip-path: inset(0 -.1em -.2em 0); } }
+/* Headings use the name's entry too: each letter (.dl) drops in outlined and inks as it lands, one after another.
+   Words stay whole when a line wraps. The fill is "backwards", so once a letter has landed its own style applies. */
+.dl { display: inline-block; paint-order: stroke fill; }
+.nw { white-space: nowrap; }
 @keyframes pop { from { transform: scale(0) rotate(-180deg); } }
 @keyframes up { from { transform: translateY(20px); opacity: 0; } }
 @keyframes fade { from { opacity: 0; } }
@@ -456,7 +460,8 @@ p.row-side.mono { color: var(--muted); }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .reveal { animation: up linear both; animation-timeline: view(); animation-range: entry 5% entry 70%; }
-    .h2 { animation: wipe linear both; animation-timeline: view(); animation-range: entry 15% entry 85%; }
+    .h2 .dl { animation: drop linear backwards, ink linear backwards; animation-timeline: --hd;
+      animation-range: cover calc(var(--k) * 2%) cover calc(18% + var(--k) * 2%); } /* the last letter lands near mid-screen */
     .h2 { view-timeline: --hd; }
     /* the shape travels from the start of the word (--w, set by the script) to its full-stop place over cover 20%-45%;
        each letter fills and leans in the slice of that range when the shape passes it */
@@ -468,7 +473,9 @@ p.row-side.mono { color: var(--muted); }
     .strip .sh::before { animation: turn linear both; animation-timeline: --strip; animation-range: cover 10% cover 90%; }
     .strip { view-timeline: --strip; }
     .strip .sh:nth-child(even)::before { animation-direction: reverse; }
-    .closing .cl { animation: wipe linear both; animation-timeline: view(); animation-range: entry 10% cover 35%; }
+    .closing .dl { animation: drop linear backwards, ink linear backwards; animation-timeline: --closing;
+      animation-range: cover calc(var(--k) * 1%) cover calc(12% + var(--k) * 1%); }
+    .closing em .dl { animation-name: drop; } /* "pieces" stays an outline, so it only drops */
     .closing .pc { animation: slot linear both; animation-timeline: --closing; animation-range: entry 40% cover 45%; }
     .closing .pc:nth-child(2) { animation-range: entry 50% cover 50%; }
     .closing .pc:nth-child(3) { animation-range: entry 60% cover 55%; }
