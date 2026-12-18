@@ -14,6 +14,7 @@ export function TileSheet() {
   useEffect(() => {
     setSheet(deal()); // eslint-disable-line react-hooks/set-state-in-effect -- random, so it cannot run during server rendering
     setReady(true);
+    if (!matchMedia("(hover: hover) and (pointer: fine)").matches) setReadout("Tap a tile"); // touch screens
   }, []);
 
   const update = (i: number, change: (tile: NonNullable<Tile>) => Partial<NonNullable<Tile>>) =>

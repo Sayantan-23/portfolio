@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { profile } from "@/lib/profile";
+import { navLinks } from "./nav-links";
+import { SiteMenu } from "./site-menu";
 import { ThemeSwitch } from "./theme-switch";
 
-/* eslint-disable @next/next/no-html-link-for-pages -- plain hash links scroll natively on the home page and load it from elsewhere */
 export function SiteHeader({ current }: { current?: "work" }) {
   return (
     <header className="header">
@@ -12,16 +13,21 @@ export function SiteHeader({ current }: { current?: "work" }) {
           {profile.name}
         </Link>
         <nav className="nav" aria-label="Main navigation">
-          <a className="opt" href="/#about">About</a>
-          <a className="opt" href="/#experience">Experience</a>
-          <a className="opt" href="/#toolkit">Toolkit</a>
-          <Link href="/work" aria-current={current === "work" ? "page" : undefined}>
-            Work
-          </Link>
-          <a href="#contact">Contact</a>
+          {navLinks.map((link) =>
+            link.page ? (
+              <Link href={link.href} aria-current={current === link.page ? "page" : undefined} key={link.label}>
+                {link.label}
+              </Link>
+            ) : (
+              <a className={link.optional ? "opt" : undefined} href={link.href} key={link.label}>
+                {link.label}
+              </a>
+            ),
+          )}
         </nav>
         <div className="bar-end">
           <ThemeSwitch />
+          <SiteMenu current={current} />
           <a className="btn small" href={`mailto:${profile.email}`}>
             Say hello <span className="glyph sh" aria-hidden="true" />
           </a>
@@ -31,4 +37,3 @@ export function SiteHeader({ current }: { current?: "work" }) {
     </header>
   );
 }
-/* eslint-enable @next/next/no-html-link-for-pages */

@@ -32,7 +32,7 @@ export function ThemeSwitch() {
   }
 
   return (
-    <button className="theme" type="button" aria-pressed={dark} onClick={toggle}>
+    <button className="theme icon-btn" type="button" aria-pressed={dark} onClick={toggle}>
       <span className="sr">Dark theme</span>
       {/* four two-sided cards: the fronts together show a sun, the backs a crescent moon */}
       <span className="flip" aria-hidden="true">
