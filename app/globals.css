@@ -483,7 +483,8 @@ p.row-side.mono { color: var(--muted); }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .reveal { animation: up linear both; animation-timeline: view(); animation-range: entry 5% entry 70%; }
-    .h2 .dl { animation: drop linear backwards, ink linear backwards; animation-timeline: --hd;
+    /* duration auto is stated because the Next.js CSS build expands a two-animation shorthand with 0s, which a scroll timeline cannot stretch */
+    .h2 .dl { animation: drop linear backwards, ink linear backwards; animation-timeline: --hd; animation-duration: auto;
       animation-range: cover calc(var(--k) * 2%) cover calc(18% + var(--k) * 2%); } /* the last letter lands near mid-screen */
     .h2 { view-timeline: --hd; }
     /* the shape travels from the start of the word (--w, set by the script) to its full-stop place over cover 20%-45%;
@@ -496,7 +497,7 @@ p.row-side.mono { color: var(--muted); }
     .strip .sh::before { animation: turn linear both; animation-timeline: --strip; animation-range: cover 10% cover 90%; }
     .strip { view-timeline: --strip; }
     .strip .sh:nth-child(even)::before { animation-direction: reverse; }
-    .closing .dl { animation: drop linear backwards, ink linear backwards; animation-timeline: --closing;
+    .closing .dl { animation: drop linear backwards, ink linear backwards; animation-timeline: --closing; animation-duration: auto;
       animation-range: cover calc(var(--k) * 1%) cover calc(12% + var(--k) * 1%); }
     .closing em .dl { animation-name: drop; } /* "pieces" stays an outline, so it only drops */
     .closing .pc { animation: slot linear both; animation-timeline: --closing; animation-range: entry 40% cover 45%; }
