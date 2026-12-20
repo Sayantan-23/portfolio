@@ -20,8 +20,8 @@ export function About() {
         <div>
           {/* the marks sweep in one after another on scroll */}
           <p className="statement">
-            I’m a <Mark i={0}>software engineer</Mark> in Kolkata. I <Mark i={1}>lead a team</Mark> at Weloin and build{" "}
-            <Mark i={2}>web and mobile apps</Mark>, from the flows people use to the <Mark i={3}>APIs and data</Mark> that power them.
+            I’m a <Mark i={0}>full-stack software engineer</Mark> in Kolkata. At Weloin I build <Mark i={1}>web and mobile apps</Mark>{" "}
+            end to end and <Mark i={2}>lead a small team</Mark> through them, from <Mark i={3}>the first screen to the release</Mark>.
           </p>
           <div className="story">
             <div className="reveal">
