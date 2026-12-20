@@ -37,7 +37,7 @@ The optional seed adds HuntLane (stable ID `job-vault`, kept from its former nam
 - Admin: http://127.0.0.1:3000/admin
 - PostgreSQL: localhost:5434, database/user `portfolio`; password stays in local configuration.
 
-The footer's contact form sends through [Resend](https://resend.com/docs/api-reference/emails/send-email). Add `RESEND_API_KEY` to `.env.local` (server-side only; never commit it). Without a key the form shows its error state with the email address as a fallback. Until a domain is verified in Resend, notes are sent from `onboarding@resend.dev` and can only be delivered to the Resend account's own address, which must be the address in `lib/profile.ts`. Known limits are in [RISKS.md](RISKS.md).
+The footer's contact form sends through [Resend](https://resend.com/docs/api-reference/emails/send-email). Add `RESEND_API_KEY` to `.env.local` (server-side only; never commit it). Without a key the form shows its error state with the email address as a fallback. Notes are sent from `portfolio@sayantanghosh.dev` (the domain is verified in Resend) to the public email in `lib/profile.ts`; how the domain's email is set up, and why, is in [EMAIL_SETUP.md](EMAIL_SETUP.md). To show a Résumé link, put the reviewed PDF in `public/` and set `resume` in `lib/profile.ts` to its path. Known limits are in [RISKS.md](RISKS.md).
 
 Alternatively supply your own `DATABASE_URL` and the two admin secrets; Docker is optional. PostgreSQL connection options, including TLS where required, belong in the provider’s connection string. Never disable certificate verification as a workaround. Set `SITE_URL` to the eventual canonical origin before production.
 

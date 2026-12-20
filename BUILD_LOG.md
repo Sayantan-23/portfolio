@@ -79,8 +79,10 @@ Statuses below record current implementation progress. Research and mockups pred
 | T33 | M02 | Build a separate Kolkata postcard concept in plain HTML/CSS for visual comparison. Verified rendered pages, links, motion preferences, and five widths. | done |
 | T34 | M02 | Save the Postcard checkpoint and build a separate Field Guide HTML/CSS concept. Verified both pages, six widths, and keyboard disclosure behavior. | done |
 | T35 | M02 | Discard Field Guide, study three live motion references, and build a new HTML/CSS mockup with a motion plan. Verified live controls and local motion, layout, and navigation in Chromium. | done |
-| T36 | M02 | Rebuild the public site from Monograph v3 in Next.js (home, Work, project page, theme switch, motion, Resend contact form), keeping admin, storage, and tests; see the build brief in the plan. Theme switch: v3 flipping tiles (user, 18 December 2026). Built and checked; open: a live Resend send once the key is in `.env.local`. | in progress |
+| T36 | M02 | Rebuild the public site from Monograph v3 in Next.js (home, Work, project page, theme switch, motion, Resend contact form), keeping admin, storage, and tests; see the build brief in the plan. Theme switch: v3 flipping tiles (user, 18 December 2026). Built and checked; a live Resend send arrived on 21 December 2026 (from `portfolio@sayantanghosh.dev`). | done |
 | T37 | M02 | Mobile pass (phone menu, touch wording), a fuller Work heading with a project index, and letter-drop headings (option B): built in `mockups/monograph-v3*`, approved by the user, and ported to Next.js. Open: real-device check. | in progress |
+| T38 | M02 | Resume-backed copy update (user-approved 20 December 2026): full-stack role line, general intro and experience, years counted from Jan 2024, toolkit additions, public email `hello@sayantanghosh.dev`, contact notes sent from the verified domain, and an optional résumé link. No employer projects or production figures. | done |
+| T39 | M02 | Pre-release security fixes from the 21 December 2026 review (see RISKS.md, "Must fix before release"): redesign the admin sign-in limit (critical), harden the contact form (critical), cache the Work pages (medium). Blocks publication. | todo |
 
 ## Decision record
 
@@ -489,3 +491,56 @@ Manual review order: skills on desktop/mobile; personal facts and copy; JobVault
   - Screenshots at 390 px (menu, Work, project) and 1440 px (Work) match the mockup.
 - **Not run:** `pnpm build` and the integration tests, real devices, Safari, and zoom. Not committed.
 - **19 December 2026, menu close (user: it vanished abruptly):** closing now plays the opening sweep backwards. The sheet shrinks into the top-right corner over 450 ms, then the dialog closes. This applies to the close button, Esc (via the dialog's `cancel` event) and the menu links. A section link scrolls the page while it closes. With reduced motion it closes instantly, and the sheet ignores clicks while closing. Changed in `site-menu.tsx`, `app/globals.css` and the v3 mockup. Checks at 390 px (app and mockup, Chromium headless): still open at +100, +250 and +380 ms and closed afterwards, with focus back on the menu button. Esc behaves the same. Reopening starts from a clean frame. Toolkit lands at the section. In the app, Work navigates with the page scrollable. Reduced motion closes at once. typecheck and lint pass, with no page errors. Not committed.
+- **20 December 2026, two fixes (user report):**
+  - **Headings still appearing from the left in the Next.js site only.** The Next.js CSS build expands the two-animation shorthand `animation: drop linear backwards, ink linear backwards` into long-hand with `animation-duration: 0s, 0s`. A plain shorthand leaves it on `auto`, which a scroll timeline stretches over the range. At 0 s each letter jumped from hidden to inked when its turn came, which read as a left-to-right wipe. Fixed by stating `animation-duration: auto` on `.h2 .dl` and `.closing .dl` (also in the mockup, where it changes nothing). Check: each Experience heading letter's live animation now spans 18% of the range, as in the mockup (it was 0%). Scroll frames of Experience and the closing line at 1440 px match the mockup. No other rule in the served CSS expands to a 0 s duration. The Work heading was already correct (it is time-based).
+  - **Hydration warning on reload.** The ColorZilla extension adds `cz-shortcut-listen` to `<body>` before React hydrates. `suppressHydrationWarning` is now on `<body>` (that element's attributes only). Check: with the attribute injected before hydration, the old layout logged the warning twice and the new one logs nothing.
+  - typecheck and lint pass. Not committed.
+
+### T38 resume-backed copy (20 December 2026)
+
+- Changed in `lib/profile.ts`:
+  - The role line is "Full-stack software engineer — web & mobile".
+  - The intro, the Focus fact, the experience summary and the four duties are general. They say "a small team", and the frontend duty describes refining screens in code.
+  - Redux and Tailwind CSS are added to Web.
+  - The public email is `hello@sayantanghosh.dev`, which forwards through Cloudflare.
+- The hero's "Since 2024" is replaced by "Experience: N+ years", computed by `yearsSince` from `experience.start`. The home page revalidates daily so the figure moves on its own.
+- Contact notes go to `CONTACT_TO` from `.env.local`, falling back to the profile email. Resend's test sender cannot deliver to the forwarding address.
+- A Résumé link in the header and phone menu appears once `profile.resume` names a file in `public/`. It is empty for now: the user will add a résumé with personal projects only.
+- The v3 mockups use the new email.
+- Left out by the user's decision:
+  - Employer projects and production figures.
+  - WebSockets and JWT/RBAC (they are resume keywords).
+  - AI-tool names.
+  - The phone number.
+- Checks: typecheck; lint (0 errors, 3 old mockup warnings); unit tests 14 pass, 1 skipped, including the new `yearsSince` test. A curl of `/` shows the new role line, "2+ years", the new email (the old one is gone), Tailwind CSS and "small team", and no Résumé link. `/work` returns 200.
+- Not run: browser layout check, build, integration tests.
+- Open:
+  - How to show tools at a beginner level (AWS, Kubernetes, React Native).
+  - The experience rail's year ticks are fixed at 2026.
+- Follow-up from the user:
+  - Role reads "Software Engineer, Weloin Global" (the title is not team lead), and the Team fact reads "Leading a small team at Weloin".
+  - The leadership duty says the user guides juniors on approach and decisions.
+  - The frontend duty drops the SSR, sign-in and SEO line, and the backend duty adds performance work and load testing.
+  - No colons in the copy.
+  - Checks: typecheck, and a curl of `/` shows the new text.
+- 21 December 2026:
+  - Role is "Software Engineer, Weloin".
+  - The About statement and "How I work" are rewritten: full-stack, a small team, first screen to release, and the flow worked out in code.
+  - The toolkit drops React Native and adds Kubernetes. "Testing Library" now reads "React Testing Library".
+  - AWS stays off.
+  - Checks: typecheck; unit tests pass; a curl of `/` shows the new text and no React Native.
+- 21 December 2026, email:
+  - The user verified `sayantanghosh.dev` in Resend, using Auto configure through Cloudflare.
+  - The form now sends from `notes@sayantanghosh.dev` to `profile.email` (hello@). `CONTACT_TO` is removed.
+  - README and RISKS are updated, and `EMAIL_SETUP.md` explains the setup.
+  - Checks: typecheck; unit tests (14 pass).
+  - Open: `RESEND_API_KEY` is not in `.env.local` yet, so a live send has not run.
+- 21 December 2026, later:
+  - The sender is renamed to `portfolio@sayantanghosh.dev`.
+  - The user added `RESEND_API_KEY` and a DMARC record (`p=none`), and `EMAIL_SETUP.md` explains both.
+  - The Experience intro now reads "Day to day, the job is turning ideas into releases people can rely on." (option C).
+- 21 December 2026, release blockers:
+  - The user confirmed a live note arrived. T36 is done.
+  - The public lookup (1.1.1.1 and 8.8.8.8) returns `_dmarc` "v=DMARC1; p=none". The Resend insight predates the record.
+  - The security review is recorded in RISKS.md as blockers, tracked as T39: the admin sign-in limit and the contact form are critical, and Work page flooding is medium.
+  - The out-of-date "no hamburger menu" risk is replaced by the Experience rail ticks.
