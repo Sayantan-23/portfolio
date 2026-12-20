@@ -29,7 +29,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: headScript }} />
       </head>
-      <body id="top">
+      {/* extensions such as ColorZilla add attributes to <body> before React loads; ignore them on this element only */}
+      <body id="top" suppressHydrationWarning>
         <a className="skip" href="#main">
           Skip to content
         </a>
