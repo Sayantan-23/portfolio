@@ -8,6 +8,9 @@ import { Toolkit } from "@/components/home/toolkit";
 import { Education } from "@/components/home/education";
 import { WorkLink } from "@/components/home/work-link";
 
+// Rebuild daily so the years of experience in the hero move on without a deploy.
+export const revalidate = 86400;
+
 export default function Home() {
   return (
     <>

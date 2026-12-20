@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { profile } from "@/lib/profile";
+import { profile, yearsSince } from "@/lib/profile";
 import { TileSheet } from "./tile-sheet";
 
 const lines = ["Sayantan", "Ghosh"];
@@ -39,7 +39,7 @@ export function Hero() {
           </a>
         </div>
         <dl className="spec">
-          {profile.spec.map(([term, value]) => (
+          {[...profile.spec, ["Experience", yearsSince(profile.experience.start)]].map(([term, value]) => (
             <div key={term}>
               <dt className="mono">{term}</dt>
               <dd>{value}</dd>

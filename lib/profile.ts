@@ -10,7 +10,6 @@ export const profile = {
   spec: [
     ["Based", "Kolkata, India"],
     ["Role", "Team lead, Weloin Global"],
-    ["Since", "2024"],
   ],
   about: {
     howIWork:
@@ -58,3 +57,10 @@ export const profile = {
     { short: "BSc", degree: "Bachelor of Science", institution: "Serampore College", detail: "2017 — 2020" },
   ],
 } as const;
+
+// Whole years since a "YYYY-MM" start: Jan 2024 reads "2+ years" until January 2027.
+export function yearsSince(start: string, now = new Date()): string {
+  const [y, m] = start.split("-").map(Number);
+  const years = Math.floor((now.getFullYear() * 12 + now.getMonth() - (y * 12 + m - 1)) / 12);
+  return years < 1 ? "Under a year" : `${years}+ year${years > 1 ? "s" : ""}`;
+}
