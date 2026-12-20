@@ -1,7 +1,7 @@
 // Public profile copy, from the Monograph v3 mockup. All of it is provisional until the content pass.
 export const profile = {
   name: "Sayantan Ghosh",
-  email: "sayantan358@gmail.com",
+  email: "hello@sayantanghosh.dev",
   github: "https://github.com/Sayantan-23",
   linkedin: "https://www.linkedin.com/in/sayantan-ghosh-103740250/",
   location: "Kolkata, India",

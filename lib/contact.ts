@@ -67,8 +67,8 @@ export async function sendWithResend(note: Note, to: string): Promise<boolean> {
         "User-Agent": "portfolio-contact-form",
       },
       body: JSON.stringify({
-        // Resend's shared test sender; it delivers only to the account owner's address until a domain is verified.
-        from: "Portfolio <onboarding@resend.dev>",
+        // sayantanghosh.dev is verified in Resend (see EMAIL_SETUP.md), so any address on it can send.
+        from: "Portfolio <portfolio@sayantanghosh.dev>",
         to: [to],
         reply_to: note.email,
         subject: `Portfolio note from ${note.name.replace(/\s+/g, " ")}`,
