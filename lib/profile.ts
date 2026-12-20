@@ -2,6 +2,8 @@
 export const profile = {
   name: "Sayantan Ghosh",
   email: "hello@sayantanghosh.dev",
+  // Set to a file under public/ (for example "/resume.pdf") to show a Résumé link in the header and phone menu.
+  resume: null as string | null,
   github: "https://github.com/Sayantan-23",
   linkedin: "https://www.linkedin.com/in/sayantan-ghosh-103740250/",
   location: "Kolkata, India",

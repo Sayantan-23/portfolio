@@ -105,6 +105,7 @@ export function SiteMenu({ current }: { current?: "work" }) {
           <ul className="mono">
             <li><a href={profile.github}>GitHub ↗</a></li>
             <li><a href={profile.linkedin}>LinkedIn ↗</a></li>
+            {profile.resume && <li><a href={profile.resume} onClick={close}>Résumé ↗</a></li>}
           </ul>
         </div>
       </dialog>

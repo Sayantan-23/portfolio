@@ -24,6 +24,7 @@ export function SiteHeader({ current }: { current?: "work" }) {
               </a>
             ),
           )}
+          {profile.resume && <a href={profile.resume}>Résumé</a>}
         </nav>
         <div className="bar-end">
           <ThemeSwitch />
