@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- Source of public/og.png, the image shown when a page is shared. Redraw from the repository root:
+     chrome-headless-shell --screenshot=public/og.png --window-size=1200,630 mockups/og-image.html -->
+<html lang="en">
+<meta charset="utf-8">
+<title>Share image</title>
+<style>
+@font-face { font-family: Manrope; font-weight: 200 800; src: url(../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2); }
+@font-face { font-family: Plex; src: url(../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2); }
+* { box-sizing: border-box; }
+body { margin: 0; width: 1200px; height: 630px; padding: 75px 80px; display: flex; justify-content: space-between; background: #f4f2ed; color: #121211; }
+.text { display: flex; flex-direction: column; justify-content: space-between; }
+p { margin: 0; font: 22px/1 Plex; letter-spacing: .12em; text-transform: uppercase; color: #64625d; }
+h1 { margin: 0; font: 700 124px/.98 Manrope; letter-spacing: -.055em; }
+i { display: inline-block; width: 20px; height: 20px; margin-left: 10px; background: #2b3fd1; }
+svg { width: 480px; height: 480px; }
+</style>
+<div class="text">
+  <p>Software engineer</p>
+  <h1>Sayantan<br>Ghosh<i></i></h1>
+  <p style="text-transform:none;letter-spacing:.04em">sayantanghosh.dev</p>
+</div>
+<!-- The hero's starting tile sheet (lib/tiles.ts), one unit per tile -->
+<svg viewBox="0 0 4 4" fill="#121211">
+  <defs><pattern id="tone" width=".05" height=".05" patternUnits="userSpaceOnUse"><circle cx=".025" cy=".025" r=".01"/></pattern></defs>
+  <path d="M1 0H2A1 1 0 0 1 1 1Z"/>
+  <path d="M2 0h1v1h-1z" fill="url(#tone)"/>
+  <path d="M3 0H4V1A1 1 0 0 1 3 0Z" fill="#2b3fd1"/>
+  <path d="M0 1A1 1 0 0 1 1 2H0Z" fill="#e9e6df"/>
+  <path d="M1 1h1v1h-1z"/>
+  <g fill="#f4f2ed"><circle cx="1.25" cy="1.25" r=".08"/><circle cx="1.75" cy="1.25" r=".08"/><circle cx="1.25" cy="1.75" r=".08"/><circle cx="1.75" cy="1.75" r=".08"/></g>
+  <path d="M3 1V2H2A1 1 0 0 1 3 1Z" fill="#2b3fd1"/>
+  <path d="M0 2h1v1h-1z"/>
+  <path d="M1 3A.5 1 0 0 1 2 3Z" fill="url(#tone)"/>
+  <circle cx="2.5" cy="2.5" r=".33" fill="none" stroke="#e9e6df" stroke-width=".34"/>
+  <path d="M3 2H4V3A1 1 0 0 1 3 2Z"/>
+  <path d="M1 3h1v1h-1z" fill="#2b3fd1"/>
+  <path d="M3 3V4H2A1 1 0 0 1 3 3Z"/>
+</svg>
+</html>

@@ -1,13 +1,13 @@
 import type { MetadataRoute } from "next";
 import { listProjects } from "@/lib/projects";
+import { siteUrl } from "@/lib/seo";
 export const dynamic = "force-dynamic";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = process.env.SITE_URL || "http://localhost:3000";
   return [
-    { url: base },
-    { url: `${base}/work` },
+    { url: siteUrl },
+    { url: `${siteUrl}/work` },
     ...(await listProjects()).map((project) => ({
-      url: `${base}/work/${project.id}`,
+      url: `${siteUrl}/work/${project.id}`,
       lastModified: new Date(project.updated_at),
     })),
   ];

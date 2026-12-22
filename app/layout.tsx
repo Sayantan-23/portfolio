@@ -3,20 +3,14 @@ import "@fontsource-variable/manrope";
 import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
 import "./globals.css";
+import { siteTitle, siteUrl } from "@/lib/seo";
 import { PageEffects } from "@/components/site/page-effects";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.SITE_URL || "http://localhost:3000"),
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "Sayantan Ghosh — Software Engineer",
+    default: siteTitle,
     template: "%s — Sayantan Ghosh",
-  },
-  description:
-    "Software engineer in Kolkata building web and mobile apps and the APIs and data systems behind them.",
-  openGraph: {
-    type: "website",
-    title: "Sayantan Ghosh — Software Engineer",
-    description: "Web and mobile apps, and the APIs and data behind them.",
   },
 };
 

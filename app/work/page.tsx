@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
@@ -6,11 +5,13 @@ import { SectionHeading, SectionLabel } from "@/components/site/section-heading"
 import { ProjectEntry } from "@/components/work/project-entry";
 import { listProjects } from "@/lib/projects";
 import { profile } from "@/lib/profile";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Work",
-  description: "Personal software projects, the decisions behind them, and lessons from building.",
-};
+export const metadata = pageMetadata(
+  "/work",
+  "Personal software projects, the decisions behind them, and lessons from building.",
+  "Work",
+);
 export const dynamic = "force-dynamic";
 
 const code = (group: number, index: number) => `B${group}.${String(index + 1).padStart(2, "0")}`;

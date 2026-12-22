@@ -8,6 +8,7 @@ import { DropText, SectionLabel } from "@/components/site/section-heading";
 import { ProjectLinks } from "@/components/work/project-entry";
 import { getProject } from "@/lib/projects";
 import { storyLabels } from "@/lib/project";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ projectId: string }> };
@@ -15,11 +16,7 @@ type Props = { params: Promise<{ projectId: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = await getProject((await params).projectId);
   if (!project) return { title: "Project not found", robots: { index: false, follow: false } };
-  return {
-    title: project.name,
-    description: project.summary,
-    openGraph: { title: project.name, description: project.summary },
-  };
+  return pageMetadata(`/work/${project.id}`, project.summary, project.name);
 }
 
 export default async function ProjectPage({ params }: Props) {
