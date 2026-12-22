@@ -12,8 +12,5 @@ CREATE TABLE IF NOT EXISTS rate_limits (
   hits integer NOT NULL DEFAULT 0,
   window_start timestamptz NOT NULL DEFAULT now()
 );
-CREATE TABLE IF NOT EXISTS admin_login_limit (
-  id integer PRIMARY KEY CHECK (id=1),
-  attempts integer NOT NULL DEFAULT 0,
-  window_start timestamptz NOT NULL DEFAULT now()
-);
+-- Replaced by rate_limits: one shared counter let anyone lock the owner out.
+DROP TABLE IF EXISTS admin_login_limit;
