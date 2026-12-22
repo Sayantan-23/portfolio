@@ -9,31 +9,22 @@ export type Note = z.output<typeof noteSchema>;
 type Field = keyof Note;
 
 export type ContactState = {
-  status: "idle" | "sent" | "invalid" | "limited" | "failed";
+  status: "idle" | "sent" | "invalid" | "unverified" | "limited" | "failed";
   errors?: Partial<Record<Field, string>>;
   // what the visitor typed, so nothing is lost when a note is not sent
   values?: Record<Field, string>;
 };
 
-const WINDOW_MS = 10 * 60 * 1000;
-const MAX_PER_WINDOW = 5;
-const hits = new Map<string, number[]>();
-
-// shortcut: per-process memory, so the limit resets on restart and is per instance on serverless hosts; move to the database or a KV store if spam gets through.
-export function allowNote(ip: string, now = Date.now()) {
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
-  if (recent.length >= MAX_PER_WINDOW) return false;
-  recent.push(now);
-  hits.set(ip, recent);
-  if (hits.size > 5000) for (const [key, times] of hits) if (times.every((t) => now - t >= WINDOW_MS)) hits.delete(key);
-  return true;
-}
+// Checks the server runs before sending; passed in so tests can stand in for the database and Turnstile.
+export type NoteGuards = {
+  human: (token: string) => Promise<boolean>;
+  allow: () => Promise<boolean>;
+};
 
 export async function handleNote(
   form: FormData,
-  ip: string,
+  guards: NoteGuards,
   send: (note: Note) => Promise<boolean>,
-  now = Date.now(),
 ): Promise<ContactState> {
   const text = (key: string) => {
     const value = form.get(key);
@@ -48,7 +39,8 @@ export async function handleNote(
     for (const issue of parsed.error.issues) errors[issue.path[0] as Field] ??= issue.message;
     return { status: "invalid", errors, values };
   }
-  if (!allowNote(ip, now)) return { status: "limited", values };
+  if (!(await guards.human(text("cf-turnstile-response")))) return { status: "unverified", values };
+  if (!(await guards.allow())) return { status: "limited", values };
   return (await send(parsed.data)) ? { status: "sent" } : { status: "failed", values };
 }
 

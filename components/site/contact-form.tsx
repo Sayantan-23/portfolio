@@ -1,7 +1,19 @@
 "use client";
+import Script from "next/script";
 import { useActionState, useEffect, useRef } from "react";
 import { sendNote } from "@/app/actions";
 import type { ContactState } from "@/lib/contact";
+
+declare global {
+  interface Window {
+    turnstile?: {
+      render: (box: HTMLElement, options: Record<string, string>) => string;
+      reset: (id: string) => void;
+      remove: (id: string) => void;
+    };
+  }
+}
+const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 const fields = [
   { name: "name", label: "Name", autoComplete: "name" },
@@ -12,6 +24,26 @@ const fields = [
 export function ContactForm({ email }: { email: string }) {
   const [state, action, pending] = useActionState(sendNote, { status: "idle" } as ContactState);
   const form = useRef<HTMLFormElement>(null);
+  const human = useRef<HTMLDivElement>(null);
+  const widget = useRef<string | undefined>(undefined);
+
+  // Cloudflare Turnstile, usually invisible: it adds a cf-turnstile-response field that the server checks.
+  // Rendered explicitly because the footer is re-created on every page change.
+  const renderHuman = () => {
+    if (!siteKey || !human.current || widget.current || !window.turnstile) return;
+    widget.current = window.turnstile.render(human.current, { sitekey: siteKey, theme: "dark", appearance: "interaction-only" });
+  };
+  useEffect(() => {
+    renderHuman();
+    return () => {
+      if (widget.current) window.turnstile?.remove(widget.current);
+      widget.current = undefined;
+    };
+  }, []);
+  // A token works once, so every answer from the server needs a fresh one.
+  useEffect(() => {
+    if (state.status !== "idle" && widget.current) window.turnstile?.reset(widget.current);
+  }, [state]);
 
   // After a note is sent, the three pieces in the closing line slot into place again.
   useEffect(() => {
@@ -60,11 +92,17 @@ export function ContactForm({ email }: { email: string }) {
         <label htmlFor="note-company">Company</label>
         <input id="note-company" name="company" tabIndex={-1} autoComplete="off" />
       </div>
+      {siteKey && (
+        <>
+          <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="lazyOnload" onReady={renderHuman} />
+          <div className="human" ref={human} />
+        </>
+      )}
       <div className="send-row">
         <button className="btn" type="submit" disabled={pending}>
           Send note <span className="glyph sh" aria-hidden="true" />
         </button>
-        <p className={`status mono${settled === "sent" ? " ok" : settled === "limited" || settled === "failed" ? " fail" : ""}`} role="status">
+        <p className={`status mono${settled === "sent" ? " ok" : settled === "limited" || settled === "failed" || settled === "unverified" ? " fail" : ""}`} role="status">
           {pending ? (
             "Sending…"
           ) : state.status === "sent" ? (
@@ -76,6 +114,8 @@ export function ContactForm({ email }: { email: string }) {
               </span>
               Thanks, I’ll reply soon.
             </>
+          ) : state.status === "unverified" ? (
+            <>I couldn’t confirm the note came from a person. Please try again.</>
           ) : state.status === "limited" ? (
             <>That’s a few notes in a short time. Please email me at {fallback} instead.</>
           ) : state.status === "failed" ? (

@@ -371,6 +371,7 @@ p.row-side.mono { color: var(--muted); }
 .field:focus-within label { color: var(--acc-dark); }
 .field input:focus, .field textarea:focus { border-color: var(--acc-dark); box-shadow: 0 1px 0 var(--acc-dark); }
 .send-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.4rem; }
+.note .human:not(:empty) { margin-top: 1.2rem; } /* Turnstile shows here only when it needs the visitor to click */
 .contact .btn:hover { background: var(--acc-band); border-color: var(--acc-band); color: var(--night-ink); }
 .contact .btn:hover .glyph { --c: var(--night-ink); }
 .contact .btn:disabled { opacity: .6; pointer-events: none; }
