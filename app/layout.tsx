@@ -25,7 +25,8 @@ const headScript = `(function(){var r=document.documentElement;r.classList.add("
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    // data-scroll-behavior lets Next.js turn smooth scrolling off while it jumps to the top of a new page
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: headScript }} />
       </head>
