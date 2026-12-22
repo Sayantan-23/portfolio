@@ -12,7 +12,7 @@ export const metadata = pageMetadata(
   "Personal software projects, the decisions behind them, and lessons from building.",
   "Work",
 );
-export const dynamic = "force-dynamic";
+// Static: built once and rebuilt when a project is saved in the admin (see lib/admin-projects.ts).
 
 const code = (group: number, index: number) => `B${group}.${String(index + 1).padStart(2, "0")}`;
 

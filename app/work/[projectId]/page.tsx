@@ -10,7 +10,10 @@ import { getProject } from "@/lib/projects";
 import { storyLabels } from "@/lib/project";
 import { pageMetadata } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+// Each project page is made on its first visit, then served as static HTML until a save in the admin refreshes it.
+export function generateStaticParams() {
+  return [];
+}
 type Props = { params: Promise<{ projectId: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
