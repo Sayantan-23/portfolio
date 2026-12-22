@@ -83,6 +83,9 @@ Statuses below record current implementation progress. Research and mockups pred
 | T37 | M02 | Mobile pass (phone menu, touch wording), a fuller Work heading with a project index, and letter-drop headings (option B): built in `mockups/monograph-v3*`, approved by the user, and ported to Next.js. Open: real-device check. | in progress |
 | T38 | M02 | Resume-backed copy update (user-approved 20 December 2026): full-stack role line, general intro and experience, years counted from Jan 2024, toolkit additions, public email `hello@sayantanghosh.dev`, contact notes sent from the verified domain, and an optional résumé link. No employer projects or production figures. | done |
 | T39 | M02 | Pre-release security fixes from the 21 December 2026 review (see RISKS.md, "Must fix before release"): redesign the admin sign-in limit (critical), harden the contact form (critical), cache the Work pages (medium). Blocks publication. | todo |
+| T40 | M02 | Restyle the project admin in the Monograph v3 language, monochrome (ink as the accent) with an "Admin" tag by the logo, so it is clearly not the public site. Projects only; behaviour unchanged. Replaced on 23 December 2026 by a dashboard layout (sidebar, plain buttons, theme toggle), rendered in the browser from a private JSON API with no server-rendered admin pages. | in progress |
+| T41 | M02 | Private project API (`/api/admin/*`, session cookie or `ADMIN_API_TOKEN` bearer) so projects can be managed from the terminal with the user's approval; rate limits in PostgreSQL (contact form and admin sign-in, per address); Cloudflare Turnstile on the contact form; static Work pages refreshed on save. Part of T39. | in progress |
+| T42 | M02 | Search and sharing metadata: canonical URLs, full Open Graph data on every public page, a Monograph share image, `Person` structured data and an Apple touch icon. | done |
 
 ## Decision record
 
@@ -544,3 +547,44 @@ Manual review order: skills on desktop/mobile; personal facts and copy; JobVault
   - The public lookup (1.1.1.1 and 8.8.8.8) returns `_dmarc` "v=DMARC1; p=none". The Resend insight predates the record.
   - The security review is recorded in RISKS.md as blockers, tracked as T39: the admin sign-in limit and the contact form are critical, and Work page flooding is medium.
   - The out-of-date "no hamburger menu" risk is replaced by the Experience rail ticks.
+- 22 December 2026, page-change scroll fix:
+  - Since Next.js 16 no longer turns off CSS smooth scrolling during navigation, a page change left the window scrolled down (scrollY about 1,800–2,100 px at 1440 and 390 px wide). `data-scroll-behavior="smooth"` on `<html>` restores the jump to the top.
+  - Checks: home to Work and Work to home both land at scrollY 0 at 1440 and 390 px. Section links still scroll smoothly. Typecheck passes.
+  - Known, not caused by this change: going back to home from Work restores about 1,346 px instead of the earlier position (dev server, Chromium).
+- 23 December 2026, T40 admin restyle:
+  - The admin uses the site's header, fonts, buttons and underlined fields, with ink as the accent. It has an "Admin" tag by the logo, follows the light/dark theme switch, and uses red only for delete and errors.
+  - The project list reads like the Work index, and the editor groups fields into sections. The editor's save bar stays at the bottom of the window. Behaviour is unchanged.
+  - The shared header is `components/admin/admin-header.tsx`.
+  - Checks:
+    - Screenshots at 1440 light, 390 light and 1440 dark, with no horizontal overflow.
+    - A wrong password shows the error. Sign in works. Save & publish returns "Project saved". Delete asks for confirmation, and cancel keeps the row.
+    - No console errors without the screenshot tool. Playwright's caret hiding causes a hydration warning on the password field only while screenshotting.
+    - Typecheck, lint (3 old warnings), unit tests 14 pass.
+- 23 December 2026, T42 search and sharing metadata:
+  - `lib/seo.ts` builds the metadata for home, Work and project pages. Project pages had lost the share image, and Work was shared with the home page's title.
+  - `public/og.png` replaces the Signal Bench image from `app/opengraph-image.tsx`. Its source is `mockups/og-image.html`.
+  - Checks: production build of a scratch copy without the admin and API (T40/T41 were mid-edit), with `SITE_URL=https://sayantanghosh.dev`. Home, Work, a project page, a 404, the sitemap and robots all return the expected tags and addresses. Unit tests 15 pass, 1 skipped.
+  - Not run: a build of the full repository, page speed, and external share or structured-data validators (they need a live site).
+  - At launch: set `SITE_URL` before building, redirect `www`, and submit the sitemap in Google Search Console.
+- 23 December 2026, T40/T41 (the user asked for a real dashboard with no server rendering, the private API, rate limits, Turnstile, and a faster Work page):
+  - **Admin:** rebuilt as a dashboard with a sidebar (Content: Projects; Site: View site; theme toggle; Log out), a top bar with breadcrumbs, a projects table with Total/Published/Drafts stats, and an editor with section cards and a Publishing side panel. It has its own neutral black/white design, separate from the site, and a phone drawer.
+    - Admin pages are static shells. Sign-in state and data come from `/api/admin` in the browser. The server actions (`app/admin/actions.ts`) are removed.
+  - **API:**
+    - Routes: `/api/admin/session` (sign in, sign out, check) and `/api/admin/projects[/id]` (GET, POST, PUT, PATCH publish/unpublish/up/down, DELETE). They accept the session cookie (same origin only for changes) or `Authorization: Bearer $ADMIN_API_TOKEN`.
+    - A random token was added to `.env.local`; it was never printed.
+  - **Limits:**
+    - A `rate_limits` table replaces `admin_login_limit` (dropped by `pnpm db:setup`).
+    - Sign-in allows 10 tries per address per 15 minutes, cleared on success. The contact form allows 5 per address per 10 minutes; if the database is down, notes still go out.
+  - **Turnstile:**
+    - The contact form shows an explicit widget, interaction-only, re-rendered after page changes and reset after each answer. `lib/turnstile.ts` checks the token, and production refuses notes without `TURNSTILE_SECRET_KEY`.
+    - Cloudflare's always-pass test keys were added to `.env.local` for development.
+  - **Speed:** `/work`, `/work/[id]` and `/sitemap.xml` are static and refreshed with `revalidatePath` on every admin change.
+    - Measured on the local production server: about 1 ms to first byte, served from cache.
+    - Production was slow because each Work visit queried Prisma Postgres.
+  - **Checks:**
+    - Typecheck, lint (0 errors, 3 old warnings), unit tests 15 pass (new Turnstile and limit tests), and `pnpm build`. All admin routes are static; only `/api/admin/*` is dynamic.
+    - `pnpm test:integration` against `next start -p 3001` passes. It covers API auth (none, tampered, wrong token), validation, drafts returning 404, the publish/rename/unpublish refresh on static pages, the sitemap, a stale-revision 409, an invalid action, move up, a cross-site cookie request refused, the bearer token list and unpublish, delete, logout, and per-address sign-in limits (11th try 429, another address still 401).
+    - Screenshots of sign-in, list and editor at 1440 light/dark and 390, plus the phone drawer, with no overflow and no page errors.
+    - Turnstile fills a token on the home page and again after moving to Work.
+  - **Deploy steps:** run `pnpm db:setup` against production (new table), and set `TURNSTILE_SECRET_KEY`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and, optionally, `ADMIN_API_TOKEN` on Vercel.
+  - **Not run:** a real contact send through Turnstile (it would email the user), a real device, Firefox.

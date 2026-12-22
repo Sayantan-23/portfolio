@@ -2,7 +2,7 @@
 
 Known limits of the current build, and when each needs attention. Each `shortcut:` comment in the code has an entry here. Add new risks as they are found, and remove an entry once it is fixed.
 
-Last updated: 21 December 2026 (security review with the user, T39).
+Last updated: 23 December 2026 (T39 fixes: sign-in and contact limits in PostgreSQL, Turnstile, static Work pages).
 
 ## Must fix before release
 
@@ -10,9 +10,10 @@ These were raised in the 21 December 2026 review and marked by the user as block
 
 | Severity | Risk | Why it matters | Plan |
 | --- | --- | --- | --- |
-| Critical | Admin sign-in has one shared attempt counter for everyone (`admin_login_limit`, id 1, in `app/admin/actions.ts`). | Anyone who sends 10 wrong passwords every 15 minutes locks the owner out of `/admin`. They still can't get in, but the owner can't either. | Redesign the sign-in limit, for example per-address counters plus a higher overall cap. To be designed with the user. |
-| Critical | The contact form can be abused (see the Contact form rows below). The per-address limit lives in memory and trusts a forgeable `X-Forwarded-For`, and the only bot check is a honeypot. | Bots can use up Resend's 100 emails a day, so real notes fail. Notes come from the site's own domain, so phishing text in a note looks trustworthy. The form can only ever email the owner. | Read the host's trusted client-IP header, keep the counter in PostgreSQL, and add a CAPTCHA (for example Cloudflare Turnstile). |
-| Medium | Work and project pages read PostgreSQL on every request (`dynamic`). | A flood of requests reaches the database and can slow or stop those pages. | Cache the pages (static generation with revalidation when a project is saved) and rely on the host or Cloudflare for rate limiting. To be decided with hosting. |
+| Fixed 23 Dec | ~~Admin sign-in had one shared attempt counter.~~ Now 10 tries per address per 15 minutes (`rate_limits` table), cleared on success, so a stranger can only lock themselves out. | | Escalating waits for repeat offenders were skipped; add them if logs show persistent guessing. |
+| Fixed 23 Dec | ~~Contact form abuse.~~ Cloudflare Turnstile checks each note, and the 5-per-10-minutes limit is now in PostgreSQL. | Turnstile needs real keys in production; without `TURNSTILE_SECRET_KEY` production refuses every note. | Create the widget in Cloudflare and set both keys on Vercel before deploying. |
+| Fixed 23 Dec | ~~Work pages read PostgreSQL on every request.~~ They are static and rebuilt when a project is saved. | The production build now reads the database, so `DATABASE_URL` must be set for builds. | None. |
+| High | The admin API accepts `ADMIN_API_TOKEN` as a bearer token. | Anyone holding it can create, change, publish and delete projects (nothing else). | Keep it only in `.env.local` and Vercel's secrets; change it to revoke access; leave it unset in production if terminal access isn't needed. |
 
 Account security: two-factor sign-in is on for GitHub, Cloudflare, Resend (user, 21 December 2026); add it on the host once chosen.
 
@@ -20,9 +21,8 @@ Account security: two-factor sign-in is on for GitHub, Cloudflare, Resend (user,
 
 | Risk | Why it matters | When to act |
 | --- | --- | --- |
-| The rate limit (5 notes per address per 10 minutes) is held in memory (`lib/contact.ts`). | It resets when the server restarts. On serverless hosts each instance keeps its own count, so a sender can get more through. | If spam arrives after deployment: move the counter to PostgreSQL or a KV store, or add a CAPTCHA such as Cloudflare Turnstile. |
-| The sender's address is read from the first `X-Forwarded-For` value (`app/actions.ts`). | Without a proxy that overwrites this header, a client can fake it and skip the limit. | When hosting is chosen, read the host's trusted client-IP header instead. |
-| Spam protection is a honeypot field plus the rate limit only. | Targeted bots can get past both. | If spam gets through. Resend's free daily cap also limits the damage (see the next row). |
+| Limits key on the first `X-Forwarded-For` value (`lib/rate-limit.ts`). | Vercel sets this header itself, so it is trustworthy there; on a host that passes a client's header through, it could be faked to skip the limits. | Recheck if the site moves off Vercel. |
+| If the database is down, the contact limit lets notes through (Turnstile still applies). | A database outage plus a bot that passes Turnstile could send more notes. | Acceptable: the alternative blocks real notes during an outage. |
 | Resend Free allows 100 emails a day and 3,000 a month, and 10 API requests a second per team (checked 18 December 2026). | A burst of spam can use up the day's quota, so real notes fail. Visitors then see the error state with the email address. | Check the Resend dashboard if notes stop arriving. |
 | Notes reach the inbox through Cloudflare forwarding (hello@ to Gmail). | If Email Routing or its DNS records change, notes are accepted by Resend but never arrive. | Keep the root MX records on Cloudflare; see EMAIL_SETUP.md. |
 | If `RESEND_API_KEY` is missing or wrong, every valid note shows the error state. | Notes fail quietly from the owner's side. The server logs only `Contact form: …` lines, never the key. | After deployment, send one test note and check the server logs. |

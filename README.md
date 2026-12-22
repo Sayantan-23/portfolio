@@ -1,6 +1,6 @@
 # Sayantan Ghosh — portfolio
 
-Sayantan Ghosh’s personal portfolio: Next.js App Router, TypeScript, and PostgreSQL. The home introduces the person; `/work` contains published personal projects. `/admin` is a simple project editor protected by one environment-configured password.
+Sayantan Ghosh’s personal portfolio: Next.js App Router, TypeScript, and PostgreSQL. The home introduces the person; `/work` contains published personal projects. `/admin` is a project dashboard protected by one environment-configured password. It renders in the browser from a private JSON API (`/api/admin`), which also accepts a bearer token for terminal use.
 
 Vercel is the selected application host, with `https://sayantanghosh.dev` as the intended canonical origin. Deployment and production PostgreSQL setup are pending. Final copy, project visuals, and resume remain open; no resume download is shown until an approved file exists. HuntLane’s initial story (the project was formerly called JobVault) is based on repository documentation, not verified production usage.
 
@@ -43,12 +43,13 @@ Alternatively supply your own `DATABASE_URL` and the two admin secrets; Docker i
 
 ## Design and structure
 
-The public site is the Monograph v3 design (`mockups/monograph-v3*.html`). Styles are in `app/globals.css`, ported from `mockups/monograph-v3.css`; the admin keeps its own scoped `app/admin/admin.css`.
+The public site is the Monograph v3 design (`mockups/monograph-v3*.html`). Styles are in `app/globals.css`, ported from `mockups/monograph-v3.css`; the admin dashboard has its own neutral design in the scoped `app/admin/admin.css`.
 
 - `components/site/`: header and phone menu (sharing `nav-links.ts`), theme switch, footer, contact form, section heading, and `page-effects.tsx` (custom cursor, background shapes, heading measurements).
 - `components/home/`: one component per home section; `tile-sheet.tsx` is the interactive hero grid (deal logic in `lib/tiles.ts`).
-- `components/work/`: the Work page's project entry; `components/admin/`: the admin forms.
-- `app/actions.ts` plus `lib/contact.ts`: the contact server action (validation, honeypot, rate limit, Resend).
+- `components/work/`: the Work page's project entry; `components/admin/`: the dashboard shell, projects editor and API client.
+- `app/api/admin/` plus `lib/admin-api.ts` and `lib/admin-projects.ts`: the private admin API (see below).
+- `app/actions.ts` plus `lib/contact.ts`: the contact server action (validation, honeypot, Cloudflare Turnstile in `lib/turnstile.ts`, a per-address limit in `lib/rate-limit.ts`, Resend).
 
 The theme follows the system until the visitor chooses, and is stored in `localStorage` under `theme`; a small inline script in `app/layout.tsx` applies it before first paint. Scroll effects are CSS scroll timelines and only run where supported and when reduced motion is not requested. Pointer effects need a fine pointer and allowed motion, and are not mounted on `/admin`. Every page reads and navigates without JavaScript, and the contact form posts without it.
 
@@ -77,6 +78,24 @@ pnpm test
 pnpm build
 ```
 
+## Admin API
+
+The dashboard and the terminal use the same endpoints. Browser calls use the session cookie and must come from this site; terminal calls send `Authorization: Bearer $ADMIN_API_TOKEN` instead. Every change is validated with the same schema as the editor, and updates and deletes must send the project's current `revision`, so a stale edit is refused (409) instead of overwriting newer data. Saving marks the static Work pages and sitemap to be rebuilt.
+
+| Method and path | Does |
+| --- | --- |
+| `GET /api/admin/projects` | All projects, drafts included, in order |
+| `POST /api/admin/projects` | Create: the project fields, plus `"published": true` to publish (default draft) |
+| `GET /api/admin/projects/{id}` | One project |
+| `PUT /api/admin/projects/{id}` | Replace its fields: all fields, `published` and `revision` |
+| `PATCH /api/admin/projects/{id}` | `{"action": "publish" \| "unpublish" \| "up" \| "down", "revision": n}` |
+| `DELETE /api/admin/projects/{id}?revision=n` | Delete |
+| `POST`/`DELETE`/`GET /api/admin/session` | Sign in (`{"password"}`), sign out, check |
+
+```sh
+curl -s -H "Authorization: Bearer $ADMIN_API_TOKEN" https://sayantanghosh.dev/api/admin/projects
+```
+
 For production integration tests, start the built app separately and then run:
 
 ```sh
@@ -87,7 +106,7 @@ pnpm start --port 3001
 pnpm test:integration
 ```
 
-Integration tests are opt-in, localhost-only, and require the same local PostgreSQL configuration as the app. They create uniquely named temporary records and clean up only their fixtures. They verify authorised CRUD, ordering, stable IDs, optimistic concurrency, draft privacy/404s, sitemap visibility, invalid inputs, login throttling, logout, and rejection of unauthorised and cross-origin actions. Unit tests cover input validation and session tampering/expiry/password rotation. These do not replace visual/keyboard review or a security audit.
+Integration tests are opt-in, localhost-only, and require the same local PostgreSQL configuration as the app. They create uniquely named temporary records and clean up only their fixtures. They go through the admin API and verify authorised CRUD with the session cookie and the bearer token, static Work pages refreshed on save, ordering, optimistic concurrency, draft privacy/404s, sitemap visibility, invalid inputs, per-address sign-in limits, logout, and rejection of unauthorised and cross-site requests. Unit tests cover input validation and session tampering/expiry/password rotation. These do not replace visual/keyboard review or a security audit.
 
 At implementation time `npm audit --omit=dev` reported zero advisories. The full audit reported 16 moderate advisories through development lint tooling’s `minimatch` dependency chain. The suggested automatic major-version fixes would replace the framework lint configuration with incompatible versions; no forced downgrade was applied. Recheck/update that tooling before exposing development tools to untrusted repositories.
 
@@ -141,6 +160,10 @@ Set Node.js to 24.x under Build and Deployment to match the locally checked runt
 | `ADMIN_PASSWORD` | A new strong production password |
 | `ADMIN_SESSION_SECRET` | A separate random secret of at least 32 characters |
 | `SITE_URL` | `https://sayantanghosh.dev` |
+| `RESEND_API_KEY` | The sending-only Resend key |
+| `TURNSTILE_SECRET_KEY` | The Turnstile widget's secret key (Cloudflare dashboard, Turnstile). Without it, production refuses contact notes |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | The same widget's site key; set it before building, since it is built into the page |
+| `ADMIN_API_TOKEN` | Optional: a random token of at least 32 characters to manage projects from a terminal; leave it unset to turn the token off |
 
 Use Production for the production database and credentials. Configure Preview separately with its own database and secrets before using previews; do not let preview writes modify production data. Enable Corepack for both environments. Do not import `.env.local`: it contains development credentials and a loopback database URL unreachable from Vercel.
 
