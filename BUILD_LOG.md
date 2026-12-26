@@ -9,7 +9,8 @@ Lightweight tracking for Sayantan’s Signal Bench portfolio. Created 1 November
   - **v2** now holds the curled page-corner switch experiment.
   - **v1** shows the original tile switch as a visual only.
   - **18 December 2026: T36 built** (in progress until the live Resend send is checked). The public site is now Monograph v3 in Next.js, with the flipping-tile theme switch the user chose. Admin, storage, project routes, and tests are kept. See the T36 session notes below and [RISKS.md](RISKS.md) for known limits.
-  - **Next:** the user adds `RESEND_API_KEY` to `.env.local` and sends one real note, then reviews the build in a browser. Rename the stored project to HuntLane in `/admin`. The T36 work is committed and pushed to `master`.
+  - **26 December 2026: live at https://sayantanghosh.dev** on Vercel with Prisma Postgres. A push to `master` deploys. HuntLane is published there.
+  - **Next:** send one real note through the live form (Turnstile), submit the sitemap to Google Search Console, then the content pass, a résumé PDF, and real-device, Firefox, zoom, accessibility and performance checks.
 - *The notes below predate Monograph and describe the Signal Bench build.*
 - Completed [Form study](mockups/form.html). Sampled both references on load, scroll and hover. Chromium checked 1280×800 and 390×800, no horizontal overflow, initial Tab focus, tile click and Work reveal. Mobile reduced motion reported zero animations. Review the geometric direction alongside Layers. App unchanged.
 
@@ -82,9 +83,9 @@ Statuses below record current implementation progress. Research and mockups pred
 | T36 | M02 | Rebuild the public site from Monograph v3 in Next.js (home, Work, project page, theme switch, motion, Resend contact form), keeping admin, storage, and tests; see the build brief in the plan. Theme switch: v3 flipping tiles (user, 18 December 2026). Built and checked; a live Resend send arrived on 21 December 2026 (from `portfolio@sayantanghosh.dev`). | done |
 | T37 | M02 | Mobile pass (phone menu, touch wording), a fuller Work heading with a project index, and letter-drop headings (option B): built in `mockups/monograph-v3*`, approved by the user, and ported to Next.js. Open: real-device check. | in progress |
 | T38 | M02 | Resume-backed copy update (user-approved 20 December 2026): full-stack role line, general intro and experience, years counted from Jan 2024, toolkit additions, public email `hello@sayantanghosh.dev`, contact notes sent from the verified domain, and an optional résumé link. No employer projects or production figures. | done |
-| T39 | M02 | Pre-release security fixes from the 21 December 2026 review (see RISKS.md, "Must fix before release"): redesign the admin sign-in limit (critical), harden the contact form (critical), cache the Work pages (medium). Blocks publication. | todo |
+| T39 | M02 | Pre-release security fixes from the 21 December 2026 review (see RISKS.md, "Must fix before release"): redesign the admin sign-in limit (critical), harden the contact form (critical), cache the Work pages (medium). Blocks publication. | done |
 | T40 | M02 | Restyle the project admin in the Monograph v3 language, monochrome (ink as the accent) with an "Admin" tag by the logo, so it is clearly not the public site. Projects only; behaviour unchanged. Replaced on 23 December 2026 by a dashboard layout (sidebar, plain buttons, theme toggle), rendered in the browser from a private JSON API with no server-rendered admin pages. | in progress |
-| T41 | M02 | Private project API (`/api/admin/*`, session cookie or `ADMIN_API_TOKEN` bearer) so projects can be managed from the terminal with the user's approval; rate limits in PostgreSQL (contact form and admin sign-in, per address); Cloudflare Turnstile on the contact form; static Work pages refreshed on save. Part of T39. | in progress |
+| T41 | M02 | Private project API (`/api/admin/*`, session cookie or `ADMIN_API_TOKEN` bearer) so projects can be managed from the terminal with the user's approval; rate limits in PostgreSQL (contact form and admin sign-in, per address); Cloudflare Turnstile on the contact form; static Work pages refreshed on save. Part of T39. | done |
 | T42 | M02 | Search and sharing metadata: canonical URLs, full Open Graph data on every public page, a Monograph share image, `Person` structured data and an Apple touch icon. | done |
 | T43 | M02 | Replace the Experience section's year line, which only showed time passing. The user compared four options in `mockups/experience-compare.html` and chose option 1: the rail now reads Idea, Screen, API, Release. Option 2 (connected line) is liked but not being tried now. | done |
 
@@ -597,3 +598,8 @@ Manual review order: skills on desktop/mobile; personal facts and copy; JobVault
   - `components/home/experience.tsx` has the new labels. All four show on phones, where the middle two used to be hidden. The year-tick risk is removed from RISKS.md.
   - Checks: Chromium at 1360, 390 and 320 px (dark, reduced motion), with no overflow, overlapping labels or page errors. Typecheck; lint (0 errors); unit tests 15 pass, 1 skipped.
   - Not run: production build, Firefox, Safari, a real phone.
+- 26 December 2026, live release of T39–T43:
+  - Ran `db:setup --seed` against production (adds `rate_limits`, drops `admin_login_limit`, adds HuntLane as a draft), pushed `master`, and published HuntLane through the admin API. Production secrets for terminal use are in the ignored `.env.deploy`.
+  - Checks on the live site: the public pages return 200, the API returns 401 without a token, project content matches the local record, `/work` and `/work/job-vault` show HuntLane, `www` redirects, and the real Turnstile site key loads.
+  - Found: `/sitemap.xml` did not refresh after publishing, although it does under a local `next start`. It now also refreshes hourly.
+  - Not run: a real note through the live form. Headless Chromium got no Turnstile token, so this needs a normal browser.
