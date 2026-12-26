@@ -14,9 +14,10 @@ const groups: { title: string; text: string; fields: Field[] }[] = [
     text: "What the project is, as it appears in the Work index.",
     fields: [
       { name: "name", label: "Name", required: true, max: 100 },
+      { name: "slug", label: "Web address", max: 80, hint: "The end of the page’s link, for example hunt-lane for /work/hunt-lane. Leave empty to make it from the name." },
       { name: "state", label: "Current state", required: true, max: 60, hint: "For example: In development, Released." },
+      { name: "technologies", label: "Technologies", max: 400, full: true, hint: "Comma-separated, for example: Next.js, PostgreSQL." },
       { name: "summary", label: "Short summary", required: true, max: 400, area: true, full: true },
-      { name: "technologies", label: "Technologies", max: 400, hint: "Comma-separated, for example: Next.js, PostgreSQL." },
     ],
   },
   {
@@ -127,7 +128,7 @@ export function ProjectEditor({ id }: { id?: string }) {
             Projects
           </Link>
           <h1>{project ? project.name : "New project"}</h1>
-          <p>{project ? "The project’s address stays the same when its name changes." : "Start with the details; add the story whenever you’re ready."}</p>
+          <p>{project ? "Changing the name keeps the web address. Edit the address below to change it." : "Start with the details; add the story whenever you’re ready."}</p>
         </div>
       </div>
 
@@ -205,7 +206,7 @@ export function ProjectEditor({ id }: { id?: string }) {
               </button>
               <small>{project?.published ? "Live on the Work page. Saving as a draft takes it down." : "Drafts are only visible here."}</small>
               {project?.published && (
-                <a className="ad-link" href={`/work/${project.id}`} target="_blank" rel="noopener">
+                <a className="ad-link" href={`/work/${project.slug}`} target="_blank" rel="noopener">
                   View on site <Icon name="external" />
                 </a>
               )}

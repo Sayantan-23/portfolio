@@ -2,7 +2,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { database } from "./db";
-import { projectFields, projectSchema, validId } from "./project";
+import { projectFields, projectSchema, slugify, validId } from "./project";
 
 export type Outcome =
   | { ok: true; id: string }
@@ -11,9 +11,9 @@ export type Outcome =
 const bad = (status: number, error: string, fields?: Record<string, string>): Outcome => ({ ok: false, status, error, fields });
 
 // The public pages are static; every change marks them to be rebuilt on their next visit.
-function refresh(id: string) {
+function refresh() {
   revalidatePath("/work");
-  revalidatePath(`/work/${id}`);
+  revalidatePath("/work/[projectId]", "page"); // every project page, as an edit can change the address
   revalidatePath("/sitemap.xml");
 }
 
@@ -41,11 +41,13 @@ export async function saveProject(
   if (id && (!validId(id) || !Number.isInteger(revision) || revision! < 1))
     return bad(400, "This project could not be identified. Reload the page.");
   const projectId = id || randomUUID();
+  const slug = parsed.data.slug || slugify(parsed.data.name) || projectId;
+  const content = JSON.stringify({ ...parsed.data, slug });
   try {
     if (id) {
       const result = await database().query(
         "UPDATE projects SET content=$1,published=$2,revision=revision+1,updated_at=now() WHERE id=$3 AND revision=$4",
-        [JSON.stringify(parsed.data), published, id, revision],
+        [content, published, id, revision],
       );
       if (!result.rowCount)
         return bad(409, "This project changed somewhere else or was removed. Copy your edits, then reload.");
@@ -56,7 +58,7 @@ export async function saveProject(
         await client.query("SELECT pg_advisory_xact_lock(726410)");
         await client.query(
           "INSERT INTO projects(id,content,published,sort_order) VALUES($1,$2,$3,(SELECT COALESCE(MAX(sort_order),-1)+1 FROM projects))",
-          [projectId, JSON.stringify(parsed.data), published],
+          [projectId, content, published],
         );
         await client.query("COMMIT");
       } catch (error) {
@@ -66,10 +68,12 @@ export async function saveProject(
         client.release();
       }
     }
-  } catch {
+  } catch (error) {
+    if ((error as { constraint?: string }).constraint === "projects_slug")
+      return bad(422, "Check the highlighted fields.", { slug: "Another project already uses this address." });
     return bad(500, "The project could not be saved. Your changes are still here; please try again.");
   }
-  refresh(projectId);
+  refresh();
   return { ok: true, id: projectId };
 }
 
@@ -116,6 +120,6 @@ export async function changeProject(id: string, revision: unknown, operation: un
   } catch {
     return bad(500, "The change could not be saved. Please try again.");
   }
-  refresh(id);
+  refresh();
   return { ok: true, id };
 }

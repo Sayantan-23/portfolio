@@ -9,7 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: siteUrl },
     { url: `${siteUrl}/work` },
     ...(await listProjects()).map((project) => ({
-      url: `${siteUrl}/work/${project.id}`,
+      url: `${siteUrl}/work/${project.slug}`,
       lastModified: new Date(project.updated_at),
     })),
   ];

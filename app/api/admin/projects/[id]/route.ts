@@ -7,7 +7,7 @@ type Context = { params: Promise<{ id: string }> };
 // One project, draft or not.
 export async function GET(request: Request, { params }: Context) {
   if (!(await authorized(request))) return denied();
-  const project = await getProject((await params).id, true);
+  const project = await getProject((await params).id);
   return project ? json({ project }) : json({ error: "No project with that id." }, 404);
 }
 

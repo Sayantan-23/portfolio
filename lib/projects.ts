@@ -13,6 +13,7 @@ function project(row: Row): Project {
   return {
     ...row.content,
     id: row.id,
+    slug: row.content.slug || row.id, // records saved before slugs existed
     published: row.published,
     sort_order: row.sort_order,
     revision: row.revision,
@@ -26,14 +27,18 @@ export async function listProjects(includeDrafts = false): Promise<Project[]> {
   );
   return rows.map(project);
 }
-export async function getProject(
-  id: string,
-  includeDrafts = false,
-): Promise<Project | null> {
+/** One project by its internal ID, draft or not: for the admin only. */
+export async function getProject(id: string): Promise<Project | null> {
   if (!validId(id)) return null;
+  const { rows } = await database().query<Row>("SELECT * FROM projects WHERE id=$1", [id]);
+  return rows[0] ? project(rows[0]) : null;
+}
+/** A published project by its web address. */
+export async function getPublishedProject(address: string): Promise<Project | null> {
+  if (!validId(address)) return null;
   const { rows } = await database().query<Row>(
-    "SELECT * FROM projects WHERE id=$1 AND ($2::boolean OR published)",
-    [id, includeDrafts],
+    "SELECT * FROM projects WHERE published AND COALESCE(content->>'slug', id)=$1",
+    [address],
   );
   return rows[0] ? project(rows[0]) : null;
 }

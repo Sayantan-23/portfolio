@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { projectSchema, validId } from "../lib/project";
+import { projectSchema, slugify, validId } from "../lib/project";
 const input = {
   name: "A project",
   summary: "A useful description.",
@@ -46,4 +46,13 @@ test("a display name is independent of a stable route ID", () => {
   for (const bad of [
     null, 17,"../admin", "a' OR 1=1", "", "a".repeat(81)])
     assert.equal(validId(bad), false);
+});
+test("a web address is made from a name, or typed as letters, numbers and single hyphens", () => {
+  assert.equal(slugify("  Hunt Lane: Café & Co! "), "hunt-lane-cafe-co");
+  assert.equal(slugify("a".repeat(79) + " b"), "a".repeat(79));
+  assert.equal(slugify("কলকাতা"), "");
+  assert.equal(projectSchema.parse(input).slug, "");
+  assert.equal(projectSchema.parse({ ...input, slug: " Hunt-Lane " }).slug, "hunt-lane");
+  for (const slug of ["hunt lane", "a--b", "-a", "a/b", "a".repeat(81)])
+    assert.equal(projectSchema.safeParse({ ...input, slug }).success, false, slug);
 });

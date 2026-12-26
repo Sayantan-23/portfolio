@@ -1,6 +1,7 @@
 import type { ProjectContent } from "../lib/project";
 export const seedProject: ProjectContent = {
   name: "HuntLane",
+  slug: "hunt-lane",
   summary:
     "Keeping the context of a job search together, even after the original posting disappears.",
   category: "selected",

@@ -31,7 +31,7 @@ pnpm db:setup --seed
 pnpm dev
 ```
 
-The optional seed adds HuntLane (stable ID `job-vault`, kept from its former name JobVault) as a **draft** only when its ID is absent. It never resets edits or existing publication state. Publish through the admin to show it locally. This workstation’s seed was published while verifying the admin, so the current Work page contains it; rename the stored record to HuntLane through the admin.
+The optional seed adds HuntLane (at `/work/hunt-lane`; its internal ID is still `job-vault`, from its former name JobVault) as a **draft** only when its ID is absent. It never resets edits or existing publication state. Publish through the admin to show it locally. This workstation’s seed was published while verifying the admin, so the current Work page contains it; rename the stored record to HuntLane through the admin.
 
 - Portfolio: http://127.0.0.1:3000
 - Admin: http://127.0.0.1:3000/admin
@@ -57,7 +57,7 @@ The theme follows the system until the visitor chooses, and is stored in `localS
 
 Add/edit a name, summary, project state, collection, technologies, links, and optional story sections. New entries can be saved as drafts or published explicitly. Published entries show on Work, their stable-ID route, and the sitemap. Drafts return 404 publicly. Use up/down controls for ordering, unpublish to hide, and confirm deletion to permanently remove a record.
 
-Display names are independent of IDs. Saves detect stale revisions to avoid silently overwriting another tab’s edits. Public reads are dynamic, so edits need no redeploy. The database setup is idempotent; future schema changes should be added as reviewed migrations rather than modifying live data by hand.
+Each project has a **Web address** (its slug) in the editor: `hunt-lane` gives `/work/hunt-lane`. Left empty, it is made from the name. It must be unique, renaming a project does not change it, and changing it stops the previous link working. The internal ID is only used by the admin and its API. Saves detect stale revisions to avoid silently overwriting another tab’s edits. Public reads are dynamic, so edits need no redeploy. The database setup is idempotent; future schema changes should be added as reviewed migrations rather than modifying live data by hand.
 
 Images are optional. The admin accepts HTTPS image URLs plus alt text; external images load directly in the visitor’s browser without a server-side image proxy. This avoids arbitrary server URL fetching but means remote image hosts can receive visitors’ IP addresses and images are not automatically optimised. Prefer trusted static assets/sources. File upload infrastructure is deferred.
 

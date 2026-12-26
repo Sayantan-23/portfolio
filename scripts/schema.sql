@@ -6,6 +6,8 @@ CREATE TABLE IF NOT EXISTS projects (
   revision integer NOT NULL DEFAULT 1,
   updated_at timestamptz NOT NULL DEFAULT now()
 );
+-- Each project has its own public address, /work/<slug>.
+CREATE UNIQUE INDEX IF NOT EXISTS projects_slug ON projects (COALESCE(content->>'slug', id));
 -- One row per limited action and client address, for example "login:203.0.113.7".
 CREATE TABLE IF NOT EXISTS rate_limits (
   key text PRIMARY KEY,

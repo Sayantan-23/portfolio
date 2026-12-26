@@ -6,7 +6,7 @@ import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { DropText, SectionLabel } from "@/components/site/section-heading";
 import { ProjectLinks } from "@/components/work/project-entry";
-import { getProject } from "@/lib/projects";
+import { getPublishedProject } from "@/lib/projects";
 import { storyLabels } from "@/lib/project";
 import { pageMetadata } from "@/lib/seo";
 
@@ -17,13 +17,13 @@ export function generateStaticParams() {
 type Props = { params: Promise<{ projectId: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const project = await getProject((await params).projectId);
+  const project = await getPublishedProject((await params).projectId);
   if (!project) return { title: "Project not found", robots: { index: false, follow: false } };
-  return pageMetadata(`/work/${project.id}`, project.summary, project.name);
+  return pageMetadata(`/work/${project.slug}`, project.summary, project.name);
 }
 
 export default async function ProjectPage({ params }: Props) {
-  const project = await getProject((await params).projectId);
+  const project = await getPublishedProject((await params).projectId);
   if (!project) notFound();
   const story = (Object.keys(storyLabels) as (keyof typeof storyLabels)[]).filter((key) => project[key]);
   return (

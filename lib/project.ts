@@ -20,9 +20,27 @@ const imageLink = link.refine(
   (value) => !value || value.startsWith("https://"),
   "Images must use HTTPS.",
 );
+/** "Hunt Lane!" becomes "hunt-lane"; a name with no Latin letters or digits gives "". */
+export function slugify(name: string) {
+  return name
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .slice(0, 80)
+    .replace(/^-+|-+$/g, "");
+}
 export const projectSchema = z
   .object({
     name: z.string().trim().min(1, "Give the project a name.").max(100),
+    // The end of the public address, /work/<slug>. Empty means "make it from the name" (see saveProject).
+    slug: z
+      .string()
+      .trim()
+      .toLowerCase()
+      .max(80)
+      .regex(/^([a-z0-9]+(-[a-z0-9]+)*)?$/, "Use letters, numbers and single hyphens, for example hunt-lane.")
+      .default(""),
     summary: z.string().trim().min(1, "Add a short summary.").max(400),
     category: z.enum(["selected", "learning"]),
     state: z.string().trim().min(1).max(60),
@@ -73,6 +91,7 @@ export type FormState = {
 };
 export const projectFields = [
   "name",
+  "slug",
   "summary",
   "category",
   "state",

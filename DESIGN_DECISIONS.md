@@ -58,7 +58,7 @@ Last updated: 18 December 2026 (the Next.js build uses the v3 flipping-tile them
 
 ### Projects
 
-- The personal project formerly called JobVault is now **HuntLane**. The user will rename the GitHub repository later. Renamed in `scripts/seed.ts` and `README.md` on 18 December 2026 (T36); the stable ID stays `job-vault`, and `scripts/database.ts` has a comment explaining why. The local database record still says JobVault, because the seed never overwrites a record; rename it in the admin. The source link changes after the repository rename. `mockups/monograph-v2-work.html` keeps the old name with the other historical studies. Older studies keep the old name because they are historical.
+- The personal project formerly called JobVault is now **HuntLane**. The user will rename the GitHub repository later. Renamed in `scripts/seed.ts` and `README.md` on 18 December 2026 (T36); the internal ID stays `job-vault`, and since 27 December 2026 the public address is a separate, editable slug (`hunt-lane`). The local database record still says JobVault, because the seed never overwrites a record; rename it in the admin. The source link changes after the repository rename. `mockups/monograph-v2-work.html` keeps the old name with the other historical studies. Older studies keep the old name because they are historical.
 - Projects stay on the Work page. Project areas are not being changed right now: no home-page project teaser and no Work-page changes until the user asks.
 
 ### Process

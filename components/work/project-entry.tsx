@@ -13,13 +13,13 @@ const mosaic: [string, number, number][] = [
 const firstParagraph = (text: string) => text.split(/\n\s*\n/)[0];
 
 export function ProjectEntry({ project, code }: { project: Project; code: string }) {
-  const titleId = `${project.id}-title`;
+  const titleId = `${project.slug}-title`;
   const notes = [
     ["Why I built it", project.problem],
     ["How it fits together", project.implementation],
   ].filter(([, text]) => text);
   return (
-    <article className="project" id={project.id} aria-labelledby={titleId}>
+    <article className="project" id={project.slug} aria-labelledby={titleId}>
       <figure className="board reveal" aria-hidden="true">
         <div className="board-top mono">
           <span>{code} / {project.name}</span>
@@ -41,7 +41,7 @@ export function ProjectEntry({ project, code }: { project: Project; code: string
           {code} · {project.category === "learning" ? "Learning project" : "Personal project"}
         </p>
         <h2 id={titleId}>
-          <Link className="p-title" href={`/work/${project.id}`}>
+          <Link className="p-title" href={`/work/${project.slug}`}>
             {project.name}
             <sup aria-hidden="true">→</sup>
           </Link>
@@ -74,7 +74,7 @@ export function ProjectEntry({ project, code }: { project: Project; code: string
 export function ProjectLinks({ project, story = false }: { project: Project; story?: boolean }) {
   return (
     <p className="p-links">
-      {story && <Link className="src" href={`/work/${project.id}`}>Read the story <span aria-hidden="true">→</span></Link>}
+      {story && <Link className="src" href={`/work/${project.slug}`}>Read the story <span aria-hidden="true">→</span></Link>}
       {project.repository && <a className="src" href={project.repository}>View source <span aria-hidden="true">↗</span></a>}
       {project.demo && <a className="src" href={project.demo}>Open demo <span aria-hidden="true">↗</span></a>}
     </p>

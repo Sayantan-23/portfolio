@@ -42,7 +42,7 @@ export default async function Work() {
             <ol className="index" aria-label="Projects">
               {entries.map(({ project, code: label }) => (
                 <li key={project.id}>
-                  <a href={`#${project.id}`}>
+                  <a href={`#${project.slug}`}>
                     <span className="ix-code mono">{label}</span>
                     <span className="ix-name">{project.name}</span>
                     <span className="ix-kind">{project.technologies.slice(0, 3).join(" · ")}</span>

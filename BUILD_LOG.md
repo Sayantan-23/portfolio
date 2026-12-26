@@ -88,6 +88,7 @@ Statuses below record current implementation progress. Research and mockups pred
 | T41 | M02 | Private project API (`/api/admin/*`, session cookie or `ADMIN_API_TOKEN` bearer) so projects can be managed from the terminal with the user's approval; rate limits in PostgreSQL (contact form and admin sign-in, per address); Cloudflare Turnstile on the contact form; static Work pages refreshed on save. Part of T39. | done |
 | T42 | M02 | Search and sharing metadata: canonical URLs, full Open Graph data on every public page, a Monograph share image, `Person` structured data and an Apple touch icon. | done |
 | T43 | M02 | Replace the Experience section's year line, which only showed time passing. The user compared four options in `mockups/experience-compare.html` and chose option 1: the rail now reads Idea, Screen, API, Release. Option 2 (connected line) is liked but not being tried now. | done |
+| T44 | M03 | Editable web address (slug) per project in the admin, made from the name when empty and unique; HuntLane moves from `/work/job-vault` to `/work/hunt-lane`. Remaining: release it and set the live record. | in progress |
 
 ## Decision record
 
@@ -603,3 +604,8 @@ Manual review order: skills on desktop/mobile; personal facts and copy; JobVault
   - Checks on the live site: the public pages return 200, the API returns 401 without a token, project content matches the local record, `/work` and `/work/job-vault` show HuntLane, `www` redirects, and the real Turnstile site key loads.
   - Found: `/sitemap.xml` did not refresh after publishing, although it does under a local `next start`. It now also refreshes hourly.
   - Not run: a real note through the live form. Headless Chromium got no Turnstile token, so this needs a normal browser.
+- 27 December 2026, T44 project web addresses:
+  - `slug` is a project field, stored with the content; records without one still use their ID. A unique index (`projects_slug`) rejects duplicates. Work links, the Work page anchors, metadata and the sitemap use the slug.
+  - There is no redirect from old addresses. One from the ID was tried, but Next.js 16.4.6 sent the `Location` header twice on the first, uncached visit, which broke the integration test's client.
+  - Checks: typecheck, lint (0 errors), unit tests 16 pass, build, and the integration test (now covering addresses). In Chromium, the editor shows an error for a bad address and saves `hunt-lane` locally.
+  - Deploy steps: run `pnpm db:setup` against production, push, then set HuntLane's web address to `hunt-lane`.

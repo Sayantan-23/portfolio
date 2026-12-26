@@ -36,7 +36,9 @@ test(
       return { status: response.status, data: await response.json().catch(() => ({})), response };
     }
     const row = async (id: string) => (await pool.query("SELECT * FROM projects WHERE id=$1", [id])).rows[0];
-    const page = (id: string) => fetch(`${base}/work/${id}`);
+    // The public page at a project's current web address.
+    const page = (address: string) => fetch(`${base}/work/${address}`);
+    const pageOf = async (id: string) => page((await row(id)).content.slug);
     const sitemap = async () => (await fetch(`${base}/sitemap.xml`)).text();
 
     try {
@@ -55,21 +57,36 @@ test(
         assert.equal(created.status, 201);
         ids.push(created.data.id);
       }
-      assert.equal((await page(ids[0])).status, 404, "a draft must return 404");
-      assert.ok(!(await sitemap()).includes(ids[0]));
+      assert.equal((await pageOf(ids[0])).status, 404, "a draft must return 404");
+      assert.ok(!(await sitemap()).includes((await row(ids[0])).content.slug));
 
       await call(`/projects/${ids[0]}`, "PATCH", { action: "publish", revision: (await row(ids[0])).revision });
-      assert.equal((await page(ids[0])).status, 200, "publishing refreshes the static page");
-      assert.ok((await sitemap()).includes(ids[0]));
+      assert.equal((await pageOf(ids[0])).status, 200, "publishing refreshes the static page");
+      assert.ok((await sitemap()).includes((await row(ids[0])).content.slug));
       assert.match(await (await fetch(`${base}/work`)).text(), new RegExp(prefix + "first"));
 
       const revision = (await row(ids[0])).revision;
       const renamed = await call(`/projects/${ids[0]}`, "PUT", { ...input, name: prefix + "renamed", published: true, revision });
       assert.equal(renamed.status, 200);
-      assert.match(await (await page(ids[0])).text(), new RegExp(prefix + "renamed"), "saving refreshes the static page");
+      assert.match(await (await pageOf(ids[0])).text(), new RegExp(prefix + "renamed"), "saving refreshes the static page");
       const stale = await call(`/projects/${ids[0]}`, "PUT", { ...input, name: prefix + "stale", published: true, revision });
       assert.equal(stale.status, 409);
       assert.equal((await row(ids[0])).content.name, prefix + "renamed");
+
+      // The web address: made from the name, editable and unique.
+      const slug = `it-${Date.now()}`;
+      assert.match((await row(ids[1])).content.slug, /^integration-\d+-second$/);
+      const fixture = { ...input, name: prefix + "renamed", published: true };
+      assert.equal((await call(`/projects/${ids[0]}`, "PUT", { ...fixture, slug, revision: (await row(ids[0])).revision })).status, 200);
+      assert.equal((await page(slug)).status, 200);
+      assert.ok((await sitemap()).includes(`/work/${slug}<`));
+      const moved = await call(`/projects/${ids[0]}`, "PUT", { ...fixture, slug: slug + "-b", revision: (await row(ids[0])).revision });
+      assert.equal(moved.status, 200);
+      assert.equal((await page(slug)).status, 404, "the previous address stops working");
+      assert.equal((await page(slug + "-b")).status, 200);
+      const taken = await call(`/projects/${ids[1]}`, "PUT", { ...input, name: prefix + "second", slug: slug + "-b", revision: (await row(ids[1])).revision });
+      assert.equal(taken.status, 422);
+      assert.ok(taken.data.fields.slug);
 
       const orderBefore = (await row(ids[0])).sort_order;
       assert.equal((await call(`/projects/${ids[0]}`, "PATCH", { action: "sideways", revision: (await row(ids[0])).revision })).status, 400);
@@ -89,7 +106,7 @@ test(
         assert.ok(listed.data.projects.some((p: { id: string }) => p.id === ids[0]));
         assert.equal((await call(`/projects/${ids[0]}`, "PATCH", { action: "unpublish", revision: (await row(ids[0])).revision }, token)).status, 200);
       } else await call(`/projects/${ids[0]}`, "PATCH", { action: "unpublish", revision: (await row(ids[0])).revision });
-      assert.equal((await page(ids[0])).status, 404, "unpublishing refreshes the static page");
+      assert.equal((await pageOf(ids[0])).status, 404, "unpublishing refreshes the static page");
 
       assert.equal((await call(`/projects/${ids[1]}?revision=${(await row(ids[1])).revision}`, "DELETE")).status, 200);
       assert.equal(await row(ids[1]), undefined);
