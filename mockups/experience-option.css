@@ -1,0 +1,96 @@
+/* Options for the Experience section. Static styles are the finished state; motion is added at the end. */
+.cue { padding-top: 40vh; padding-bottom: 20vh; color: var(--muted); }
+.after { height: 45vh; }
+
+/* 1: the line is the path of a release */
+.path .tick { color: var(--ink); }
+.path .tick.now { color: var(--acc); }
+
+/* 2: one line runs through the duties, bending from the first row into the second */
+.snake { --n: clamp(48px, 4.6vw, 64px); --gap: clamp(2rem, 5vw, 5rem); --r: 3.5rem; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gap); margin-top: 1rem; }
+.snake li { position: relative; padding: 0 0 4rem; }
+.snake li:nth-child(2), .snake li:nth-child(3) { grid-column: 2; padding-right: calc(var(--r) + 1rem); }
+.snake li:nth-child(4) { grid-column: 1; grid-row: 2; }
+.snake .sh { display: block; z-index: 1; width: var(--n); aspect-ratio: 1; margin-bottom: 1.4rem; background: var(--paper); box-shadow: 0 0 0 .7rem var(--paper); }
+.snake h4, .duty h4, .build h4, .stairs h4 { font: 750 clamp(1.3rem, 2vw, 1.7rem)/1.1 var(--sans); letter-spacing: -.035em; }
+.snake p, .build p, .stairs p { max-width: 34rem; margin-top: .5rem; color: var(--text-2); }
+.seg, .bend { position: absolute; top: calc(var(--n) / 2 - 1px); left: 0; height: 2px; }
+.seg { width: calc(100% + var(--gap)); background: var(--ink); transform-origin: left; }
+.snake li:nth-child(2) .seg, .snake li:nth-child(3) .seg { width: calc(100% - var(--r)); }
+.snake li:nth-child(3) .seg, .snake li:nth-child(4) .seg { transform-origin: right; }
+.bend { display: none; }
+.snake li:nth-child(2) .bend { display: block; left: auto; right: 0; width: var(--r); height: calc(100% + 2px); border: 2px solid var(--ink); border-left: 0; border-radius: 0 var(--r) var(--r) 0; }
+
+/* 3: each duty adds its tile to one figure */
+.build { --t: clamp(6rem, 13vw, 11rem); display: grid; grid-template-columns: auto 1fr; gap: clamp(2rem, 8vw, 8rem); margin-top: 1rem; }
+.figure { position: sticky; top: calc(50vh - var(--t)); align-self: start; display: grid; grid-template-columns: repeat(2, var(--t)); grid-auto-rows: var(--t); border: solid var(--line); border-width: 0 1px 1px 0;
+  background: linear-gradient(to right, var(--line) 1px, transparent 1px) 0 0 / var(--t) var(--t), linear-gradient(to bottom, var(--line) 1px, transparent 1px) 0 0 / var(--t) var(--t); }
+.figure .sh:nth-child(2), .figure .sh:nth-child(3) { --c: var(--ink); }
+.build li { display: flex; flex-direction: column; justify-content: center; min-height: 15rem; padding-block: 1.5rem; border-top: 1px solid var(--line); }
+
+/* 4: responsibility rises a step at a time */
+.stairs { display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; margin-bottom: 3.5rem; border-bottom: 2px solid var(--ink); }
+.stairs li { padding: 1.4rem clamp(1rem, 2vw, 1.8rem) 1.6rem; border-top: 2px solid var(--ink); border-left: 2px solid var(--ink); }
+.stairs li:last-child { border-right: 2px solid var(--ink); }
+.stairs li:nth-child(2) { padding-bottom: 6rem; }
+.stairs li:nth-child(3) { padding-bottom: 10.5rem; }
+.stack { display: flex; margin-bottom: 1.4rem; }
+.stack .sh { width: clamp(40px, 4.4vw, 60px); aspect-ratio: 1; }
+.when { display: inline-block; margin-bottom: .8rem; padding: .25rem .5rem; border: 1px dashed var(--muted); color: var(--muted); }
+
+@media (max-width: 760px) {
+  .cue { padding-top: 30vh; }
+  .path .tick:nth-of-type(n) { display: block; }
+  /* 2: a straight line down the left side */
+  .snake { --n: 44px; grid-template-columns: 1fr; }
+  .snake li, .snake li:nth-child(n) { grid-column: 1; grid-row: auto; padding: 0 0 2.6rem calc(var(--n) + 1.3rem); }
+  .snake .sh { position: absolute; left: 0; top: 0; margin: 0; box-shadow: 0 0 0 .5rem var(--paper); }
+  .snake li:nth-child(2) .bend { display: none; }
+  .snake li:nth-child(n) .seg { left: calc(var(--n) / 2 - 1px); top: 0; width: 2px; height: 100%; transform-origin: top; }
+  .snake li:last-child .seg { display: none; }
+  .snake h4 { padding-top: .6rem; }
+  /* 3: the figure becomes a row that stays at the top while the duties pass */
+  .build { --t: 3.5rem; grid-template-columns: 1fr; gap: 0; }
+  .figure { top: 0; z-index: 2; grid-template-columns: repeat(4, var(--t)); width: 100%; padding: 0; border: 0; border-bottom: 1px solid var(--line); background: var(--paper); }
+  .build li { min-height: 0; padding-block: 2rem; }
+  .build li:first-child { border-top: 0; }
+  /* 4: the steps go down the page, each one set further in */
+  .stairs { grid-template-columns: 1fr; border-bottom: 0; }
+  .stairs li:nth-child(n) { padding: 1.2rem 0 1.6rem 1rem; border-right: 0; }
+  .stairs li:nth-child(2) { margin-left: 1.5rem; }
+  .stairs li:nth-child(3) { margin-left: 3rem; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .snake { view-timeline: --snake; }
+    .snake .sh::before { animation: reach linear both; animation-timeline: --snake; animation-range: var(--from) calc(var(--from) + 6%); }
+    .snake .seg { animation: draw linear both; animation-timeline: --snake; animation-range: var(--from) calc(var(--from) + 8%); }
+    .snake .bend { animation: bend linear both; animation-timeline: --snake; animation-range: cover 38% cover 45%; }
+    .snake li:nth-child(1) { --from: 22%; } .snake li:nth-child(2) { --from: 30%; }
+    .snake li:nth-child(3) .seg { --from: 45%; } .snake li:nth-child(3) .sh { --from: 50%; }
+    .snake li:nth-child(4) .seg { --from: 53%; } .snake li:nth-child(4) .sh { --from: 59%; }
+
+    /* each tile follows its own duty, which lives in the other column */
+    .build { timeline-scope: --d1, --d2, --d3, --d4; }
+    .build li:nth-child(1) { view-timeline: --d1; } .build li:nth-child(2) { view-timeline: --d2; }
+    .build li:nth-child(3) { view-timeline: --d3; } .build li:nth-child(4) { view-timeline: --d4; }
+    .figure .sh { animation: place linear both; animation-range: cover 15% cover 45%; }
+    .figure .sh:nth-child(1) { animation-timeline: --d1; --x: -60%; --y: -40%; } .figure .sh:nth-child(2) { animation-timeline: --d2; --x: 60%; --y: -40%; }
+    .figure .sh:nth-child(3) { animation-timeline: --d3; --x: -60%; --y: 40%; } .figure .sh:nth-child(4) { animation-timeline: --d4; --x: 60%; --y: 40%; }
+
+    .stairs li { animation: rise linear both; animation-timeline: view(); animation-range: entry 10% entry 80%; }
+  }
+  @media (prefers-reduced-motion: no-preference) and (max-width: 760px) {
+    /* the drawn end of the line stays 60% down the screen, so it passes from one duty to the next without a jump */
+    .snake li { view-timeline: --duty; view-timeline-inset: 59.9% 40%; }
+    .snake li:nth-child(n) .seg { animation-name: draw-down; animation-timeline: --duty; animation-range: cover 0% cover 100%; }
+    .snake li:nth-child(n) .sh::before { animation-timeline: --duty; animation-range: cover 0% cover 25%; }
+    .figure .sh { --y: 0%; }
+  }
+}
+@keyframes reach { from { filter: grayscale(1); opacity: .3; transform: rotate(-180deg) scale(.55); } }
+@keyframes bend { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes draw-down { from { transform: scaleY(0); } }
+@keyframes place { from { opacity: 0; transform: translate(var(--x), var(--y)) rotate(-180deg) scale(.6); } }
+@keyframes rise { from { opacity: 0; transform: translateY(4rem); } }

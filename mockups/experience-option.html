@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Experience section option</title>
+  <!-- One option of the Experience section, picked with ?o=0..4. Compare them in experience-compare.html. -->
+  <link rel="stylesheet" href="monograph-v3.css">
+  <link rel="stylesheet" href="experience-option.css">
+</head>
+<body>
+  <p class="wrap mono cue">Scroll ↓</p>
+  <main id="main"></main>
+  <div class="after"></div>
+  <script>
+    const o = Number(new URLSearchParams(location.search).get("o")) || 0;
+    // Copy as on the live site (lib/profile.ts).
+    const duties = [
+      ["qbr", "Team leadership", "I lead a small team, assigning work and tracking it against deadlines. I review code, guide juniors on how to approach a problem and which call to make, and help shape our architecture and full-stack practices."],
+      ["arch", "Frontend & UX", "I shape the experience in code. Starting from a first draft of a screen, I refine its layout, states, and details until the next step is clear, and build it from shared components."],
+      ["qtl", "Backend & APIs", "I build and maintain the REST APIs behind application features and design PostgreSQL schemas and transactions. I improve performance by tuning queries, caching, and data fetching, and load-test the changes before release."],
+      ["ring", "Releases", "I release Android and iOS apps, run multi-environment builds through GitHub Actions, and deploy services with Docker and Kubernetes."],
+    ];
+    const sh = (shape, color = "c-ink") => `<span class="sh ${shape} ${color}" aria-hidden="true"></span>`;
+    const text = ([, title, body]) => `<h4>${title.replace("&", "&amp;")}</h4><p>${body}</p>`;
+    const grid = `<ul class="duties">${duties.map((d) => `<li class="duty">${sh(d[0])}${text(d)}</li>`).join("")}</ul>`;
+    const rail = (ticks, cls = "") => `<div class="rail ${cls}" aria-hidden="true"><div class="rail-line"><i></i></div>${ticks.map(([label, at], n) => `<span class="tick${n === ticks.length - 1 ? " now" : ""}" style="--at:${at}%">${label}</span>`).join("")}</div>`;
+    const steps = [["Build", "Features, from a first draft of a screen to working code."], ["Own", "A feature end to end: interface, API, tests and release."], ["Lead", "The team that ships it: planning, reviews and guidance."]];
+
+    const bodies = [
+      () => rail([["Jan 2024", 0], ["2025", 34.3], ["2026", 68.6], ["Present", 100]]) + grid,
+      () => rail([["Idea", 0], ["Screen", 33.33], ["API", 66.67], ["Release", 100]], "path") + grid,
+      () => `<ol class="snake">${duties.map((d) => `<li>${sh(d[0], "c-acc")}<i class="seg"></i><i class="bend"></i><div>${text(d)}</div></li>`).join("")}</ol>`,
+      () => `<div class="build"><div class="figure" aria-hidden="true">${duties.map((d) => sh(d[0], "c-acc")).join("")}</div><ul>${duties.map((d) => `<li>${text(d)}</li>`).join("")}</ul></div>`,
+      () => `<ol class="stairs">${steps.map(([title, body], n) => `<li><div class="stack" aria-hidden="true">${duties.slice(0, n + 1).map((d, i) => sh(d[0], i === n ? "c-acc" : "c-ink")).join("")}</div><span class="when mono">Date from you</span><h4>${title}</h4><p>${body}</p></li>`).join("")}</ol>` + grid,
+    ];
+
+    document.getElementById("main").innerHTML = `
+      <section class="wrap section opt-${o}" id="experience">
+        <p class="label mono"><span class="glyph sh qtl"></span>Experience</p>
+        <div class="head"><h2 class="h2">Where I’ve built</h2><p>Day to day, the job is turning ideas into releases people can rely on.</p></div>
+        <article class="job">
+          <div class="job-head">
+            <div><h3 class="job-role">Software Engineer</h3><p class="sum">I lead a small team at Weloin and own features end to end across web and mobile, from the interface and its APIs to testing and release.</p></div>
+            <div class="job-meta"><p class="tag mono">Jan 2024 — Present</p><p class="org"><strong>Weloin Global Pvt. Ltd.</strong> · Kolkata</p></div>
+          </div>
+          ${bodies[o]()}
+        </article>
+      </section>`;
+
+    // The comparison page keeps the desktop and phone frames at the same place and theme.
+    const max = () => document.documentElement.scrollHeight - innerHeight;
+    let told = -1;
+    addEventListener("message", ({ source, data }) => {
+      if (source !== parent) return;
+      if (data.theme) document.documentElement.dataset.theme = data.theme;
+      if (data.at !== undefined) { told = Math.round(data.at * max()); scrollTo({ top: told, behavior: "instant" }); }
+    });
+    addEventListener("scroll", () => {
+      if (parent === window || Math.abs(scrollY - told) < 2) return;
+      told = -1;
+      parent.postMessage({ at: scrollY / max() }, "*");
+    }, { passive: true });
+    if (parent !== window) parent.postMessage({ ready: true }, "*");
+  </script>
+</body>
+</html>

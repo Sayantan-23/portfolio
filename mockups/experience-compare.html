@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Experience section — compare options</title>
+  <link rel="stylesheet" href="monograph-v3.css">
+  <style>
+    body { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100dvh; background: var(--paper-2); }
+    .tools-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .7rem 1rem; background: var(--paper); border-bottom: 1px solid var(--line); }
+    .tools-bar button { min-height: 2.6rem; padding: .4rem .9rem; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--ink); font: 600 .9rem/1.2 var(--sans); cursor: pointer; }
+    .tools-bar button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+    #theme { margin-left: auto; }
+    #note { flex-basis: 100%; color: var(--text-2); font-size: .92rem; }
+    .frames { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 1rem; padding: 1rem; }
+    .desk { position: relative; overflow: hidden; }
+    iframe { display: block; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+    #desktop { position: absolute; width: 1360px; transform-origin: 0 0; }
+    #phone { width: 100%; height: 100%; }
+    @media (max-width: 860px) { .frames { grid-template-columns: 1fr; padding: 0; } .desk { display: none; } iframe { border: 0; border-radius: 0; } .tools-bar button { padding-inline: .6rem; font-size: .8rem; } }
+  </style>
+</head>
+<body>
+  <div class="tools-bar">
+    <div id="tabs" role="group" aria-label="Option" style="display:contents"></div>
+    <button id="theme" type="button">Light / dark</button>
+    <p id="note" aria-live="polite"></p>
+  </div>
+  <main class="frames">
+    <div class="desk"><iframe id="desktop" title="Desktop view"></iframe></div>
+    <iframe id="phone" title="Phone view"></iframe>
+  </main>
+  <script>
+    const options = [
+      ["Now", "The live section: a line of years."],
+      ["1 Release path", "The same line, labelled with the stages of the work."],
+      ["2 Connected line", "One line runs through the four duties and turns each shape blue as it arrives."],
+      ["3 Assembled figure", "Each duty adds its tile to one figure."],
+      ["4 Rising steps", "Responsibility grows a step at a time. The dates and step wording are placeholders until you supply real ones."],
+    ];
+    const $ = (id) => document.getElementById(id);
+    const frames = [$("desktop"), $("phone")];
+    let at = 0;
+    const show = (n) => {
+      at = 0;
+      frames.forEach((f) => { f.src = `experience-option.html?o=${n}`; });
+      $("note").textContent = `${options[n][1]} Scroll inside either view; the other follows.`;
+      [...$("tabs").children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === n)));
+      history.replaceState(null, "", `#${n}`);
+    };
+    options.forEach(([name], n) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = name; b.onclick = () => show(n);
+      $("tabs").append(b);
+    });
+    const theme = () => document.documentElement.dataset.theme;
+    $("theme").onclick = () => {
+      document.documentElement.dataset.theme = theme() === "dark" ? "light" : "dark";
+      frames.forEach((f) => f.contentWindow.postMessage({ theme: theme() }, "*"));
+    };
+    addEventListener("message", ({ source, data }) => {
+      const from = frames.find((f) => f.contentWindow === source);
+      if (!from) return;
+      if (data.ready) source.postMessage({ theme: theme(), at }, "*");
+      if (data.at !== undefined) { at = data.at; frames.filter((f) => f !== from).forEach((f) => f.contentWindow.postMessage({ at }, "*")); }
+    });
+    // Draw the desktop frame at 1360px wide and scale it to the space available.
+    new ResizeObserver(([e]) => {
+      const s = Math.min(1, e.contentRect.width / 1360);
+      $("desktop").style.cssText = `transform: scale(${s}); height: ${e.contentRect.height / s}px`;
+    }).observe(document.querySelector(".desk"));
+    show(Math.min(4, Number(location.hash.slice(1)) || 0));
+  </script>
+</body>
+</html>
