@@ -4,8 +4,8 @@ import { SectionHeading, SectionLabel } from "@/components/site/section-heading"
 
 const job = profile.experience;
 const dutyShapes = ["qbr", "arch", "qtl", "ring"];
-// The rail runs from January 2024 to now; the middle years show on wider screens only.
-const ticks = [["Jan 2024", "0%"], ["2025", "34.3%"], ["2026", "68.6%"], ["Present", "100%"]];
+// The rail follows a piece of work from idea to release.
+const ticks = [["Idea", "0%"], ["Screen", "33.33%"], ["API", "66.67%"], ["Release", "100%"]];
 
 export function Experience() {
   return (

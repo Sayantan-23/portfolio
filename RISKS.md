@@ -2,7 +2,7 @@
 
 Known limits of the current build, and when each needs attention. Each `shortcut:` comment in the code has an entry here. Add new risks as they are found, and remove an entry once it is fixed.
 
-Last updated: 23 December 2026 (T39 fixes: sign-in and contact limits in PostgreSQL, Turnstile, static Work pages).
+Last updated: 26 December 2026 (year ticks removed; 23 December: T39 fixes: sign-in and contact limits in PostgreSQL, Turnstile, static Work pages).
 
 ## Must fix before release
 
@@ -37,7 +37,6 @@ Account security: two-factor sign-in is on for GitHub, Cloudflare, Resend (user,
 | While the tiles fly in from off-screen, the page is about 220 px wider for about a second. | The page does not scroll sideways because `body` clips horizontal overflow, as in the mockup, but tools that measure `scrollWidth` will report overflow. | No action unless a real horizontal scroll appears. |
 | The Work page board uses the same mosaic artwork for every project. | Once there are several projects, the boards will look the same. | Add per-project artwork when a second project is published (this is part of the deferred Work page changes). |
 | The theme script is inline in `<head>`. | A strict Content Security Policy would need a nonce or hash for it. | When adding a CSP. |
-| The Experience rail's year ticks (`components/home/experience.tsx`) are fixed for a rail ending in late 2026. | From January 2027 the ticks sit in the wrong places while the hero's years count moves on. | Compute the ticks from the start date, or adjust them at the start of each year. |
 
 ## Data and content
 

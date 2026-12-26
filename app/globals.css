@@ -290,12 +290,12 @@ p.row-side.mono { color: var(--muted); }
 .tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .job .sum { max-width: 40rem; margin-top: 1rem; color: var(--text-2); font-size: 1.1rem; }
 
-/* experience: a time rail that draws itself on scroll, then the duties as a 2x2 sheet */
+/* experience: an idea-to-release rail that draws itself on scroll, then the duties as a 2x2 sheet */
 .rail { position: relative; margin: .5rem 1rem 3.5rem; padding-bottom: 1.8rem; }
 .rail-line { height: 2px; background: var(--line); }
 .rail-line i { position: relative; display: block; height: 100%; background: var(--ink); transform-origin: left; }
 .rail-line i::after { content: ""; position: absolute; right: -7px; top: -6px; width: 14px; height: 14px; background: var(--acc); border-top-left-radius: 100%; }
-.tick { position: absolute; left: var(--at); top: 1rem; transform: translateX(calc(var(--at) * -1)); font: 400 .7rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.tick { position: absolute; left: var(--at); top: 1rem; transform: translateX(calc(var(--at) * -1)); font: 400 .7rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
 .tick::before { content: ""; position: absolute; left: calc(var(--at)); top: -1.3rem; width: 1px; height: .6rem; background: var(--faint); }
 .tick.now { color: var(--acc); }
 .duties { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
@@ -557,7 +557,6 @@ p.row-side.mono { color: var(--muted); }
   .job-meta { justify-items: start; text-align: left; }
   .kit-row { grid-template-columns: 2.4rem minmax(0, 1fr); padding-inline: 0; }
   .rail { margin-inline: 0; }
-  .tick:nth-of-type(2), .tick:nth-of-type(3) { display: none; }
   .row-side, .edu .row-side { grid-column: auto; }
   .tools { gap: .4rem 1.2rem; }
   .go { display: none; }

@@ -86,6 +86,7 @@ Statuses below record current implementation progress. Research and mockups pred
 | T40 | M02 | Restyle the project admin in the Monograph v3 language, monochrome (ink as the accent) with an "Admin" tag by the logo, so it is clearly not the public site. Projects only; behaviour unchanged. Replaced on 23 December 2026 by a dashboard layout (sidebar, plain buttons, theme toggle), rendered in the browser from a private JSON API with no server-rendered admin pages. | in progress |
 | T41 | M02 | Private project API (`/api/admin/*`, session cookie or `ADMIN_API_TOKEN` bearer) so projects can be managed from the terminal with the user's approval; rate limits in PostgreSQL (contact form and admin sign-in, per address); Cloudflare Turnstile on the contact form; static Work pages refreshed on save. Part of T39. | in progress |
 | T42 | M02 | Search and sharing metadata: canonical URLs, full Open Graph data on every public page, a Monograph share image, `Person` structured data and an Apple touch icon. | done |
+| T43 | M02 | Replace the Experience section's year line, which only showed time passing. The user compared four options in `mockups/experience-compare.html` and chose option 1: the rail now reads Idea, Screen, API, Release. Option 2 (connected line) is liked but not being tried now. | done |
 
 ## Decision record
 
@@ -588,3 +589,11 @@ Manual review order: skills on desktop/mobile; personal facts and copy; JobVault
     - Turnstile fills a token on the home page and again after moving to Work.
   - **Deploy steps:** run `pnpm db:setup` against production (new table), and set `TURNSTILE_SECRET_KEY`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and, optionally, `ADMIN_API_TOKEN` on Vercel.
   - **Not run:** a real contact send through Turnstile (it would email the user), a real device, Firefox.
+- 26 December 2026, T43 Experience options (mockup only):
+  - `mockups/experience-compare.html` shows the current section and four options: a release path, a connected line through the duties, an assembled figure, and rising steps. The dates in rising steps are placeholders.
+  - Checks: Chromium at 1360 and 390 px, no horizontal overflow or page errors in the four options; synced scrolling and the dark theme work on the comparison page.
+  - Not run: Firefox, Safari, a real phone, reduced motion.
+- 26 December 2026, T43 built:
+  - `components/home/experience.tsx` has the new labels. All four show on phones, where the middle two used to be hidden. The year-tick risk is removed from RISKS.md.
+  - Checks: Chromium at 1360, 390 and 320 px (dark, reduced motion), with no overflow, overlapping labels or page errors. Typecheck; lint (0 errors); unit tests 15 pass, 1 skipped.
+  - Not run: production build, Firefox, Safari, a real phone.

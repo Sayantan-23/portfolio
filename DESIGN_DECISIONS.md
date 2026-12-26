@@ -41,7 +41,7 @@ Last updated: 18 December 2026 (the Next.js build uses the v3 flipping-tile them
 - Shape strip under the hero: kept. It drifts sideways and the shapes turn as you scroll. The user may ask to tone this down.
 - Each section gets one signature effect, used only there (decided 16 December 2026, after the shared row style made the sections look alike):
   - About: highlighter sweep on key phrases.
-  - Experience: a timeline rail from Jan 2024 to Present that grows on scroll, with the responsibilities as a 2×2 grid of shape tiles.
+  - Experience: a rail labelled Idea, Screen, API, Release that grows on scroll (26 December 2026; it replaced a line of years, which only showed time passing), with the responsibilities as a 2×2 grid of shape tiles.
   - Toolkit: an exploded stack of sheets with a diagonal offset that pull apart on scroll, filling blue on hover.
   - Education: large outlined MCA / BSc that fill with ink on scroll. Only this section uses the outlined numbers.
   - Work link: rolling text. Contact: the large closing line.
@@ -76,6 +76,7 @@ Last updated: 18 December 2026 (the Next.js build uses the v3 flipping-tile them
 9. **Theme switch icon**: the flipping tiles are provisional; find something the user likes as much as the original tiles that still reads as light/dark.
 5. **Consistency pass**: spacing rhythm, type scale, hover consistency, and dark mode for every section.
 6. **Build into the Next.js app**: the Resend contact form, favicon (currently a 404 in the mockups), share preview image, and performance.
+10. **Experience connected line**: one line running through the four duties (option 2 in `mockups/experience-compare.html`). The user likes it but is not trying it now.
 7. Other hero ideas proposed but not chosen: Kolkata in tiles, a type-led hero, an "SG" monogram.
 
 ## Planned for v3 (agreed 16 December 2026, in order)
