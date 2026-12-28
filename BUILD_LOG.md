@@ -88,7 +88,7 @@ Statuses below record current implementation progress. Research and mockups pred
 | T41 | M02 | Private project API (`/api/admin/*`, session cookie or `ADMIN_API_TOKEN` bearer) so projects can be managed from the terminal with the user's approval; rate limits in PostgreSQL (contact form and admin sign-in, per address); Cloudflare Turnstile on the contact form; static Work pages refreshed on save. Part of T39. | done |
 | T42 | M02 | Search and sharing metadata: canonical URLs, full Open Graph data on every public page, a Monograph share image, `Person` structured data and an Apple touch icon. | done |
 | T43 | M02 | Replace the Experience section's year line, which only showed time passing. The user compared four options in `mockups/experience-compare.html` and chose option 1: the rail now reads Idea, Screen, API, Release. Option 2 (connected line) is liked but not being tried now. | done |
-| T44 | M03 | Editable web address (slug) per project in the admin, made from the name when empty and unique; HuntLane moves from `/work/job-vault` to `/work/hunt-lane`. Remaining: release it and set the live record. | in progress |
+| T44 | M03 | Editable web address (slug) per project in the admin, made from the name when empty and unique; HuntLane moves from `/work/job-vault` to `/work/hunt-lane`. | done |
 
 ## Decision record
 
@@ -609,3 +609,5 @@ Manual review order: skills on desktop/mobile; personal facts and copy; JobVault
   - There is no redirect from old addresses. One from the ID was tried, but Next.js 16.4.6 sent the `Location` header twice on the first, uncached visit, which broke the integration test's client.
   - Checks: typecheck, lint (0 errors), unit tests 16 pass, build, and the integration test (now covering addresses). In Chromium, the editor shows an error for a bad address and saves `hunt-lane` locally.
   - Deploy steps: run `pnpm db:setup` against production, push, then set HuntLane's web address to `hunt-lane`.
+- 28 December 2026, T44 released: the unique index is on the production database, `master` is deployed, and HuntLane's live address is `/work/hunt-lane` (200; `/work/job-vault` is 404). The Work link and canonical URL match. `revalidatePath` still does not refresh the sitemap on Vercel at once, so it follows on its hourly refresh.
+- 28 December 2026, live contact form: two real notes passed Turnstile and the rate limit but failed at sending. `RESEND_API_KEY` had been left off the Vercel setup list; the user has now added it. Still to confirm: a real note arriving after the redeploy.
