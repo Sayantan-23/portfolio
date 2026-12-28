@@ -75,8 +75,8 @@ export function ProjectLinks({ project, story = false }: { project: Project; sto
   return (
     <p className="p-links">
       {story && <Link className="src" href={`/work/${project.slug}`}>Read the story <span aria-hidden="true">→</span></Link>}
-      {project.repository && <a className="src" href={project.repository}>View source <span aria-hidden="true">↗</span></a>}
-      {project.demo && <a className="src" href={project.demo}>Open demo <span aria-hidden="true">↗</span></a>}
+      {project.repository && <a className="src" href={project.repository} target="_blank" rel="noopener">View source<span className="sr"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a>}
+      {project.demo && <a className="src" href={project.demo} target="_blank" rel="noopener">Open demo<span className="sr"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a>}
     </p>
   );
 }
