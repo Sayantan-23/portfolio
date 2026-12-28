@@ -88,10 +88,6 @@ export function ContactForm({ email }: { email: string }) {
           </div>
         );
       })}
-      <div className="trap" aria-hidden="true">
-        <label htmlFor="note-company">Company</label>
-        <input id="note-company" name="company" tabIndex={-1} autoComplete="off" />
-      </div>
       {siteKey && (
         <>
           <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="lazyOnload" onReady={renderHuman} />

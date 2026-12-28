@@ -30,8 +30,6 @@ export async function handleNote(
     const value = form.get(key);
     return typeof value === "string" ? value : "";
   };
-  // Honeypot: people never see this field. Pretend it worked so bots learn nothing.
-  if (text("company")) return { status: "sent" };
   const values = { name: text("name"), email: text("email"), message: text("message") };
   const parsed = noteSchema.safeParse(values);
   if (!parsed.success) {

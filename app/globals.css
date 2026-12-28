@@ -583,8 +583,6 @@ p.row-side.mono { color: var(--muted); }
 .field [aria-invalid="true"] { border-color: #ffb4a6; }
 .status.fail { display: block; color: var(--night-ink); font: 500 .95rem/1.5 var(--sans); letter-spacing: 0; text-transform: none; }
 .status.fail a { color: var(--acc-dark); text-decoration: underline; text-underline-offset: 3px; }
-/* honeypot: off-screen for people, still filled in by naive bots */
-.trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
 /* ---------- work and project pages (built from the Work mockup's pieces) ---------- */
 .chips { display: flex; flex-wrap: wrap; gap: .5rem; }

@@ -49,7 +49,7 @@ The public site is the Monograph v3 design (`mockups/monograph-v3*.html`). Style
 - `components/home/`: one component per home section; `tile-sheet.tsx` is the interactive hero grid (deal logic in `lib/tiles.ts`).
 - `components/work/`: the Work page's project entry; `components/admin/`: the dashboard shell, projects editor and API client.
 - `app/api/admin/` plus `lib/admin-api.ts` and `lib/admin-projects.ts`: the private admin API (see below).
-- `app/actions.ts` plus `lib/contact.ts`: the contact server action (validation, honeypot, Cloudflare Turnstile in `lib/turnstile.ts`, a per-address limit in `lib/rate-limit.ts`, Resend).
+- `app/actions.ts` plus `lib/contact.ts`: the contact server action (validation, Cloudflare Turnstile in `lib/turnstile.ts`, a per-address limit in `lib/rate-limit.ts`, Resend).
 
 The theme follows the system until the visitor chooses, and is stored in `localStorage` under `theme`; a small inline script in `app/layout.tsx` applies it before first paint. Scroll effects are CSS scroll timelines and only run where supported and when reduced motion is not requested. Pointer effects need a fine pointer and allowed motion, and are not mounted on `/admin`. Every page reads and navigates without JavaScript, and the contact form posts without it.
 

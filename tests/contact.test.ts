@@ -28,11 +28,11 @@ test("invalid input is not sent and keeps what was typed", async () => {
   assert.equal(calls, 0);
 });
 
-test("a filled honeypot looks sent but sends nothing", async () => {
+test("extra fields filled in by browser autofill do not stop a note", async () => {
   let calls = 0;
-  const state = await handleNote(form({ ...good, company: "Spam Inc" }), pass, async () => (calls++, true));
+  const state = await handleNote(form({ ...good, company: "Weloin" }), pass, async () => (calls++, true));
   assert.deepEqual(state, { status: "sent" });
-  assert.equal(calls, 0);
+  assert.equal(calls, 1);
 });
 
 test("a failed send keeps the note for the visitor", async () => {
