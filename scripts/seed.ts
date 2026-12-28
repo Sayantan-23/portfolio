@@ -7,7 +7,7 @@ export const seedProject: ProjectContent = {
   category: "selected",
   state: "In development",
   technologies: ["Next.js", "Express", "PostgreSQL", "Expo"],
-  repository: "https://github.com/Sayantan-23/job-vault",
+  repository: "https://github.com/Sayantan-23/hunt-lane",
   demo: "",
   image: "",
   imageAlt: "",

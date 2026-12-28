@@ -42,5 +42,4 @@ Account security: two-factor sign-in is on for GitHub, Cloudflare, Resend (user,
 
 | Risk | Why it matters | When to act |
 | --- | --- | --- |
-| The local database record is still named JobVault. The seed only inserts when the record is absent. | The Work page shows the old name until the record is edited. | Rename it in `/admin`, and update the repository URL after the GitHub rename. |
 | All public copy is provisional. | Wording on the live site is not yet approved. | The content pass before release. |
