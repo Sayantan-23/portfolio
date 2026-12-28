@@ -1,6 +1,6 @@
 "use client";
 import Script from "next/script";
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { sendNote } from "@/app/actions";
 import type { ContactState } from "@/lib/contact";
 
@@ -40,9 +40,23 @@ export function ContactForm({ email }: { email: string }) {
       widget.current = undefined;
     };
   }, []);
-  // A token works once, so every answer from the server needs a fresh one.
+  // A token works once, so a retry needs a fresh one. After a sent note, wait until the visitor starts another.
   useEffect(() => {
-    if (state.status !== "idle" && widget.current) window.turnstile?.reset(widget.current);
+    if (state.status === "idle" || !widget.current) return;
+    if (state.status !== "sent") return window.turnstile?.reset(widget.current);
+    window.turnstile?.remove(widget.current);
+    widget.current = undefined;
+    const box = form.current;
+    box?.addEventListener("focusin", renderHuman, { once: true });
+    return () => box?.removeEventListener("focusin", renderHuman);
+  }, [state]);
+
+  // The thank-you leaves after three seconds.
+  const [thanked, setThanked] = useState<ContactState>();
+  useEffect(() => {
+    if (state.status !== "sent") return;
+    const timer = setTimeout(() => setThanked(state), 3000);
+    return () => clearTimeout(timer);
   }, [state]);
 
   // After a note is sent, the three pieces in the closing line slot into place again.
@@ -101,7 +115,7 @@ export function ContactForm({ email }: { email: string }) {
         <p className={`status mono${settled === "sent" ? " ok" : settled === "limited" || settled === "failed" || settled === "unverified" ? " fail" : ""}`} role="status">
           {pending ? (
             "Sending…"
-          ) : state.status === "sent" ? (
+          ) : state.status === "sent" && state !== thanked ? (
             <>
               <span className="mini" aria-hidden="true">
                 <span className="sh qbr" />
